@@ -128,6 +128,7 @@ it('localizes shipped presentation plugin names and purposes for Chinese and Eng
     ['jev-loop', 'jev', 'jev'],
     ['interaction-ui', 'Questions and confirmations', '交互与确认'],
     ['deliverables-ui', 'Files and deliverables', '交付物展示'],
+    ['design-view', 'Design View', '设计视图'],
   ]) {
     const manifest = JSON.parse(
       readFileSync(resolve(`packages/package-manager/bundled-plugins/${name}/package.json`), 'utf8'),

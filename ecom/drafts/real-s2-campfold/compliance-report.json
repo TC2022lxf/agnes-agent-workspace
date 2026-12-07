@@ -1,0 +1,38 @@
+{
+  "draftId": "real-s2-campfold",
+  "revision": 4,
+  "autoFixRound": 1,
+  "maxAutoFixRounds": 2,
+  "rulesHash": "31ef906678731878bf3ead0b63c64cc494ff4f98c171406653f9f1f439d56626",
+  "auditState": "passed",
+  "blockingCount": 0,
+  "warningCount": 0,
+  "infoCount": 0,
+  "incompleteChecks": [],
+  "subCheckModes": {
+    "rules": "deterministic",
+    "similarity": "fallback",
+    "ip": "fallback",
+    "image": "unknown"
+  },
+  "canDeliverAsCompliant": true,
+  "nextRequiredAction": "READY_TO_DELIVER",
+  "escalationChoices": [],
+  "metrics": {
+    "titleChars": 121,
+    "titleMaxChars": 200,
+    "bulletCount": 5,
+    "bulletChars": [
+      152,
+      159,
+      150,
+      135,
+      149
+    ],
+    "descriptionChars": 1064,
+    "searchTermsBytesUtf8": 121,
+    "searchTermsMaxBytesUtf8": 250
+  },
+  "findings": [],
+  "auditedAt": "2026-12-07T10:21:31.307Z"
+}

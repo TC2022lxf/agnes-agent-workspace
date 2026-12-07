@@ -93,6 +93,7 @@ export const PRESENTATION_NAMES = [
   'interaction-ui',
   'goal-ui',
   'deliverables-ui',
+  'design-view',
 ] as const
 /** The presentations whose source package lives beside their backend; the others are written in their payload. */
 export const PRESENTATION_SOURCES = {

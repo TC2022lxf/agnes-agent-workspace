@@ -47,11 +47,7 @@ export function rendersInAnswer(
 export function docksInConversation(
   surface: Pick<UiSurface, 'placement' | 'components' | 'actions' | 'data'>,
 ): boolean {
-  return (
-    surface.placement.workbench &&
-    !rendersInAnswer(surface) &&
-    (!surface.placement.inline || !isDeliverableList(surface))
-  )
+  return surface.placement.workbench && !rendersInAnswer(surface) && !isDeliverableList(surface)
 }
 
 /** Authors send plain labels. The common ones are shared vocabulary and follow the locale. */

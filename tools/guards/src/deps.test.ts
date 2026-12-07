@@ -159,6 +159,7 @@ const LAYER: Record<string, number> = {
   '@agnes/web-conversation': 9.2,
   // Independently installed bundled plugins consume public Host/UI contracts.
   '@agnes/deliverables-ui': 10,
+  '@agnes/design-view': 10,
   '@agnes/document-reader': 10,
   '@agnes/jev-loop': 10,
   '@agnes/goal-ui': 10,

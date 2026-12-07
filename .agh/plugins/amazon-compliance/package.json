@@ -1,0 +1,60 @@
+{
+  "name": "@local-ecom/amazon-compliance",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.10"
+  },
+  "exports": "./index.mjs",
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "id": "ext:local-ecom/amazon-compliance/main",
+        "runtime": "in-process",
+        "inject": ["tools", "sideCall", "self"],
+        "optionalInject": ["self"],
+        "capabilities": {
+          "tools": {
+            "prefix": "compliance_",
+            "names": [
+              "compliance_rules_check",
+              "compliance_similarity_check",
+              "compliance_ip_check",
+              "compliance_image_audit",
+              "compliance_audit_summary"
+            ]
+          },
+          "filesystem": {
+            "read": ["ecom/**", "generated-images/**"],
+            "write": ["ecom/**"]
+          },
+          "model": true,
+          "artifacts": true
+        },
+        "metadata": {
+          "displayName": "Amazon US Compliance & Audit Engine",
+          "summary": "Deterministic US rules validator plus isolated sideCall checks for similarity, IP/trademark context, and image compliance.",
+          "description": "Shares ecom/rules/us-listing-rules.json with amazon-listing, audits objective US rules, duplicate similarity, contextual IP risk, and PNG/JPEG image pixels, and enforces escalation when maxAutoFixRounds is reached.",
+          "locales": {
+            "zh-CN": {
+              "displayName": "亚马逊 Listing 违规检测与审查引擎",
+              "summary": "与创作端共享 US 规则源，提供硬规则、重复件相似度、IP 语境及图片像素与视觉隔离审查。",
+              "description": "读取同一份 ecom/rules/us-listing-rules.json 规则文件，执行字数/字节/禁词/图片像素硬检测与 sideCall 隔离 AI 研判，输出结构化违规报告与可执行 suggestedPatch。"
+            }
+          }
+        }
+      }
+    ],
+    "hostProvidedExternals": {
+      "@agnes/plugin-runtime": "0.0.0",
+      "@agnes/extension-api": "^5.0.0",
+      "@sinclair/typebox": "0.34.33",
+      "@agnes/protocol": "0.0.0"
+    },
+    "provides": ["tool"]
+  }
+}

@@ -1,6 +1,6 @@
 import { type Context, Service } from '@agnes/cordis'
-import type { ArtifactReadResult } from '@agnes/protocol'
-import { downloadArtifact } from './artifact-download.js'
+import { ARTIFACT_READ_RPC_MAX_BYTES, type ArtifactReadResult } from '@agnes/protocol'
+import { downloadArtifact, readArtifactRangeBytes } from './artifact-download.js'
 import { prepareHtmlPreview } from './html-preview-resources.js'
 import type {
   ClientDocumentArtifact,
@@ -16,8 +16,13 @@ import type { SessionService } from './services-session.js'
 
 const IMAGE_MIMES = new Set(['image/png', 'image/jpeg'])
 const SHA256 = /^[0-9a-f]{64}$/
+export const DOCUMENT_INLINE_MAX_BYTES = 1024 * 1024
+export const IMAGE_ORIGINAL_PREVIEW_MAX_BYTES = 3 * 1024 * 1024
+export const IMAGE_COMPRESSED_PREVIEW_MAX_BYTES = 20 * 1024 * 1024
+const IMAGE_PREVIEW_MAX_EDGE = 2048
+const IMAGE_PREVIEW_QUALITY = 0.85
 
-function isImageArtifact(value: unknown): value is ClientImageArtifact {
+function hasArtifactIdentity(value: unknown): value is ClientImageArtifact {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false
   const artifact = value as Record<string, unknown>
   return (
@@ -26,26 +31,28 @@ function isImageArtifact(value: unknown): value is ClientImageArtifact {
     typeof artifact.size === 'number' &&
     Number.isSafeInteger(artifact.size) &&
     artifact.size >= 0 &&
-    artifact.size <= 1024 * 1024 &&
-    typeof artifact.mime === 'string' &&
-    IMAGE_MIMES.has(artifact.mime)
-  )
-}
-
-function isArtifact(value: unknown): value is ClientImageArtifact {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return false
-  const artifact = value as Record<string, unknown>
-  return (
-    typeof artifact.sha256 === 'string' &&
-    SHA256.test(artifact.sha256) &&
-    typeof artifact.size === 'number' &&
-    Number.isSafeInteger(artifact.size) &&
-    artifact.size >= 0 &&
-    artifact.size <= 1024 * 1024 &&
     typeof artifact.mime === 'string' &&
     artifact.mime.length > 0 &&
     artifact.mime.length <= 128
   )
+}
+
+function isImageArtifact(value: unknown): value is ClientImageArtifact {
+  return (
+    hasArtifactIdentity(value) &&
+    value.size <= IMAGE_COMPRESSED_PREVIEW_MAX_BYTES &&
+    IMAGE_MIMES.has(value.mime)
+  )
+}
+
+function isArtifact(value: unknown): value is ClientImageArtifact {
+  return hasArtifactIdentity(value) && value.size <= DOCUMENT_INLINE_MAX_BYTES
+}
+
+function isPreviewArtifact(kind: ClientDocumentKind, artifact: ClientImageArtifact): boolean {
+  if (kind === 'image' && IMAGE_MIMES.has(artifact.mime))
+    return artifact.size <= IMAGE_COMPRESSED_PREVIEW_MAX_BYTES
+  return artifact.size <= DOCUMENT_INLINE_MAX_BYTES
 }
 
 function acceptsDocumentMime(kind: ClientDocumentKind, mime: string, name?: string): boolean {
@@ -75,6 +82,71 @@ function isBoundedText(value: unknown): value is string {
 
 function sameImageArtifact(left: ClientImageArtifact, right: ClientImageArtifact): boolean {
   return left.sha256 === right.sha256 && left.size === right.size && left.mime === right.mime
+}
+
+function copyToArrayBuffer(bytes: Uint8Array): ArrayBuffer {
+  const copy = new Uint8Array(new ArrayBuffer(bytes.byteLength))
+  copy.set(bytes)
+  return copy.buffer
+}
+
+async function encodeCanvasPreview(
+  bitmap: ImageBitmap,
+  width: number,
+  height: number,
+): Promise<{ bytes: ArrayBuffer; mime: string } | undefined> {
+  if (typeof globalThis.OffscreenCanvas === 'function') {
+    const canvas = new globalThis.OffscreenCanvas(width, height)
+    const context = canvas.getContext('2d')
+    if (context) {
+      context.drawImage(bitmap, 0, 0, width, height)
+      for (const mime of ['image/webp', 'image/jpeg'] as const) {
+        try {
+          const blob = await canvas.convertToBlob({ type: mime, quality: IMAGE_PREVIEW_QUALITY })
+          if (blob.size > 0) return { bytes: await blob.arrayBuffer(), mime: blob.type || mime }
+        } catch {
+          // Try next encoder fallback when an environment lacks WebP canvas export.
+        }
+      }
+    }
+  }
+  const createElement = globalThis.document?.createElement?.bind(globalThis.document)
+  if (!createElement) return undefined
+  const canvas = createElement('canvas') as HTMLCanvasElement
+  canvas.width = width
+  canvas.height = height
+  const context = canvas.getContext('2d')
+  if (!context || typeof canvas.toBlob !== 'function') return undefined
+  context.drawImage(bitmap, 0, 0, width, height)
+  for (const mime of ['image/webp', 'image/jpeg'] as const) {
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob((next) => resolve(next), mime, IMAGE_PREVIEW_QUALITY),
+    )
+    if (blob && blob.size > 0) return { bytes: await blob.arrayBuffer(), mime: blob.type || mime }
+  }
+  return undefined
+}
+
+async function compressRasterForPreview(
+  bytes: ArrayBuffer,
+  mime: string,
+): Promise<{ bytes: ArrayBuffer; mime: string; compressed: boolean }> {
+  if (typeof globalThis.createImageBitmap !== 'function') return { bytes, mime, compressed: false }
+  let bitmap: ImageBitmap | undefined
+  try {
+    bitmap = await globalThis.createImageBitmap(new Blob([bytes], { type: mime }))
+    const maxEdge = Math.max(bitmap.width, bitmap.height)
+    const scale = maxEdge > IMAGE_PREVIEW_MAX_EDGE ? IMAGE_PREVIEW_MAX_EDGE / maxEdge : 1
+    const width = Math.max(1, Math.round(bitmap.width * scale))
+    const height = Math.max(1, Math.round(bitmap.height * scale))
+    const encoded = await encodeCanvasPreview(bitmap, width, height)
+    if (!encoded || encoded.bytes.byteLength >= bytes.byteLength) return { bytes, mime, compressed: false }
+    return { bytes: encoded.bytes, mime: encoded.mime, compressed: true }
+  } catch {
+    return { bytes, mime, compressed: false }
+  } finally {
+    bitmap?.close?.()
+  }
 }
 
 function decodeBase64(value: string): ArrayBuffer {
@@ -153,7 +225,12 @@ export class ClientResourceService extends Service {
 
     const resource = await this.loadDocument({ ...input, kind: 'image' })
     if (!resource.url) throw new Error('image resource URL is unavailable')
-    return Object.freeze({ artifact: resource.artifact, url: resource.url, release: resource.release })
+    return Object.freeze({
+      artifact: resource.artifact,
+      url: resource.url,
+      ...(resource.compressed ? { compressed: true } : {}),
+      release: resource.release,
+    })
   }
 
   private async loadDocument(
@@ -163,12 +240,16 @@ export class ClientResourceService extends Service {
     if (!sessionId) throw new Error('document resource requires an active session')
     if (
       !isBoundedText(input.laneId) ||
-      !isArtifact(input.artifact) ||
+      !hasArtifactIdentity(input.artifact) ||
+      !isPreviewArtifact(input.kind, input.artifact) ||
       !acceptsDocumentMime(input.kind, input.artifact.mime, input.name)
     )
       throw new TypeError('document resource reference is invalid')
 
-    const { bytes, base64 } = await this.readArtifact(sessionId, input.laneId, input.artifact)
+    const { bytes, base64 } =
+      input.kind === 'image' && input.artifact.size > ARTIFACT_READ_RPC_MAX_BYTES
+        ? await this.readLargeArtifact(sessionId, input.laneId, input.artifact)
+        : await this.readArtifact(sessionId, input.laneId, input.artifact)
     const svg = input.kind === 'image' && !IMAGE_MIMES.has(input.artifact.mime)
     if (svg) {
       const parsed = new DOMParser().parseFromString(new TextDecoder().decode(bytes), 'image/svg+xml')
@@ -226,17 +307,29 @@ export class ClientResourceService extends Service {
         (ref) => this.readArtifact(sessionId, input.laneId, ref),
       )
     }
+    let previewBytes = bytes
+    let previewMime = svg ? 'image/svg+xml' : input.artifact.mime
+    let compressed = false
+    if (
+      input.kind === 'image' &&
+      IMAGE_MIMES.has(input.artifact.mime) &&
+      input.artifact.size > IMAGE_ORIGINAL_PREVIEW_MAX_BYTES
+    ) {
+      const result = await compressRasterForPreview(bytes, input.artifact.mime)
+      previewBytes = result.bytes
+      previewMime = result.mime
+      compressed = result.compressed
+    }
     if (!this.active || this.session.sessionId !== sessionId)
       throw new Error('document resource session changed')
-    const url = needsUrl
-      ? this.createObjectUrl(bytes, svg ? 'image/svg+xml' : input.artifact.mime)
-      : undefined
+    const url = needsUrl ? this.createObjectUrl(previewBytes, previewMime) : undefined
     let released = false
     return Object.freeze({
       artifact: input.artifact,
       kind: input.kind,
       ...(content === undefined ? {} : { content }),
       ...(url === undefined ? {} : { url }),
+      ...(compressed ? { compressed: true } : {}),
       release: () => {
         if (released) return
         released = true
@@ -246,6 +339,21 @@ export class ClientResourceService extends Service {
         }
       },
     })
+  }
+
+  private async readLargeArtifact(sessionId: string, laneId: string, artifact: ClientImageArtifact) {
+    if (!this.active || this.session.sessionId !== sessionId)
+      throw new Error('document resource session changed')
+    try {
+      const raw = await readArtifactRangeBytes(this.client, sessionId, laneId, artifact, this.closed.signal)
+      if (!this.active || this.session.sessionId !== sessionId)
+        throw new Error('document resource session changed')
+      return { bytes: copyToArrayBuffer(raw), base64: undefined }
+    } catch (error) {
+      if ((error as { code?: unknown } | null)?.code === 'artifact_reclaimed')
+        throw new ClientResourceReclaimedError()
+      throw error
+    }
   }
 
   private async readArtifact(sessionId: string, laneId: string, artifact: ClientImageArtifact) {

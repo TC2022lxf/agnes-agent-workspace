@@ -1,0 +1,65 @@
+{
+  "draftId": "B08P5L81W1-blank-from-zero",
+  "asin": null,
+  "market": "US",
+  "origin": "blank_from_asin_facts",
+  "revision": 1,
+  "autoFixRound": 0,
+  "auditState": "passed",
+  "blockingCount": 0,
+  "canDeliverAsCompliant": true,
+  "categoryBreadcrumb": "Sports & Outdoors > Outdoor Recreation > Camping & Hiking > Hydration > Water Bottles",
+  "brand": "EcoTrail",
+  "price": "$17.99",
+  "title": "EcoTrail 32oz Wide Mouth Recycled Copolyester Hiking Water Bottle BPA-Free Loop Cap for Backpacking",
+  "bullets": [
+    "Recycled Eco Resin Body: Molded from BPA/BPS-free copolyester derived from 50% certified recycled material.",
+    "Semi-Buttress Leakproof Threads: Precision cap seal prevents drips inside daypacks and camp duffels.",
+    "63mm Backcountry Wide Mouth: Fits large ice cubes and attaches directly to common trail water filters.",
+    "Tethered Loop-Top Lid: Attached screw cap prevents dropped or lost lids on rocky mountain switchbacks.",
+    "Dishwasher Safe & Impact Tough: Built for cold or warm drinks at 6.25 oz empty weight for ultralight packs."
+  ],
+  "description": "<p><strong>Lighter Footprint on Every Trail</strong></p><p>EcoTrail combines a 63mm backcountry filter-compatible opening with shatter-resistant recycled copolyester.</p>",
+  "searchTerms": "32oz wide mouth hiking bottle bpa free recycled plastic leakproof backpacking canteen dishwasher safe loop cap",
+  "technicalSpecs": {
+    "Capacity": "32 Fluid Ounces (1000 ml)",
+    "Color": "Clear",
+    "Material": "Eastman Tritan Renew Copolyester (50% Recycled Content)",
+    "Special Feature": "Leakproof Loop-Top Cap, Wide Mouth 63mm, BPA/BPS-Free, Graduated Volume Marks",
+    "Item Weight": "6.25 Ounces (177.25 g)",
+    "Dimensions": "3.5 x 3.5 x 8.25 inches",
+    "Cap Diameter": "2.5 inches (63 mm)",
+    "Care Instructions": "Top-Rack Dishwasher Safe",
+    "Country of Origin": "Made in the USA"
+  },
+  "images": [
+    {
+      "slot": 1,
+      "role": "main",
+      "status": "planned",
+      "alt": "EcoTrail 32oz Wide Mouth Recycled Bottle on Pure White Background",
+      "prompt": "Isolated studio product photo of clear 32oz wide-mouth trail water bottle with tethered loop cap on #FFFFFF pure white background, 1600x1600px, zero badges.",
+      "requirements": "1600x1600px, pure white #FFFFFF background"
+    }
+  ],
+  "referenceAsins": [
+    "B08P5L81W1"
+  ],
+  "fieldSources": {
+    "capacity": "scraped",
+    "material": "scraped",
+    "title": "inferred",
+    "bullets": "inferred"
+  },
+  "revisionHistory": [
+    {
+      "revision": 1,
+      "mode": "initial_save",
+      "timestamp": "2026-12-07T10:38:20.899Z",
+      "summary": "Saved initial draft (blank_from_asin_facts).",
+      "changes": []
+    }
+  ],
+  "rulesHash": "31ef906678731878bf3ead0b63c64cc494ff4f98c171406653f9f1f439d56626",
+  "updatedAt": "2026-12-07T10:38:20.899Z"
+}

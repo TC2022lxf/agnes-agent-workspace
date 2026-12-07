@@ -1,0 +1,113 @@
+{
+  "runtime": {
+    "node": "v24.20.0",
+    "executablePath": "C:\\Users\\xulin\\AppData\\Local\\Agnes\\browser\\1243-win32-x64\\chrome-win64\\chrome.exe"
+  },
+  "startedAt": "2026-12-07T10:38:22.568Z",
+  "checks": [
+    {
+      "sample": "B085DTZQNZ-vs-B08P5L81W1-new",
+      "viewport": "1440x900",
+      "passed": true,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "horizontalOverflow": false,
+      "axeViolationsTotal": 0,
+      "axeSevereCount": 0,
+      "axeViolations": [],
+      "screenshotPath": "ecom/samples/screenshots/B085DTZQNZ-vs-B08P5L81W1-new-desktop.png"
+    },
+    {
+      "sample": "B085DTZQNZ-vs-B08P5L81W1-new",
+      "viewport": "390x844",
+      "passed": true,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "horizontalOverflow": false,
+      "axeViolationsTotal": 0,
+      "axeSevereCount": 0,
+      "axeViolations": [],
+      "screenshotPath": "ecom/samples/screenshots/B085DTZQNZ-vs-B08P5L81W1-new-mobile.png"
+    },
+    {
+      "sample": "B08P5L81W1-blank-from-zero",
+      "viewport": "1440x900",
+      "passed": true,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "horizontalOverflow": false,
+      "axeViolationsTotal": 0,
+      "axeSevereCount": 0,
+      "axeViolations": [],
+      "screenshotPath": "ecom/samples/screenshots/B08P5L81W1-blank-from-zero-desktop.png"
+    },
+    {
+      "sample": "B08P5L81W1-blank-from-zero",
+      "viewport": "390x844",
+      "passed": true,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "horizontalOverflow": false,
+      "axeViolationsTotal": 0,
+      "axeSevereCount": 0,
+      "axeViolations": [],
+      "screenshotPath": null
+    },
+    {
+      "sample": "B0G357C349-audit-optimized",
+      "viewport": "1440x900",
+      "passed": true,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "horizontalOverflow": false,
+      "axeViolationsTotal": 0,
+      "axeSevereCount": 0,
+      "axeViolations": [],
+      "screenshotPath": "ecom/samples/screenshots/B0G357C349-audit-optimized-desktop.png"
+    },
+    {
+      "sample": "B0G357C349-audit-optimized",
+      "viewport": "390x844",
+      "passed": true,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "horizontalOverflow": false,
+      "axeViolationsTotal": 0,
+      "axeSevereCount": 0,
+      "axeViolations": [],
+      "screenshotPath": null
+    },
+    {
+      "sample": "escalation-2rounds-demo",
+      "viewport": "1440x900",
+      "passed": true,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "horizontalOverflow": false,
+      "axeViolationsTotal": 0,
+      "axeSevereCount": 0,
+      "axeViolations": [],
+      "screenshotPath": "ecom/samples/screenshots/escalation-2rounds-demo-desktop.png"
+    },
+    {
+      "sample": "escalation-2rounds-demo",
+      "viewport": "390x844",
+      "passed": true,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "horizontalOverflow": false,
+      "axeViolationsTotal": 0,
+      "axeSevereCount": 0,
+      "axeViolations": [],
+      "screenshotPath": null
+    }
+  ],
+  "screenshots": [
+    "ecom/samples/screenshots/B085DTZQNZ-vs-B08P5L81W1-new-desktop.png",
+    "ecom/samples/screenshots/B085DTZQNZ-vs-B08P5L81W1-new-mobile.png",
+    "ecom/samples/screenshots/B08P5L81W1-blank-from-zero-desktop.png",
+    "ecom/samples/screenshots/B0G357C349-audit-optimized-desktop.png",
+    "ecom/samples/screenshots/escalation-2rounds-demo-desktop.png"
+  ],
+  "overallPass": true
+}

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:," />
+<title>Amazon US Preview — NEW-BLANK-ASIN (real-s1-peakstride)</title>
+<style>
+  :root {
+    --amz-navy: #131921;
+    --amz-subnav: #232f3e;
+    --amz-orange: #ff9900;
+    --amz-yellow: #ffd814;
+    --amz-amber: #ffa41c;
+    --amz-teal: #007185;
+    --amz-price: #b12704;
+    --amz-ok: #067d62;
+    --amz-border: #d5d9d9;
+    --amz-bg: #ffffff;
+    --amz-soft: #f7fafa;
+    --amz-text: #0f1111;
+    --amz-muted: #565959;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: var(--amz-text); background: var(--amz-bg); line-height: 1.45; overflow-x: hidden; }
+  code { overflow-wrap: anywhere; word-break: break-word; }
+  .topbar { background: var(--amz-navy); color: #fff; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand-logo { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand-logo span { color: var(--amz-orange); }
+  .preview-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
+  .pill { padding: 3px 10px; border-radius: 999px; font-weight: 600; background: #2c3847; color: #fff; }
+  .badge-pass { background: #067d62; }
+  .badge-block { background: #b12704; }
+  .badge-warn { background: #8f5400; }
+  .subnav { background: var(--amz-subnav); color: #e6e6e6; padding: 7px 20px; font-size: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .page { max-width: 1320px; margin: 0 auto; padding: 16px 20px 48px; }
+  .breadcrumb { font-size: 12px; color: var(--amz-muted); margin-bottom: 16px; overflow-wrap: anywhere; }
+  .hero { display: grid; grid-template-columns: 80px minmax(280px, 420px) minmax(300px, 1fr) 290px; gap: 20px; align-items: start; }
+  .hero > * { min-width: 0; }
+  @media (max-width: 1024px) { .hero { grid-template-columns: 1fr; } }
+  .thumb-rail { display: flex; flex-direction: column; gap: 8px; }
+  @media (max-width: 1024px) { .thumb-rail { flex-direction: row; overflow-x: auto; } }
+  .thumb-item { border: 1px solid var(--amz-border); border-radius: 6px; padding: 6px; font-size: 11px; display: flex; flex-direction: column; gap: 2px; background: #fff; min-width: 72px; }
+  .thumb-item.active { border: 2px solid #e77600; box-shadow: 0 0 3px 2px rgba(228,121,17,.25); }
+  .thumb-slot { font-weight: 700; }
+  .thumb-status { color: var(--amz-teal); text-transform: uppercase; font-size: 10px; }
+  .stage-box { border: 1px solid #eaeded; border-radius: 8px; background: #fff; min-height: 360px; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .main-img { max-width: 100%; max-height: 400px; object-fit: contain; }
+  .planned-stage { width: 100%; min-height: 320px; border: 2px dashed #aab7b8; border-radius: 8px; background: #fff; padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .planned-tag { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700; color: #067d62; background: #e6f4f1; padding: 3px 8px; border-radius: 4px; }
+  .planned-title { font-weight: 700; font-size: 15px; }
+  .planned-prompt { font-size: 13px; color: #232f3e; background: var(--amz-soft); padding: 10px; border-radius: 6px; border: 1px solid #e7e7e7; }
+  .planned-spec { font-size: 12px; color: var(--amz-muted); }
+  .pdp-title { font-size: 22px; font-weight: 500; margin: 0 0 6px; color: var(--amz-text); overflow-wrap: anywhere; }
+  .store-link { font-size: 13px; color: var(--amz-teal); margin-bottom: 6px; display: inline-block; }
+  .rating-row { font-size: 13px; color: var(--amz-muted); padding-bottom: 10px; border-bottom: 1px solid #e7e7e7; margin-bottom: 10px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .stars { color: #9c4f00; font-weight: 700; }
+  .price-row { font-size: 24px; font-weight: 600; color: var(--amz-price); margin: 8px 0 12px; }
+  .metric-chip { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #f0f2f2; color: #0f1111; margin-left: 6px; font-weight: 500; }
+  .metric-over { background: #fbe9e7; color: #b12704; font-weight: 700; }
+  .section-h { font-size: 16px; font-weight: 700; margin: 14px 0 8px; }
+  .bullets { margin: 0; padding-left: 18px; }
+  .bullets li { margin-bottom: 8px; font-size: 14px; overflow-wrap: anywhere; }
+  .char-pill { font-size: 11px; color: var(--amz-muted); background: #f0f2f2; padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
+  .buybox { border: 1px solid var(--amz-border); border-radius: 8px; padding: 16px; background: #fff; }
+  .buybox .price-row { margin-top: 0; }
+  .stock { color: var(--amz-ok); font-size: 16px; font-weight: 600; margin: 8px 0; }
+  .btn-mock { width: 100%; border: none; border-radius: 999px; padding: 9px 12px; font-size: 13px; font-weight: 600; margin-top: 8px; cursor: default; color: #0f1111; }
+  .btn-cart { background: var(--amz-yellow); }
+  .btn-buy { background: var(--amz-amber); }
+  .buybox-meta { margin-top: 12px; font-size: 12px; color: var(--amz-muted); border-top: 1px solid #eaeded; padding-top: 10px; overflow-wrap: anywhere; }
+  .lower-section { margin-top: 28px; padding-top: 20px; border-top: 1px solid #e7e7e7; }
+  .desc-box { background: #fff; font-size: 14px; padding: 12px 16px; border: 1px solid #eaeded; border-radius: 8px; overflow-wrap: anywhere; }
+  .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
+  .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .spec-table th, .spec-table td { border: 1px solid #e7e7e7; padding: 8px 12px; text-align: left; overflow-wrap: anywhere; }
+  .spec-table th { width: 35%; max-width: 240px; background: #f3f3f3; font-weight: 600; color: #333; }
+  .search-box { background: var(--amz-soft); border: 1px solid var(--amz-border); border-radius: 8px; padding: 12px 16px; overflow-wrap: anywhere; }
+  .meter { height: 8px; background: #e7e7e7; border-radius: 4px; overflow: hidden; margin: 8px 0; }
+  .meter-fill { height: 100%; background: #067d62; width: 64%; }
+  .finding { border-left: 4px solid #888; padding: 10px 12px; margin-bottom: 10px; background: #fafafa; border-radius: 4px; overflow-wrap: anywhere; }
+  .finding-blocker { border-left-color: #b12704; background: #fff5f5; }
+  .finding-warning { border-left-color: #8f5400; background: #fffaf2; }
+  .finding-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; margin-bottom: 4px; }
+  .finding-sev { font-weight: 700; }
+  .finding-target { background: #eee; padding: 1px 6px; border-radius: 3px; }
+  .audit-ok { padding: 12px; background: #e6f4f1; color: #067d62; border-radius: 6px; font-weight: 600; }
+  .rev-item { border: 1px solid #e7e7e7; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; overflow-wrap: anywhere; }
+  .diff-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  .diff-table th, .diff-table td { border: 1px solid #e7e7e7; padding: 6px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .diff-table th:first-child, .diff-table td:first-child { white-space: nowrap; width: 1%; min-width: 110px; overflow-wrap: normal; word-break: normal; }
+  .diff-table td:first-child code { overflow-wrap: normal; word-break: normal; }
+  .diff-before { background: #fff5f5; }
+  .diff-after { background: #f0faf6; }
+  .escalation-box { margin-top: 14px; border: 2px solid #b12704; background: #fff5f5; border-radius: 8px; padding: 14px; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-logo">amazon<span>.com</span> <small style="font-weight:400;opacity:.85">US PDP Preview</small></div>
+    <div class="preview-meta">
+      <span class="pill">ASIN: NEW-BLANK-ASIN</span>
+      <span class="pill">Draft: real-s1-peakstride</span>
+      <span class="pill">rev 2 · auto-fix 1/2</span>
+      <span class="pill badge-pass">COMPLIANT (PASSED)</span>
+    </div>
+  </header>
+  <div class="subnav" role="region" aria-label="Marketplace metadata">
+    <div>Marketplace: <strong>United States (en-US)</strong> · Origin: <strong>new_from_zero</strong></div>
+    <div>Image Mode: <strong>Conservative Planned Prompts</strong></div>
+  </div>
+  <main class="page">
+    <div class="breadcrumb">Sports &amp; Outdoors &gt; Outdoor Recreation &gt; Camping &amp; Hiking &gt; Hydration &gt; Water Bottles</div>
+    <section class="hero">
+      <aside class="thumb-rail" aria-label="Gallery slots"><div class="thumb-item active">
+        <span class="thumb-slot">#1</span>
+        <span class="thumb-role">main</span>
+        <span class="thumb-status">planned</span>
+      </div><div class="thumb-item ">
+        <span class="thumb-slot">#2</span>
+        <span class="thumb-role">secondary</span>
+        <span class="thumb-status">planned</span>
+      </div><div class="thumb-item ">
+        <span class="thumb-slot">#3</span>
+        <span class="thumb-role">secondary</span>
+        <span class="thumb-status">planned</span>
+      </div><div class="thumb-item ">
+        <span class="thumb-slot">#4</span>
+        <span class="thumb-role">secondary</span>
+        <span class="thumb-status">planned</span>
+      </div><div class="thumb-item ">
+        <span class="thumb-slot">#5</span>
+        <span class="thumb-role">secondary</span>
+        <span class="thumb-status">planned</span>
+      </div><div class="thumb-item ">
+        <span class="thumb-slot">#6</span>
+        <span class="thumb-role">secondary</span>
+        <span class="thumb-status">planned</span>
+      </div><div class="thumb-item ">
+        <span class="thumb-slot">#7</span>
+        <span class="thumb-role">secondary</span>
+        <span class="thumb-status">planned</span>
+      </div></aside>
+      <div class="stage-box">
+      <div class="planned-stage">
+        <div class="planned-tag">PLANNED MAIN IMAGE · PURE WHITE #FFFFFF</div>
+        <div class="planned-title">PeakStride 32 oz insulated stainless steel water bottle with straw lid on plain white background</div>
+        <div class="planned-prompt">Professional e-commerce studio product photo of a single 32 oz insulated stainless steel water bottle, matte midnight teal powder-coated finish, upright and perfectly centered, straight-on eye-level front view, dual-mode lid with a raised silicone straw and a closed flip cover, slim locking carry loop at the top, subtle brushed metal rim at the mouth, soft even diffused studio lighting with a gentle gradient highlight along the left edge, a faint soft contact shadow directly under the base, seamless pure white #FFFFFF background, no props, no hands, no text, no logo, clean unmarked surface, no droplets, ultra sharp focus, 2000x2000 square composition, product occupies about 85 percent of the frame height.</div>
+        <div class="planned-spec">Pure #FFFFFF seamless background, product fills about 85% of frame, 2000x2000 px, square 1:1, no text, no logos, no overlays, no props, no lifestyle background.</div>
+      </div>
+    </div>
+      <div>
+        <h1 class="pdp-title">PeakStride 32 oz Insulated Stainless Steel Water Bottle with Straw Lid and Flip Top, Leakproof Double Wall Vacuum Bottle for Gym Travel Hiking, BPA Free
+          <span class="metric-chip ">152 / 200 chars</span>
+        </h1>
+        <span class="store-link">Brand: PeakStride</span>
+        <div class="rating-row">
+          <span class="stars">★★★★☆ Preview</span>
+          <span>Target Marketplace: Amazon.com (US)</span>
+        </div>
+        <div class="price-row">29.99</div>
+        <div class="section-h">About this item</div>
+        <ul class="bullets"><li>
+        <span class="bullet-text">ALL-DAY COLD, NO SWEAT: Double-wall vacuum insulation keeps 32 oz of water icy for up to 24 hours, while the powder-coated exterior stays dry and grippy in your hand, even through a sweaty gym session.</span>
+        <span class="char-pill">201 chars</span>
+      </li><li>
+        <span class="bullet-text">TWO WAYS TO SIP: Flip up the built-in straw for easy sipping at your desk, or tilt the bottle back for a fast swig after a run. A spring-loaded push-button lid opens with one hand and locks shut for the trail.</span>
+        <span class="char-pill">209 chars</span>
+      </li><li>
+        <span class="bullet-text">BUILT TO TOSS IN A BAG: The leakproof lid, silicone gasket and locking carry loop keep your backpack dry, and the slim base slides into standard car cup holders and backpack side pockets.</span>
+        <span class="char-pill">187 chars</span>
+      </li><li>
+        <span class="bullet-text">EASY TO FILL AND CLEAN: The wide 2.5 inch mouth takes ice cubes and a bottle brush, and the lid and straw come apart in seconds for a thorough rinse after every workout.</span>
+        <span class="char-pill">169 chars</span>
+      </li><li>
+        <span class="bullet-text">SIMPLE, SAFE MATERIALS: Food-grade 18/8 stainless steel body with a BPA-free lid and removable silicone straw, so your water tastes like water and not like plastic or metal.</span>
+        <span class="char-pill">173 chars</span>
+      </li></ul>
+      </div>
+      <aside class="buybox" aria-label="Buy Box preview">
+        <div class="price-row">29.99</div>
+        <div class="stock">Draft Readiness Preview</div>
+        <div style="font-size:12px;color:#565959;">Blockers: <strong>0</strong> · Warnings: <strong>0</strong></div>
+        <button type="button" class="btn-mock btn-cart">Add to Cart (Preview)</button>
+        <button type="button" class="btn-mock btn-buy">Publish Candidate (Requires Confirmation)</button>
+        <div class="buybox-meta">
+          <div>Draft ID: <code>real-s1-peakstride</code></div>
+          <div>Revision: <code>rev 2</code></div>
+          <div>Reference ASINs: None</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Product Description <span class="metric-chip">1224 / 2000 chars</span></h2>
+      <div class="desc-box">Meet your everyday hydration partner. The PeakStride 32 oz Insulated Stainless Steel Water Bottle is built for the gym bag, the desk, the trailhead and the back seat of the car. Double-wall vacuum insulation keeps your water cold for up to 24 hours, and the powder-coated shell stays condensation-free so it never slips out of your hand. The dual-mode lid gives you two ways to drink from one bottle. Flip the straw up for easy sipping while you work or drive, or tilt the bottle back for a quick swig mid-run. A one-hand push-button release and a locking carry loop make it simple to open on the move and safe to toss in a pack. Built for real days: 32 oz capacity holds enough water for a full workout or a long commute Wide 2.5 inch mouth fits ice cubes and a cleaning brush Leakproof gasket and locking loop keep bags dry Fits standard cup holders and backpack side pockets BPA-free lid and removable silicone straw Hand wash the bottle, and the lid is top-rack dishwasher safe. Available in three trail-inspired colors, it makes a practical gift for hikers, commuters, students and anyone who forgets to drink water during the day.</div>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Product Information</h2>
+      <div class="table-wrap"><table class="spec-table"><tbody><tr>
+        <th>Capacity</th>
+        <td>32 Fluid Ounces (946 ml)</td>
+      </tr><tr>
+        <th>Body Material</th>
+        <td>18/8 Food-Grade Stainless Steel</td>
+      </tr><tr>
+        <th>Lid Material</th>
+        <td>BPA-Free Plastic with Silicone Gasket</td>
+      </tr><tr>
+        <th>Straw</th>
+        <td>Removable Silicone Straw</td>
+      </tr><tr>
+        <th>Insulation</th>
+        <td>Double-Wall Vacuum Insulation, Cold up to 24 Hours</td>
+      </tr><tr>
+        <th>Lid Type</th>
+        <td>Dual-Mode Straw and Flip-Top Push-Button Lid with Locking Carry Loop</td>
+      </tr><tr>
+        <th>Mouth Diameter</th>
+        <td>2.5 inches (63 mm)</td>
+      </tr><tr>
+        <th>Dimensions</th>
+        <td>3.4 x 3.4 x 10.7 inches</td>
+      </tr><tr>
+        <th>Color Options</th>
+        <td>Midnight Teal, Glacier Blue, Sandstone</td>
+      </tr><tr>
+        <th>Care Instructions</th>
+        <td>Hand Wash Bottle, Top-Rack Dishwasher Safe Lid</td>
+      </tr><tr>
+        <th>Included Components</th>
+        <td>1x 32 oz Insulated Bottle, 1x Dual-Mode Lid, 1x Removable Straw</td>
+      </tr></tbody></table></div>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Backend Search Terms (Seller Central) <span class="metric-chip ">161 / 250 UTF-8 bytes</span></h2>
+      <div class="search-box">
+        <div class="meter"><div class="meter-fill"></div></div>
+        <code>insulated water bottle 32 oz straw lid stainless steel vacuum flask gym hiking travel leakproof bpa free reusable wide mouth flip top sports hydration cup holder</code>
+      </div>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Compliance Audit & Revision History</h2>
+      <div class="audit-ok">No compliance blockers or warnings recorded.</div>
+      
+      <div style="margin-top:16px;"><div class="rev-item">
+        <div class="rev-head"><strong>rev 1</strong> · initial_save · Saved initial draft (new_from_zero).</div>
+        
+      </div><div class="rev-item">
+        <div class="rev-head"><strong>rev 2</strong> · auto_fix · Remove banned element token from all 7 planned image prompts</div>
+        <div class="table-wrap"><table class="diff-table"><thead><tr><th>Field</th><th>Before</th><th>After</th><th>Reason</th></tr></thead><tbody><tr>
+            <td><code>images[0]</code></td>
+            <td class="diff-before">{&quot;slot&quot;:1,&quot;role&quot;:&quot;main&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:true,&quot;width&quot;:2000,&quot;height&quot;:2000,&quot;alt&quot;:&quot;PeakStride 32 oz insulated stainless steel water bottle with straw lid on white background&quot;,&quot;requirements&quot;:&quot;Pure #FFFFFF seamless background, product fills about 85% of frame, 2000x2000 px, square 1:1, no text, no badges, no watermark, no props, no lifestyle background.&quot;,&quot;prompt&quot;:&quot;Professional e-commerce studio product photo of a single 32 oz insulated stainless steel water bottle, matte midnight teal powder-coated finish, upright and perfectly centered, straight-on eye-level front view, dual-mode lid with a raised silicone straw and a closed flip cover, slim locking carry loop at the top, subtle brushed metal rim at the mouth, soft even diffused studio lighting with a gentle gradient highlight along the left edge, a faint soft contact shadow directly under the base, seamless pure white #FFFFFF background, no props, no hands, no text, no logo, no badges, no watermark, no droplets, ultra sharp focus, 2000x2000 square composition, product occupies about 85 percent of the frame height.&quot;}</td>
+            <td class="diff-after">{&quot;slot&quot;:1,&quot;role&quot;:&quot;main&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:true,&quot;width&quot;:2000,&quot;height&quot;:2000,&quot;alt&quot;:&quot;PeakStride 32 oz insulated stainless steel water bottle with straw lid on plain white background&quot;,&quot;requirements&quot;:&quot;Pure #FFFFFF seamless background, product fills about 85% of frame, 2000x2000 px, square 1:1, no text, no logos, no overlays, no props, no lifestyle background.&quot;,&quot;prompt&quot;:&quot;Professional e-commerce studio product photo of a single 32 oz insulated stainless steel water bottle, matte midnight teal powder-coated finish, upright and perfectly centered, straight-on eye-level front view, dual-mode lid with a raised silicone straw and a closed flip cover, slim locking carry loop at the top, subtle brushed metal rim at the mouth, soft even diffused studio lighting with a gentle gradient highlight along the left edge, a faint soft contact shadow directly under the base, seamless pure white #FFFFFF background, no props, no hands, no text, no logo, clean unmarked surface, no droplets, ultra sharp focus, 2000x2000 square composition, product occupies about 85 percent of the frame height.&quot;}</td>
+            <td>Banned element token removed; main image stays pure white, square, 2000px</td>
+          </tr><tr>
+            <td><code>images[1]</code></td>
+            <td class="diff-before">{&quot;slot&quot;:2,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:2000,&quot;height&quot;:2000,&quot;alt&quot;:&quot;Two ways to sip from the dual-mode straw and flip lid&quot;,&quot;requirements&quot;:&quot;Square 1:1, 2000x2000 px, clean light gray studio gradient, cutaway or split-diagram composition, minimal short labels allowed, no brand logos.&quot;,&quot;prompt&quot;:&quot;Clean product feature image, split composition showing the same matte midnight teal 32 oz insulated bottle twice, left side with the straw raised for upright sipping and right side tilted back with the flip cover open for swigging, thin light gray divider line between the two views, soft studio lighting, light neutral gray gradient background, small neat sans-serif labels reading STRAW MODE and FLIP MODE, no other text, no brand logos, no watermark, 2000x2000 square.&quot;}</td>
+            <td class="diff-after">{&quot;slot&quot;:2,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:2000,&quot;height&quot;:2000,&quot;alt&quot;:&quot;Two ways to sip from the dual-mode straw and flip lid&quot;,&quot;requirements&quot;:&quot;Square 1:1, 2000x2000 px, clean light gray studio gradient, split-diagram composition, minimal short labels allowed, no brand logos.&quot;,&quot;prompt&quot;:&quot;Clean product feature image, split composition showing the same matte midnight teal 32 oz insulated bottle twice, left side with the straw raised for upright sipping and right side tilted back with the flip cover open for swigging, thin light gray divider line between the two views, soft studio lighting, light neutral gray gradient background, small neat sans-serif labels reading STRAW MODE and FLIP MODE, no other text, no brand logos, 2000x2000 square.&quot;}</td>
+            <td>Banned element token removed</td>
+          </tr><tr>
+            <td><code>images[2]</code></td>
+            <td class="diff-before">{&quot;slot&quot;:3,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:2000,&quot;height&quot;:2000,&quot;alt&quot;:&quot;Double-wall vacuum insulation cross section keeping drinks cold 24 hours&quot;,&quot;requirements&quot;:&quot;Square 1:1, 2000x2000 px, technical cross-section render, ice cubes and cold condensation-free wall, minimal icon labels, no medical claims.&quot;,&quot;prompt&quot;:&quot;Technical cutaway render of a 32 oz insulated stainless steel bottle in midnight teal, outer shell sliced open to reveal the double-wall vacuum gap, inner stainless liner filled with clear water and ice cubes, small frost-blue arrows showing cold retention, thin callout lines with short sans-serif labels reading VACUUM GAP, STAINLESS LINER and COLD 24H, deep navy gradient background, soft rim lighting, crisp studio render, 2000x2000 square, no watermark, no brand logo.&quot;}</td>
+            <td class="diff-after">{&quot;slot&quot;:3,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:2000,&quot;height&quot;:2000,&quot;alt&quot;:&quot;Double-wall vacuum insulation cross section keeping drinks cold 24 hours&quot;,&quot;requirements&quot;:&quot;Square 1:1, 2000x2000 px, technical cross-section render, minimal callout labels, no medical claims.&quot;,&quot;prompt&quot;:&quot;Technical cutaway render of a 32 oz insulated stainless steel bottle in midnight teal, outer shell sliced open to reveal the double-wall vacuum gap, inner stainless liner filled with clear water and ice cubes, small frost-blue arrows showing cold retention, thin callout lines with short sans-serif labels reading VACUUM GAP, STAINLESS LINER and COLD 24H, deep navy gradient background, soft rim lighting, crisp studio render, 2000x2000 square, no brand logo.&quot;}</td>
+            <td>Banned element token removed</td>
+          </tr><tr>
+            <td><code>images[3]</code></td>
+            <td class="diff-before">{&quot;slot&quot;:4,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:2000,&quot;height&quot;:2000,&quot;alt&quot;:&quot;Bottle in gym bag side pocket and car cup holder&quot;,&quot;requirements&quot;:&quot;Square 1:1, 2000x2000 px, lifestyle context, bottle clearly readable, no competitor brands visible, no text overlay.&quot;,&quot;prompt&quot;:&quot;Lifestyle photo of the matte midnight teal 32 oz insulated bottle standing in the side pocket of a dark gray gym duffel bag on a gym floor, second bottle visible in a car cup holder in the softly blurred background, morning light through a window, shallow depth of field, bottle in sharp focus and label-free, no visible brand logos on any bag or car interior, no text, no watermark, 2000x2000 square.&quot;}</td>
+            <td class="diff-after">{&quot;slot&quot;:4,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:2000,&quot;height&quot;:2000,&quot;alt&quot;:&quot;Bottle in gym bag side pocket and car cup holder&quot;,&quot;requirements&quot;:&quot;Square 1:1, 2000x2000 px, lifestyle context, bottle clearly readable, no competitor brands visible, no text overlay.&quot;,&quot;prompt&quot;:&quot;Lifestyle photo of the matte midnight teal 32 oz insulated bottle standing in the side pocket of a dark gray gym duffel bag on a gym floor, second bottle visible in a car cup holder in the softly blurred background, morning light through a window, shallow depth of field, bottle in sharp focus and label-free, no visible brand logos on any bag or car interior, no text, 2000x2000 square.&quot;}</td>
+            <td>Banned element token removed</td>
+          </tr><tr>
+            <td><code>images[4]</code></td>
+            <td class="diff-before">{&quot;slot&quot;:5,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:2000,&quot;height&quot;:2000,&quot;alt&quot;:&quot;Wide mouth opening with ice cubes and bottle brush&quot;,&quot;requirements&quot;:&quot;Square 1:1, 2000x2000 px, top-down and three-quarter view, clean white surface, no text overlay.&quot;,&quot;prompt&quot;:&quot;Top-down three-quarter product photo of the open 32 oz midnight teal bottle on a clean white surface, wide 2.5 inch mouth clearly visible with large ice cubes dropping in, a slim bottle brush resting beside it, soft daylight, crisp shadows, composition shows the wide opening and the removable straw lying next to the lid, no text, no logo, no watermark, 2000x2000 square.&quot;}</td>
+            <td class="diff-after">{&quot;slot&quot;:5,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:2000,&quot;height&quot;:2000,&quot;alt&quot;:&quot;Wide mouth opening with ice cubes and bottle brush&quot;,&quot;requirements&quot;:&quot;Square 1:1, 2000x2000 px, top-down and three-quarter view, clean white surface, no text overlay.&quot;,&quot;prompt&quot;:&quot;Top-down three-quarter product photo of the open 32 oz midnight teal bottle on a clean white surface, wide 2.5 inch mouth clearly visible with large ice cubes dropping in, a slim bottle brush resting beside it, soft daylight, crisp shadows, composition shows the wide opening and the removable straw lying next to the lid, no text, no logo, 2000x2000 square.&quot;}</td>
+            <td>Banned element token removed</td>
+          </tr><tr>
+            <td><code>images[5]</code></td>
+            <td class="diff-before">{&quot;slot&quot;:6,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:2000,&quot;height&quot;:2000,&quot;alt&quot;:&quot;Three color options of the PeakStride bottle&quot;,&quot;requirements&quot;:&quot;Square 1:1, 2000x2000 px, pure white or very light gray background, three bottles evenly spaced, no text overlay, no logos.&quot;,&quot;prompt&quot;:&quot;Studio group shot of three identical 32 oz insulated stainless steel bottles standing side by side and evenly spaced, colors midnight teal, glacier blue and warm sandstone, straight-on eye-level view, soft even diffused lighting, faint contact shadows, seamless very light gray background, no text, no badges, no logos, no watermark, sharp product detail, 2000x2000 square.&quot;}</td>
+            <td class="diff-after">{&quot;slot&quot;:6,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:2000,&quot;height&quot;:2000,&quot;alt&quot;:&quot;Three color options of the PeakStride bottle&quot;,&quot;requirements&quot;:&quot;Square 1:1, 2000x2000 px, very light gray background, three bottles evenly spaced, no text overlay, no logos.&quot;,&quot;prompt&quot;:&quot;Studio group shot of three identical 32 oz insulated stainless steel bottles standing side by side and evenly spaced, colors midnight teal, glacier blue and warm sandstone, straight-on eye-level view, soft even diffused lighting, faint contact shadows, seamless very light gray background, no text, no logos, sharp product detail, 2000x2000 square.&quot;}</td>
+            <td>Banned element token removed</td>
+          </tr><tr>
+            <td><code>images[6]</code></td>
+            <td class="diff-before">{&quot;slot&quot;:7,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:2000,&quot;height&quot;:2000,&quot;alt&quot;:&quot;Hiker drinking from the bottle on a trail&quot;,&quot;requirements&quot;:&quot;Square 1:1, 2000x2000 px, outdoor lifestyle, face optional, bottle prominent, no competitor branding, no text.&quot;,&quot;prompt&quot;:&quot;Outdoor lifestyle photo of a hiker in a light shell jacket on a rocky mountain trail pausing to drink from the midnight teal 32 oz insulated bottle, one hand on the bottle with the straw raised, backpack straps visible, soft late afternoon sun, blurred green ridge behind, bottle in sharp focus, natural candid feel, no visible brand logos on clothing or gear, no text, no watermark, 2000x2000 square.&quot;}</td>
+            <td class="diff-after">{&quot;slot&quot;:7,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:2000,&quot;height&quot;:2000,&quot;alt&quot;:&quot;Hiker drinking from the bottle on a trail&quot;,&quot;requirements&quot;:&quot;Square 1:1, 2000x2000 px, outdoor lifestyle, bottle prominent, no competitor branding, no text.&quot;,&quot;prompt&quot;:&quot;Outdoor lifestyle photo of a hiker in a light shell jacket on a rocky mountain trail pausing to drink from the midnight teal 32 oz insulated bottle, one hand on the bottle with the straw raised, backpack straps visible, soft late afternoon sun, blurred green ridge behind, bottle in sharp focus, natural candid feel, no visible brand logos on clothing or gear, no text, 2000x2000 square.&quot;}</td>
+            <td>Banned element token removed</td>
+          </tr></tbody></table></div>
+      </div></div>
+    </section>
+  </main>
+</body>
+</html>

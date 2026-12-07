@@ -121,6 +121,12 @@ describe('docked surface summary', () => {
     } as typeof one
     expect(docksInConversation(files)).toBe(false)
     expect(rendersInAnswer(files)).toBe(false)
+    const workbenchFiles = {
+      ...files,
+      placement: { inline: false, workbench: true },
+    } as typeof one
+    expect(docksInConversation(workbenchFiles)).toBe(false)
+    expect(rendersInAnswer(workbenchFiles)).toBe(false)
     const question = { ...one, data: { ...one.data, question: { kind: 'ask_user_question', deadline: 0 } } }
     expect(
       rendersInAnswer({

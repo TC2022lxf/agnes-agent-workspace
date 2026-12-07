@@ -44,6 +44,14 @@ export const BUNDLED_HELPERS = Object.freeze([
     optionalUnderCeiling: true,
   },
   {
+    name: 'design-view',
+    id: '@agnes/design-view',
+    version: '0.1.0',
+    license: 'Apache-2.0',
+    ref: 'file:./bundled-plugins/design-view',
+    optionalUnderCeiling: true,
+  },
+  {
     name: 'document-reader',
     id: '@agnes/document-reader',
     version: '0.1.4',

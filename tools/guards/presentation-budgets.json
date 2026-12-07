@@ -19,6 +19,10 @@
     "bytes": 12288,
     "inputs": 1
   },
+  "design-view": {
+    "bytes": 32768,
+    "inputs": 6
+  },
   "browser": {
     "bytes": 41984,
     "inputs": 8

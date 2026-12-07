@@ -1,0 +1,72 @@
+{
+  "asin": "B08P5L81W1",
+  "market": "US",
+  "dataOrigin": "amazon-us-public-product-specs",
+  "sourceUrls": ["https://www.amazon.com/dp/B08P5L81W1", "https://nalgene.com", "https://www.rei.com"],
+  "capturedAt": "2026-12-05T07:15:00Z",
+  "categoryBreadcrumb": "Sports & Outdoors > Outdoor Recreation > Camping & Hiking > Hydration > Water Bottles",
+  "brand": "Nalgene",
+  "price": "$16.99",
+  "rating": 4.8,
+  "reviewCount": 31250,
+  "title": "Nalgene Sustain Tritan BPA-Free Water Bottle Made with Material Derived from 50% Plastic Waste, 32 OZ, Wide Mouth, Clear",
+  "bullets": [
+    "BPA/BPS-Free Tritan Renew: Built from Eastman Tritan Renew copolyester made with material derived from 50% recycled plastic waste via certified mass balance.",
+    "Continuous Leak-Proof Threads: Straight-shouldered semi-buttress cap threads keep the bottle tightly sealed in backpacks and camp packs.",
+    "2.5-Inch Wide Mouth Opening: Fits large ice cubes easily, simplifies bottle-brush cleaning, and threads onto major backcountry water filtration units.",
+    "Trail-Proven Durability: Shatter-resistant construction withstands drops and impacts across cold and warm beverages without retaining odors.",
+    "Dishwasher Safe & USA Made: Top-rack dishwasher safe with an attached loop-top cap so your lid stays tethered on every trail."
+  ],
+  "description": "<p><strong>Everyday Sustainability on the Trail</strong></p><p>The Nalgene Sustain 32 oz Wide Mouth Water Bottle uses Eastman Tritan Renew copolyester derived from 50% plastic waste to deliver classic trail durability with a lighter environmental footprint.</p><ul><li><b>Wide-Mouth Versatility:</b> 63mm opening accepts ice cubes and backcountry purifiers.</li><li><b>Leak-Proof Guarantee:</b> Precision semi-buttress threads seal cleanly for daily carry.</li><li><b>Easy Cleaning:</b> Top-rack dishwasher safe and resistant to lingering flavors.</li></ul>",
+  "technicalSpecs": {
+    "Brand": "Nalgene",
+    "Capacity": "32 Fluid Ounces (1000 ml)",
+    "Color": "Clear",
+    "Material": "Eastman Tritan Renew Copolyester (50% Recycled Content)",
+    "Special Feature": "Leakproof Loop-Top Cap, Wide Mouth 63mm, BPA/BPS-Free, Graduated Volume Marks",
+    "Item Weight": "6.25 Ounces (177.25 g)",
+    "Dimensions": "3.5 x 3.5 x 8.25 inches",
+    "Cap Diameter": "2.5 inches (63 mm)",
+    "Care Instructions": "Top-Rack Dishwasher Safe",
+    "Country of Origin": "Made in the USA"
+  },
+  "searchTerms": "tritan water bottle 32oz wide mouth bpa free recycled plastic leakproof hiking camping backpacking bottle dishwasher safe loop top outdoor hydration canteen",
+  "images": [
+    {
+      "slot": 1,
+      "role": "main",
+      "alt": "Nalgene Sustain 32oz Clear Wide Mouth Water Bottle on Pure White Background",
+      "width": 1600,
+      "height": 1600,
+      "whiteBg": true,
+      "notes": "Main studio bottle shot on #FFFFFF background."
+    },
+    {
+      "slot": 2,
+      "role": "secondary",
+      "alt": "2.5-Inch Wide Mouth Opening and Leakproof Loop-Top Cap Detail",
+      "width": 1500,
+      "height": 1500,
+      "whiteBg": false,
+      "notes": "Cap and thread detail."
+    }
+  ],
+  "rawProductFacts": {
+    "productType": "Reusable Wide-Mouth Tritan Renew Hiking Water Bottle",
+    "capacity": "32 fl oz (1000 ml)",
+    "material": "Eastman Tritan Renew copolyester derived from 50% recycled plastic waste (BPA/BPS-free)",
+    "dimensionsExpanded": "3.5 x 3.5 x 8.25 inches",
+    "weight": "6.25 oz (177.25 g)",
+    "temperatureRange": "Sub-freezing to boiling-safe cold and warm beverages",
+    "colorOptions": ["Clear", "Slate Blue", "Aubergine"],
+    "coreFeatures": [
+      "Made from certified Tritan Renew material derived from 50% recycled plastic waste",
+      "2.5-inch (63mm) wide mouth fits ice cubes and backcountry water filters",
+      "Semi-buttress continuous threads prevent leaks during active travel",
+      "Attached loop-top screw cap prevents lid loss",
+      "Top-rack dishwasher safe and impact-resistant"
+    ],
+    "targetAudience": ["Hikers", "Backpackers", "Campers", "Students", "Eco-conscious commuters"],
+    "packageContents": ["1x 32oz wide-mouth bottle with tethered loop-top cap"]
+  }
+}

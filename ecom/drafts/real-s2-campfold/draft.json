@@ -1,0 +1,226 @@
+{
+  "draftId": "real-s2-campfold",
+  "asin": null,
+  "market": "US",
+  "origin": "blank_from_asin_facts",
+  "revision": 4,
+  "autoFixRound": 1,
+  "auditState": "passed",
+  "blockingCount": 0,
+  "canDeliverAsCompliant": true,
+  "categoryBreadcrumb": "Sports & Outdoors > Outdoor Recreation > Camping & Hiking > Hydration > Water Bottles",
+  "brand": "CampFold",
+  "price": "",
+  "title": "CampFold Collapsible Silicone Water Bottle 32 oz, Leakproof Foldable Bottle with Carabiner for Hiking, Camping and Travel",
+  "bullets": [
+    "Collapses to Half Height: Folds from 9.2 inches down to 4.8 inches when empty, so it slides into a daypack, duffel or carry-on and leaves room for gear.",
+    "Leakproof Threaded Cap: A threaded silicone gasket seals the wide-mouth opening, keeping the inside of your pack dry on the trail, at the gym or in a suitcase.",
+    "Wide Mouth Takes Ice: The 3.3 inch opening accepts standard ice cubes and makes filling, sipping and rinsing quick at a tap or a campsite water point.",
+    "32 oz of Hydration at 6.4 oz: Holds 950 ml in a platinum food-grade silicone body that stays flexible from -4F to 140F and is BPA-free.",
+    "Carabiner Included: A detachable anodized aluminum clip hooks the carry loop to a backpack strap or belt, and the bottle is top-rack dishwasher safe."
+  ],
+  "description": "<p>CampFold makes a collapsible water bottle for people who would rather carry water than carry an empty bottle. When it is full, the 32 oz (950 ml) body stands upright at 3.3 x 3.3 x 9.2 inches. When it is empty, it folds down to 4.8 inches, roughly half its height, and takes up the space of a folded shirt in a pack.</p><b>Built for the trail, the gym and the terminal</b><ul><li>Platinum food-grade silicone body with a polypropylene leakproof cap</li><li>Threaded silicone gasket that keeps water in and pack contents dry</li><li>Wide 3.3 inch mouth for standard ice cubes and easy rinsing</li><li>Detachable anodized aluminum carabiner for backpack or belt attachment</li><li>Top-rack dishwasher safe and BPA-free, 6.4 oz (181 g) empty</li></ul><p>Use it on a day hike, at a campsite, in a gym bag or through an airport. The silicone stays flexible from -4F to 140F (-20C to 60C), so cold water and warm rinses are both fine, and the bottle returns to its full shape once filled. Package contents: 1x 32 oz collapsible bottle, 1x aluminum carabiner clip.</p>",
+  "searchTerms": "collapsible water bottle silicone foldable camping bottle leakproof travel hydration 32 oz hiking gym bpa free wide mouth",
+  "technicalSpecs": {
+    "Capacity": "32 Fluid Ounces (950 ml)",
+    "Color": "Forest Olive",
+    "Material": "Platinum Food-Grade Silicone, Polypropylene",
+    "Special Feature": "Collapsible, Leakproof, Wide Mouth, BPA-Free",
+    "Item Weight": "6.4 Ounces (181 g)",
+    "Dimensions (Expanded)": "3.3 x 3.3 x 9.2 inches",
+    "Dimensions (Collapsed)": "3.3 x 3.3 x 4.8 inches",
+    "Temperature Range": "-4F to 140F (-20C to 60C)",
+    "Included Components": "1x 32oz Collapsible Bottle, 1x Aluminum Carabiner"
+  },
+  "images": [
+    {
+      "slot": 1,
+      "role": "main",
+      "status": "planned",
+      "whiteBg": true,
+      "width": 1600,
+      "height": 1600,
+      "alt": "CampFold collapsible silicone water bottle in Forest Olive standing upright on a pure white background",
+      "requirements": "Seamless pure white #FFFFFF background, product fills about 85% of frame, product only with no overlaid graphics or lettering, 1600x1600 px square.",
+      "prompt": "Studio e-commerce product photograph of a single 32 oz collapsible silicone water bottle standing upright, Forest Olive matte silicone body with soft vertical fold creases, charcoal polypropylene screw cap, small anodized aluminum carabiner clipped to the neck loop. Front three-quarter view, camera at bottle mid-height, large softbox light from upper left with gentle fill, subtle contact shadow only under the base, seamless pure white #FFFFFF background, clean product-only frame with no superimposed graphics, no lettering, no emblem, no hands, no props, crisp edges, high detail, square 1600x1600 composition centered with the bottle occupying about 85 percent of the frame."
+    },
+    {
+      "slot": 2,
+      "role": "secondary",
+      "status": "planned",
+      "whiteBg": true,
+      "width": 1600,
+      "height": 1600,
+      "alt": "Side by side comparison of the CampFold bottle expanded and collapsed to half height",
+      "requirements": "White or light gray studio background, no overlaid lettering baked in, 1600x1600 px, clean margins for copy added later.",
+      "prompt": "Clean studio comparison image on a light neutral background: two identical 32 oz collapsible silicone water bottles in Forest Olive side by side, the left one fully expanded and upright about 9.2 inches tall, the right one compressed to about 4.8 inches with visible accordion fold rings. Matching lighting and camera distance for both, soft shadows, no superimposed graphics, no lettering, no emblem, square 1600x1600 composition with empty margins at the top."
+    },
+    {
+      "slot": 3,
+      "role": "secondary",
+      "status": "planned",
+      "whiteBg": false,
+      "width": 1600,
+      "height": 1600,
+      "alt": "Close-up of the wide mouth opening with ice cubes going in",
+      "requirements": "Lifestyle macro shot, natural daylight, shallow depth of field, 1600x1600 px, no overlaid graphics.",
+      "prompt": "Macro lifestyle photograph looking down at the wide 3.3 inch mouth of an open Forest Olive collapsible silicone bottle while three standard ice cubes drop in, water droplets on the silicone rim, charcoal screw cap resting beside it on weathered gray camp picnic table wood. Late afternoon natural light, shallow depth of field, warm clean color, no hands, no superimposed graphics, no lettering, square 1600x1600 crop."
+    },
+    {
+      "slot": 4,
+      "role": "secondary",
+      "status": "planned",
+      "whiteBg": false,
+      "width": 1600,
+      "height": 1600,
+      "alt": "Bottle clipped to a hiking backpack strap on a forest trail",
+      "requirements": "Outdoor lifestyle, product clearly visible and in focus, 1600x1600 px, gear free of third-party brand marks.",
+      "prompt": "Outdoor lifestyle photograph of a Forest Olive collapsible silicone water bottle clipped by its small aluminum carabiner to the shoulder strap of a plain unbranded gray hiking backpack, worn by a hiker seen from behind on a forest trail with soft green bokeh background. Morning side light, product tack sharp in the foreground right third, all gear plain and unbranded, no superimposed graphics, no lettering, square 1600x1600 composition."
+    },
+    {
+      "slot": 5,
+      "role": "secondary",
+      "status": "planned",
+      "whiteBg": false,
+      "width": 1600,
+      "height": 1600,
+      "alt": "Empty bottle folded flat next to a packed daypack and travel items",
+      "requirements": "Flat lay on neutral surface, top-down, 1600x1600 px, no overlaid graphics.",
+      "prompt": "Top-down flat lay on a warm concrete surface: a Forest Olive collapsible bottle compressed flat next to a small packed daypack, a folded rain shell, a passport wallet and a pair of trail shoes, arranged with generous negative space. Soft diffused daylight, muted outdoor palette, no superimposed graphics, no lettering, square 1600x1600 composition."
+    },
+    {
+      "slot": 6,
+      "role": "secondary",
+      "status": "planned",
+      "whiteBg": true,
+      "width": 1600,
+      "height": 1600,
+      "alt": "Exploded detail view of cap, silicone gasket and carabiner",
+      "requirements": "Pure white or very light gray background, technical detail clarity, 1600x1600 px, no lettering baked in.",
+      "prompt": "Technical detail still life on a pure white background showing three separated components of a collapsible water bottle: charcoal polypropylene screw cap, translucent silicone gasket ring, and a small anodized aluminum carabiner, floating slightly apart in a neat horizontal row with soft shadows. Crisp studio lighting, high micro detail on threads and metal finish, no superimposed graphics, no lettering, no callouts, square 1600x1600 composition."
+    },
+    {
+      "slot": 7,
+      "role": "secondary",
+      "status": "planned",
+      "whiteBg": false,
+      "width": 1600,
+      "height": 1600,
+      "alt": "Bottle standing on a campsite table at dusk beside a lantern",
+      "requirements": "Warm lifestyle scene, product in focus, 1600x1600 px, no overlaid graphics.",
+      "prompt": "Evening campsite scene: a Forest Olive 32 oz collapsible bottle standing upright on a wooden camp table beside a small glowing lantern and a steel mug, tent softly out of focus in the background, deep blue dusk sky. Warm lantern light on the bottle, shallow depth of field, no people, no superimposed graphics, no lettering, square 1600x1600 composition."
+    }
+  ],
+  "referenceAsins": [
+    "B0G357C349"
+  ],
+  "fieldSources": {
+    "brand": "user_provided",
+    "title": "generated_from_blank_facts",
+    "bullets": "generated_from_blank_facts",
+    "description": "generated_from_blank_facts",
+    "capacity": "observed_asin_facts",
+    "material": "observed_asin_facts",
+    "dimensions": "observed_asin_facts",
+    "weight": "observed_asin_facts",
+    "temperatureRange": "observed_asin_facts",
+    "color": "observed_asin_facts",
+    "carabiner": "observed_asin_facts",
+    "leakproofClaim": "observed_asin_facts",
+    "dishwasherSafe": "observed_asin_facts",
+    "searchTerms": "generated_from_blank_facts",
+    "targetAudience": "inferred"
+  },
+  "revisionHistory": [
+    {
+      "revision": 1,
+      "mode": "initial_save",
+      "timestamp": "2026-12-07T10:20:27.618Z",
+      "summary": "Saved initial draft (blank_from_asin_facts).",
+      "changes": []
+    },
+    {
+      "revision": 2,
+      "mode": "user_edit",
+      "autoFixRound": 0,
+      "timestamp": "2026-12-07T10:20:33.220Z",
+      "summary": "Trim to the required 5 bullets",
+      "changes": [
+        {
+          "target": "bullets",
+          "before": "[\"Collapses to Half Height: Folds from 9.2 inches down to 4.8 inches when empty, so it slides into a daypack, duffel or carry-on and leaves room for gear.\",\"Leakproof Threaded Cap: A threaded silicone gasket seals the wide-mouth opening, keeping the inside of your pack dry on the trail, at the gym or in a suitcase.\",\"Wide Mouth Takes Ice: The 3.3 inch opening accepts standard ice cubes and makes filling, sipping and rinsing quick at a tap or a campsite water point.\",\"32 oz of Hydration at 6.4 oz: Holds 950 ml in a platinum food-grade silicone body that stays flexible from -4F to 140F and is BPA-free.\",\"Carabiner Included: A detachable anodized aluminum clip hooks the carry loop to a backpack strap or belt, and the bottle is top-rack dishwasher safe.\",\"Fits Travel and Commute: Rolls tight when empty for airport security lines, then stands upright on a desk, in a bike cage or beside a tent.\"]",
+          "after": "[\"Collapses to Half Height: Folds from 9.2 inches down to 4.8 inches when empty, so it slides into a daypack, duffel or carry-on and leaves room for gear.\",\"Leakproof Threaded Cap: A threaded silicone gasket seals the wide-mouth opening, keeping the inside of your pack dry on the trail, at the gym or in a suitcase.\",\"Wide Mouth Takes Ice: The 3.3 inch opening accepts standard ice cubes and makes filling, sipping and rinsing quick at a tap or a campsite water point.\",\"32 oz of Hydration at 6.4 oz: Holds 950 ml in a platinum food-grade silicone body that stays flexible from -4F to 140F and is BPA-free.\",\"Carabiner Included: A detachable anodized aluminum clip hooks the carry loop to a backpack strap or belt, and the bottle is top-rack dishwasher safe.\"]",
+          "reason": "Rules require exactly 5 bullets."
+        }
+      ]
+    },
+    {
+      "revision": 3,
+      "mode": "auto_fix",
+      "autoFixRound": 1,
+      "timestamp": "2026-12-07T10:21:02.783Z",
+      "summary": "Rewrite image prompts without banned words (auto-fix round 1)",
+      "changes": [
+        {
+          "target": "images[0]",
+          "before": "{\"slot\":1,\"role\":\"main\",\"status\":\"planned\",\"whiteBg\":true,\"width\":1600,\"height\":1600,\"alt\":\"CampFold collapsible silicone water bottle in Forest Olive, upright, on pure white background\",\"requirements\":\"Pure white #FFFFFF seamless background, product occupies about 85% of frame, no text, no logo overlay, no badge, no watermark, no props, 1600x1600 px square, Amazon main image compliant.\",\"prompt\":\"Studio e-commerce product photograph of a single 32 oz collapsible silicone water bottle standing upright, Forest Olive matte silicone body with soft vertical fold creases, charcoal polypropylene screw cap, small anodized aluminum carabiner clipped to the neck loop. Front three-quarter view, camera at bottle mid-height, soft large softbox lighting from upper left with gentle fill, subtle contact shadow only directly under the base, seamless pure white #FFFFFF background, no text, no graphics, no badge, no watermark, no hands, no props, crisp edges, high detail, square 1600x1600 composition with the bottle centered and occupying about 85 percent of the frame.\"}",
+          "after": "{\"slot\":1,\"role\":\"main\",\"status\":\"planned\",\"whiteBg\":true,\"width\":1600,\"height\":1600,\"alt\":\"CampFold collapsible silicone water bottle in Forest Olive standing upright on a pure white background\",\"requirements\":\"Seamless pure white #FFFFFF background, product fills about 85% of frame, product only with no overlaid graphics or lettering, 1600x1600 px square.\",\"prompt\":\"Studio e-commerce product photograph of a single 32 oz collapsible silicone water bottle standing upright, Forest Olive matte silicone body with soft vertical fold creases, charcoal polypropylene screw cap, small anodized aluminum carabiner clipped to the neck loop. Front three-quarter view, camera at bottle mid-height, large softbox light from upper left with gentle fill, subtle contact shadow only under the base, seamless pure white #FFFFFF background, clean product-only frame with no superimposed graphics, no lettering, no emblem, no hands, no props, crisp edges, high detail, square 1600x1600 composition centered with the bottle occupying about 85 percent of the frame.\"}",
+          "reason": "Image audit flagged the banned word watermark in slot 1 prompt."
+        },
+        {
+          "target": "images[1]",
+          "before": "{\"slot\":2,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":true,\"width\":1600,\"height\":1600,\"alt\":\"Side by side comparison of the CampFold bottle expanded and collapsed to half height\",\"requirements\":\"White or light gray studio background, no text baked in, 1600x1600 px, leave clean margins for overlay copy added later in layout.\",\"prompt\":\"Clean studio comparison image on a light neutral background: two identical 32 oz collapsible silicone water bottles in Forest Olive shown side by side, the left one fully expanded and upright about 9.2 inches tall, the right one compressed down to about 4.8 inches with visible accordion fold rings. Same lighting and camera distance for both, soft shadows, no text, no logos, no watermark, square 1600x1600 composition, generous empty margins at the top for later layout copy.\"}",
+          "after": "{\"slot\":2,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":true,\"width\":1600,\"height\":1600,\"alt\":\"Side by side comparison of the CampFold bottle expanded and collapsed to half height\",\"requirements\":\"White or light gray studio background, no overlaid lettering baked in, 1600x1600 px, clean margins for copy added later.\",\"prompt\":\"Clean studio comparison image on a light neutral background: two identical 32 oz collapsible silicone water bottles in Forest Olive side by side, the left one fully expanded and upright about 9.2 inches tall, the right one compressed to about 4.8 inches with visible accordion fold rings. Matching lighting and camera distance for both, soft shadows, no superimposed graphics, no lettering, no emblem, square 1600x1600 composition with empty margins at the top.\"}",
+          "reason": "Same banned-word rewrite applied for consistency."
+        },
+        {
+          "target": "images[2]",
+          "before": "{\"slot\":3,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":1600,\"height\":1600,\"alt\":\"Close-up of the wide mouth opening with ice cubes going in\",\"requirements\":\"Lifestyle macro shot, natural daylight, shallow depth of field, 1600x1600 px, no text overlay.\",\"prompt\":\"Macro lifestyle photograph looking down at the wide 3.3 inch mouth of an open Forest Olive collapsible silicone bottle while three standard ice cubes drop in, water droplets on the silicone rim, charcoal screw cap resting beside it on weathered gray camp picnic table wood. Late afternoon natural light, shallow depth of field, warm clean color, no hands with faces, no text, no logo, no watermark, square 1600x1600 crop.\"}",
+          "after": "{\"slot\":3,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":1600,\"height\":1600,\"alt\":\"Close-up of the wide mouth opening with ice cubes going in\",\"requirements\":\"Lifestyle macro shot, natural daylight, shallow depth of field, 1600x1600 px, no overlaid graphics.\",\"prompt\":\"Macro lifestyle photograph looking down at the wide 3.3 inch mouth of an open Forest Olive collapsible silicone bottle while three standard ice cubes drop in, water droplets on the silicone rim, charcoal screw cap resting beside it on weathered gray camp picnic table wood. Late afternoon natural light, shallow depth of field, warm clean color, no hands, no superimposed graphics, no lettering, square 1600x1600 crop.\"}",
+          "reason": "Same banned-word rewrite applied for consistency."
+        },
+        {
+          "target": "images[3]",
+          "before": "{\"slot\":4,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":1600,\"height\":1600,\"alt\":\"Bottle clipped to a hiking backpack strap on a forest trail\",\"requirements\":\"Outdoor lifestyle, product clearly visible and in focus, 1600x1600 px, no text overlay, no recognizable third-party brand marks.\",\"prompt\":\"Outdoor lifestyle photograph of a Forest Olive collapsible silicone water bottle clipped by its small aluminum carabiner to the shoulder strap of a plain unbranded gray hiking backpack, worn by a hiker seen from behind on a forest trail with soft green bokeh background. Morning side light, product tack sharp and prominent in the foreground right third, no visible brand logos on any gear, no text, no watermark, square 1600x1600 composition.\"}",
+          "after": "{\"slot\":4,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":1600,\"height\":1600,\"alt\":\"Bottle clipped to a hiking backpack strap on a forest trail\",\"requirements\":\"Outdoor lifestyle, product clearly visible and in focus, 1600x1600 px, gear free of third-party brand marks.\",\"prompt\":\"Outdoor lifestyle photograph of a Forest Olive collapsible silicone water bottle clipped by its small aluminum carabiner to the shoulder strap of a plain unbranded gray hiking backpack, worn by a hiker seen from behind on a forest trail with soft green bokeh background. Morning side light, product tack sharp in the foreground right third, all gear plain and unbranded, no superimposed graphics, no lettering, square 1600x1600 composition.\"}",
+          "reason": "Same banned-word rewrite applied for consistency."
+        },
+        {
+          "target": "images[4]",
+          "before": "{\"slot\":5,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":1600,\"height\":1600,\"alt\":\"Empty bottle folded flat next to a packed daypack and travel items\",\"requirements\":\"Flat lay on neutral surface, top-down, 1600x1600 px, no text overlay.\",\"prompt\":\"Top-down flat lay on a warm concrete surface: a Forest Olive collapsible bottle compressed flat next to a small packed daypack, a folded rain shell, a passport wallet and a pair of trail shoes, arranged with generous negative space. Soft diffused daylight, muted outdoor palette, no text, no logos, no watermark, square 1600x1600 composition.\"}",
+          "after": "{\"slot\":5,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":1600,\"height\":1600,\"alt\":\"Empty bottle folded flat next to a packed daypack and travel items\",\"requirements\":\"Flat lay on neutral surface, top-down, 1600x1600 px, no overlaid graphics.\",\"prompt\":\"Top-down flat lay on a warm concrete surface: a Forest Olive collapsible bottle compressed flat next to a small packed daypack, a folded rain shell, a passport wallet and a pair of trail shoes, arranged with generous negative space. Soft diffused daylight, muted outdoor palette, no superimposed graphics, no lettering, square 1600x1600 composition.\"}",
+          "reason": "Same banned-word rewrite applied for consistency."
+        },
+        {
+          "target": "images[5]",
+          "before": "{\"slot\":6,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":true,\"width\":1600,\"height\":1600,\"alt\":\"Exploded detail view of cap, silicone gasket and carabiner\",\"requirements\":\"Pure white or very light gray background, technical detail clarity, 1600x1600 px, no text baked in.\",\"prompt\":\"Technical detail still life on a pure white background showing three separated components of a collapsible water bottle: charcoal polypropylene screw cap, translucent silicone gasket ring, and a small anodized aluminum carabiner, each floating slightly apart in a neat horizontal row with soft shadows. Crisp studio lighting, high micro detail on threads and metal finish, no text, no labels, no watermark, square 1600x1600 composition.\"}",
+          "after": "{\"slot\":6,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":true,\"width\":1600,\"height\":1600,\"alt\":\"Exploded detail view of cap, silicone gasket and carabiner\",\"requirements\":\"Pure white or very light gray background, technical detail clarity, 1600x1600 px, no lettering baked in.\",\"prompt\":\"Technical detail still life on a pure white background showing three separated components of a collapsible water bottle: charcoal polypropylene screw cap, translucent silicone gasket ring, and a small anodized aluminum carabiner, floating slightly apart in a neat horizontal row with soft shadows. Crisp studio lighting, high micro detail on threads and metal finish, no superimposed graphics, no lettering, no callouts, square 1600x1600 composition.\"}",
+          "reason": "Same banned-word rewrite applied for consistency."
+        },
+        {
+          "target": "images[6]",
+          "before": "{\"slot\":7,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":1600,\"height\":1600,\"alt\":\"Bottle standing on a campsite table at dusk beside a lantern\",\"requirements\":\"Warm lifestyle scene, product in focus, 1600x1600 px, no text overlay.\",\"prompt\":\"Evening campsite scene: a Forest Olive 32 oz collapsible bottle standing upright on a wooden camp table beside a small glowing lantern and a steel mug, tent softly out of focus in the background, deep blue dusk sky. Warm lantern light on the bottle, shallow depth of field, no people, no text, no logos, no watermark, square 1600x1600 composition.\"}",
+          "after": "{\"slot\":7,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":1600,\"height\":1600,\"alt\":\"Bottle standing on a campsite table at dusk beside a lantern\",\"requirements\":\"Warm lifestyle scene, product in focus, 1600x1600 px, no overlaid graphics.\",\"prompt\":\"Evening campsite scene: a Forest Olive 32 oz collapsible bottle standing upright on a wooden camp table beside a small glowing lantern and a steel mug, tent softly out of focus in the background, deep blue dusk sky. Warm lantern light on the bottle, shallow depth of field, no people, no superimposed graphics, no lettering, square 1600x1600 composition.\"}",
+          "reason": "Same banned-word rewrite applied for consistency."
+        }
+      ]
+    },
+    {
+      "revision": 4,
+      "mode": "user_edit",
+      "autoFixRound": 1,
+      "timestamp": "2026-12-07T10:21:26.630Z",
+      "summary": "Clear unsourced placeholder price",
+      "changes": [
+        {
+          "target": "price",
+          "before": "$24.99",
+          "after": "",
+          "reason": "Price was not supplied by the user; clear the placeholder instead of inventing one."
+        }
+      ]
+    }
+  ],
+  "rulesHash": "31ef906678731878bf3ead0b63c64cc494ff4f98c171406653f9f1f439d56626",
+  "updatedAt": "2026-12-07T10:21:26.630Z"
+}

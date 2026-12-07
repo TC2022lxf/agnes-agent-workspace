@@ -50,7 +50,7 @@ Agnes Web 只有一套内置主题，工作台、设置和独立管理页共用�
 | --- | --- | --- |
 | 字体族 | `--font-sans`、`--font-mono` | 系统字体栈：SF、Segoe UI、已安装时的 Inter，中文使用 PingFang SC 及各平台对应字体。不下载网络字体。 |
 | 字号 | `--font-size-xs` … `--font-size-2xl`、`--font-size-caption`、`--font-size-title` | 12、13、14（基准）、16、18、20、24 px；分组标签与行说明 12.5px；页面标题 26px 粗体（`--font-weight-bold`、`--tracking-title`，中日韩文字不收紧字距）。 |
-| 阅读 | `--font-size-prose`、`--line-height-prose`、`--measure-prose` | 对话正文 14px、行高 1.7、行宽 72ch；代码与表格使用整行宽度。 |
+| 阅读 | `--font-size-prose`、`--line-height-prose`、`--measure-prose` | 对话正文 14px、行高 1.7、行宽 100%（与聊天内容列 `--chat-content-width` 及标题、分隔线、代码、表格对齐）。 |
 | 正文行高 | `--line-height-body` | 1.6，中文正文的下限。 |
 | 圆角 | `--radius-chip`、`--radius-control`、`--radius-segmented`、`--radius-tile`、`--radius-card`、`--radius-surface`、`--radius-modal`、`--radius-popover`、`--radius-menu-item`、`--radius-composer`、`--radius-pill` | 尺度为 8 / 10 / 14 / 20。小标签、按钮、输入框、弹出按钮、菜单行与导航项 8px；分段轨道与图标块 10px；分组卡片、面板、菜单与浮层 14px；弹窗 20px；输入卡 24px；胶囊形只用于徽标和开关。浏览器支持 `corner-shape: squircle` 时，共享表面使用连续圆角，并按 `--corner-scale`（1.3）放大半径；不支持时保持普通圆角。 |
 | 控件尺寸 | `--control-height`、`--control-height-sm`、`--control-height-xs`、`--control-height-form`、`--control-height-touch`、`--menu-item-height`、`--row-min-height`、`--switch-width`、`--switch-height`、`--switch-knob` | 按钮、弹出按钮与图标按钮 28px；紧凑按钮与分段 24px；文本输入框 32px，手机宽度下升到 44px 的触控目标；菜单行 26px；设置行最小高 46px；开关 38×22，旋钮 18px。 |

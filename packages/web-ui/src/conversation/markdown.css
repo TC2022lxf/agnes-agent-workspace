@@ -147,7 +147,7 @@
     white-space: pre;
   }
 
-  /* Reading measure applies to prose; code and data keep the full message width. */
+  /* Prose fills the conversation reading column by default; skins may still narrow --measure-prose. */
   .conversation-markdown :is(p, ul, ol, blockquote) {
     max-width: var(--measure-prose);
   }

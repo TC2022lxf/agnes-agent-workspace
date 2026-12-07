@@ -19,6 +19,8 @@ export type ClientDocumentKind = 'text' | 'markdown' | 'html' | 'image' | 'pdf' 
 export type ClientImageResource = Readonly<{
   artifact: ClientImageArtifact
   url: string
+  /** True when an oversized raster image (> 3 MiB) was downscaled/re-encoded for inline preview. */
+  compressed?: boolean
   release(): void
 }>
 
@@ -32,6 +34,8 @@ export type ClientDocumentResource = Readonly<{
   /** UTF-8 text for text kinds; authorized base64 bytes for PDF rasterization. */
   content?: string
   url?: string
+  /** True when an oversized raster image (> 3 MiB) was downscaled/re-encoded for preview. */
+  compressed?: boolean
   release(): void
 }>
 
@@ -70,6 +74,11 @@ export type SessionClientHandle = {
   readonly id: string
   readonly listeners: Set<(...args: never[]) => void>
   projectUI(): Promise<unknown>
+  readToolDetail?(
+    callSeq: number,
+    resultSeq?: number,
+    options?: { signal?: AbortSignal },
+  ): Promise<{ result?: { structured?: unknown } }>
   prompt(input: unknown): Promise<unknown>
   steer(input: unknown): Promise<unknown>
   followUp(input: unknown): Promise<unknown>

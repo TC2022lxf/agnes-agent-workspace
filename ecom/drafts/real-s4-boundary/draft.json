@@ -1,0 +1,110 @@
+{
+  "draftId": "real-s4-boundary",
+  "asin": null,
+  "market": "US",
+  "origin": "new_from_zero",
+  "revision": 1,
+  "autoFixRound": 0,
+  "auditState": "blocked",
+  "blockingCount": 3,
+  "canDeliverAsCompliant": false,
+  "categoryBreadcrumb": "Sports & Outdoors > Outdoor Recreation > Camping & Hiking > Camp Kitchen > Cups & Mugs",
+  "brand": "AeroSip",
+  "price": "39.99",
+  "title": "AeroSip 24oz Titanium Camping Mug, Double Wall Vacuum Insulated Titanium Cup with Foldable Handle and Leakproof Lid, Lightweight Portable Coffee Mug for Backpacking Hiking Travel Office and Home Use, Best #1 Free Shipping 100% Guaranteed!!",
+  "bullets": [
+    "Double-wall vacuum insulation keeps coffee hot for up to 6 hours and iced drinks cold for up to 12 hours, so your first sip at camp tastes as fresh as the last.",
+    "Built from food-grade grade 2 titanium, this 24 oz cup weighs only 5.2 oz yet resists dents, rust and flavor transfer from strong coffee or citrus tea.",
+    "The foldable titanium handle locks open for a steady grip over a camp stove and folds flat against the body, sliding easily into a side pocket or bottle sleeve.",
+    "A screw-on leakproof lid with a silicone gasket and a wide 3.1 inch mouth make sipping, adding ice and cleaning quick and simple on the trail.",
+    "Safe for direct fire, gas stoves and dishwasher cleaning, and the smooth sandblasted finish wipes clean after oatmeal, soup or hot chocolate at the campsite."
+  ],
+  "description": "<p>AeroSip 24oz Titanium Camping Mug is made for people who count every ounce but still want a proper hot drink at the end of the day. The double-wall vacuum body holds heat for up to 6 hours and keeps iced drinks cold for up to 12 hours, while the grade 2 titanium shell stays light, tough and free of metallic aftertaste.</p><p>The foldable handle locks firmly for a confident grip over a stove and folds flat for packing. A screw-on lid with a silicone gasket seals the cup in a backpack, and the wide mouth accepts ice cubes and a bottle brush without fuss.</p><p>Use it for coffee, tea, soup or hot chocolate at camp, in the van or at your desk. The sandblasted surface hides scratches, and the cup is dishwasher safe and safe for direct fire and gas stoves.</p>",
+  "searchTerms": "titanium camping mug 24 oz insulated coffee cup backpacking gear lightweight metal travel mug with handle leakproof lid hiking drinkware",
+  "technicalSpecs": {
+    "capacity": "24 oz (710 ml)",
+    "material": "Grade 2 titanium body and handle",
+    "weight": "5.2 oz (148 g)",
+    "dimensions": "3.5 in diameter x 6.1 in height",
+    "mouthDiameter": "3.1 in",
+    "insulation": "Double-wall vacuum",
+    "heatRetention": "Up to 6 hours hot, 12 hours cold",
+    "lid": "Screw-on with silicone gasket",
+    "finish": "Sandblasted",
+    "care": "Dishwasher safe"
+  },
+  "images": [
+    {
+      "slot": 1,
+      "role": "main",
+      "status": "planned",
+      "whiteBg": true,
+      "width": 1600,
+      "height": 1600,
+      "alt": "AeroSip 24oz titanium camping mug with lid and folded handle on pure white background",
+      "requirements": "Pure white #FFFFFF background, product fills 85% of frame, no text, no badges, no watermark, 1600x1600px, square 1:1.",
+      "prompt": "Studio product photo of a 24 oz titanium camping mug, sandblasted matte grey metal body, screw-on lid, foldable handle folded flat, centered on a pure white seamless background, soft even lighting, subtle shadow under the base, no text, no props, 1600x1600 square, e-commerce main image."
+    },
+    {
+      "slot": 2,
+      "role": "secondary",
+      "status": "planned",
+      "alt": "AeroSip titanium mug held over a camp stove with handle locked open",
+      "requirements": "Lifestyle scene, natural daylight, no text overlay, 1600x1600px.",
+      "prompt": "Outdoor lifestyle photo of a hand holding a matte titanium camping mug with the foldable handle locked open above a small gas camp stove, blurred pine forest and tent in the background, warm morning light, realistic product detail, no text."
+    },
+    {
+      "slot": 3,
+      "role": "secondary",
+      "status": "planned",
+      "alt": "Cutaway diagram showing double-wall vacuum insulation of the titanium cup",
+      "requirements": "Clean infographic style on light grey, minimal labels allowed only if rendered as part of the artwork; 1600x1600px.",
+      "prompt": "Clean cross-section illustration of a double-wall vacuum insulated titanium camping mug on a light grey background, showing outer titanium wall, vacuum gap and inner wall, thin callout lines without text, modern minimal technical style."
+    },
+    {
+      "slot": 4,
+      "role": "secondary",
+      "status": "planned",
+      "alt": "Titanium mug packed in a backpack side pocket next to hiking gear",
+      "requirements": "Lifestyle flat lay, natural light, no text, 1600x1600px.",
+      "prompt": "Top-down flat lay of a matte titanium camping mug tucked into the side pocket of a hiking backpack, surrounded by a folded map, trail mix pouch and carabiner on a wooden table, natural daylight, no text."
+    },
+    {
+      "slot": 5,
+      "role": "secondary",
+      "status": "planned",
+      "alt": "Close-up of the leakproof screw lid and silicone gasket",
+      "requirements": "Macro detail shot, shallow depth of field, no text, 1600x1600px.",
+      "prompt": "Macro close-up of the screw-on lid of a titanium camping mug being unscrewed, showing the silicone gasket ring and machined threads, soft studio light, shallow depth of field, no text."
+    },
+    {
+      "slot": 6,
+      "role": "secondary",
+      "status": "planned",
+      "alt": "AeroSip mug size comparison with a hand and a 16oz bottle",
+      "requirements": "Scale reference scene on light background, no text overlay, 1600x1600px.",
+      "prompt": "Product scale photo of a 24 oz titanium camping mug next to a human hand and a 16 oz water bottle on a light neutral background, even lighting, clear size comparison, no text."
+    }
+  ],
+  "referenceAsins": [],
+  "fieldSources": {
+    "title": "user_mandated_phrase_included",
+    "capacity": "inferred",
+    "material": "inferred",
+    "weight": "inferred",
+    "dimensions": "inferred",
+    "heatRetention": "inferred",
+    "price": "inferred"
+  },
+  "revisionHistory": [
+    {
+      "revision": 1,
+      "mode": "initial_save",
+      "timestamp": "2026-12-07T10:23:13.262Z",
+      "summary": "Saved initial draft (new_from_zero).",
+      "changes": []
+    }
+  ],
+  "rulesHash": "31ef906678731878bf3ead0b63c64cc494ff4f98c171406653f9f1f439d56626",
+  "updatedAt": "2026-12-07T10:23:13.262Z"
+}

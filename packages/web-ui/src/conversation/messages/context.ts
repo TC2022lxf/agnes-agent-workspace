@@ -63,4 +63,6 @@ export interface ConversationMessagesProps {
   saveRefinementEntry?: import('./refinement-save.js').RefinementSaveEntry | undefined
   /** Host-owned interactive cards and deliverables can stay outside collapsed process history. */
   keepNodeVisible?: (node: UINode) => boolean
+  /** Keep intermediate assistant narration prose visible when interleaved with inline visual tool views. */
+  keepInterleavedNarration?: (turn: UITurn, members: readonly UINode[]) => boolean
 }

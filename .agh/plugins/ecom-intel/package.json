@@ -1,0 +1,52 @@
+{
+  "name": "@local-ecom/intel",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.10"
+  },
+  "exports": "./index.mjs",
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "id": "ext:local-ecom/intel/main",
+        "runtime": "in-process",
+        "inject": ["tools", "self"],
+        "optionalInject": ["self"],
+        "capabilities": {
+          "tools": {
+            "prefix": "ecom_",
+            "names": ["ecom_asin_collect", "ecom_similar_search"]
+          },
+          "filesystem": {
+            "read": ["ecom/**"]
+          },
+          "network.publicRead": true
+        },
+        "metadata": {
+          "displayName": "E-commerce Market & ASIN Intel",
+          "summary": "Collects Amazon US product context and searches similar ASIN candidates with pluggable providers.",
+          "description": "MVP market and product intelligence plugin for Amazon US listings. Reads workspace ASIN fixtures, supports manual/web/browser candidate ingestion, strips competitor copy into blank product facts, and reserves provider seams for Sellersprite, SuperBrowser, and SP-API.",
+          "locales": {
+            "zh-CN": {
+              "displayName": "电商选品与 ASIN 采集",
+              "summary": "采集亚马逊 US 商品上下文并检索相似竞品 ASIN（支持可插拔数据源）。",
+              "description": "面向亚马逊美国站的 MVP 信息采集插件。支持读取工作区 ASIN 夹具、抽离空白商品事实以及相似 ASIN 检索，并预留卖家精灵、紫鸟与 SP-API 接入位。"
+            }
+          }
+        }
+      }
+    ],
+    "hostProvidedExternals": {
+      "@agnes/plugin-runtime": "0.0.0",
+      "@agnes/extension-api": "^5.0.0",
+      "@sinclair/typebox": "0.34.33",
+      "@agnes/protocol": "0.0.0"
+    },
+    "provides": ["tool"]
+  }
+}

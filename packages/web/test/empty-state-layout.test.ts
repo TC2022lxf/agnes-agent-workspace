@@ -44,6 +44,8 @@ describe('empty session layout', () => {
     expect(rule('#transcript')).not.toMatch(/padding/)
     expect(rule('#transcript-content')).toMatch(/width: min\(100%, var\(--chat-content-width\)\)/)
     expect(rule('#transcript-content')).toMatch(/margin-inline: auto/)
+    // 正文（p / ul / ol / blockquote）应与标题、分隔线、表格同宽，不再在已限宽的对话列内二次缩窄。
+    expect(css).toMatch(/--measure-prose:\s*100%;/)
   })
 
   it('shows connection state in the shell connection bar, not in the top bar', () => {

@@ -78,4 +78,10 @@ Keep the suite growing only where behavior grows.
 - Preserve third-party licenses, copyright notices and source attribution. Update dependency provenance when changing dependencies.
 - Keep credentials, customer data, private traces, machine-specific configuration and internal project records out of the repository. Use isolated homes and synthetic accounts for tests.
 
+## Agent verification & guard routing
+
+- For Web UI / workbench / sidebar changes, follow `.agents/skills/ui-verify/SKILL.md`: look up the target in `tools/e2e-web/feature-map.json` via `node tools/e2e-web/verify-feature.mjs --find <keyword>` (or `--list`), implement the change, then run `verify-feature.mjs --feature <id>` and deliver its verification summary and screenshots.
+- When adding or refactoring a user-visible Web feature, spec, or entrypoint, update `tools/e2e-web/feature-map.json` in the same change (`tools/guards/src/feature-map.test.ts` enforces path and grep integrity).
+- Whenever a review catches a repeatable agent mistake or architectural violation, follow `.agents/skills/guard-author/SKILL.md` to turn the correction into a deterministic guard in `tools/guards/src/` (or Biome rule) with actionable root-cause error text instead of appending prose rules.
+
 Release requirements are in [release checks](docs/maintainers/release.md); document maintenance is described in [the maintenance guide](docs/maintainers/maintenance.md).

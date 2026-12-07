@@ -12,6 +12,8 @@ import {
   type SlotRegistry,
   SlotsProvider,
   type VoicePort,
+  workbenchNavigation,
+  workbenchPanels,
 } from '@agnes/web-client'
 import {
   conversationToolCardKind,
@@ -27,7 +29,10 @@ import {
   type ConversationMessagesProps,
   ConversationToolCard,
   ConversationTurnActions,
+  type ImageGalleryActionInput,
+  ImageGalleryToolCard,
   interactionToolPresentation,
+  isImageGalleryToolNode,
   type RefinementSaveEntry,
   type RefinementWithdraw,
   type TurnErrorActions,
@@ -287,8 +292,64 @@ function ScopedConversationMessages({
     },
     [resources, sessionScope, session],
   )
+  const readGalleryToolDetail = useCallback(
+    async (callSeq: number, resultSeq?: number, options?: { readonly signal?: AbortSignal }) => {
+      const handle = session?.handle
+      if (!handle?.readToolDetail) return undefined
+      return handle.readToolDetail(callSeq, resultSeq, options)
+    },
+    [session],
+  )
+  const loadGalleryImage = useMemo(
+    () =>
+      resources
+        ? (input: {
+            readonly laneId: string
+            readonly artifact: import('@agnes/web-ui/conversation').ImageGalleryArtifactRef
+          }) => resources.images.load(input)
+        : undefined,
+    [resources],
+  )
+  const downloadGalleryFile = useMemo(
+    () =>
+      resources
+        ? (input: {
+            readonly laneId: string
+            readonly artifact: import('@agnes/web-ui/conversation').ImageGalleryArtifactRef
+            readonly signal?: AbortSignal
+          }) => resources.files.load(input)
+        : undefined,
+    [resources],
+  )
+  const workbenchPanelVersion = useSyncExternalStore(workbenchPanels.subscribe, workbenchPanels.getSnapshot)
+  const hasDeliverablesPanel = useMemo(() => {
+    void workbenchPanelVersion
+    return Boolean(workbenchPanels.get('deliverables'))
+  }, [workbenchPanelVersion])
+  const hasDesignViewPanel = useMemo(() => {
+    void workbenchPanelVersion
+    return Boolean(workbenchPanels.get('design-view'))
+  }, [workbenchPanelVersion])
+  const inspectGalleryImage = useCallback(({ item, laneId }: ImageGalleryActionInput) => {
+    workbenchNavigation.open('deliverables', { sha256: item.ref.sha256, name: item.name, laneId })
+  }, [])
+  const editGalleryImage = useCallback(({ item, laneId }: ImageGalleryActionInput) => {
+    workbenchNavigation.open('design-view', {
+      artifact: item.ref,
+      name: item.name,
+      ...(item.savedPath ? { savedPath: item.savedPath } : {}),
+      laneId,
+      ts: Date.now(),
+    })
+  }, [])
   // Presentation contributions can replace native nodes with their own visible receipt.
   const cardVersion = useSyncExternalStore(conversationCards.subscribe, conversationCards.getSnapshot)
+  const toolViewVersion = useSyncExternalStore(
+    registry
+      ? (listener) => registry.subscribeBatched('tool.call.toolview', listener)
+      : noSessionSubscription,
+    () => registry?.getVersion('tool.call.toolview') ?? 0,
+  )
   // Catalog replacement can change text without changing the language tag.
   const localeChanges = useMemo(() => {
     let revision = 0
@@ -426,13 +487,33 @@ function ScopedConversationMessages({
     ),
   }
 
+  const hasClaimedToolView = useCallback(
+    (node: UINode) => {
+      void toolViewVersion
+      return (
+        node.kind === 'tool' &&
+        Boolean(
+          registry?.entriesOfSlot('tool.call.toolview').some((entry) => entry.options.key === node.name),
+        )
+      )
+    },
+    [registry, toolViewVersion],
+  )
+  const isPromotedToolView = useCallback(
+    (node: UINode) => hasClaimedToolView(node) || isImageGalleryToolNode(node),
+    [hasClaimedToolView],
+  )
   const keepNodeVisible = useCallback(
     (node: UINode) => {
       // A catalog revision may change a native card's visibility without changing its node.
       void cardVersion
-      return keepConversationCardVisible(node) || echoTexts.has(node.id)
+      return keepConversationCardVisible(node) || isPromotedToolView(node) || echoTexts.has(node.id)
     },
-    [cardVersion, echoTexts],
+    [cardVersion, isPromotedToolView, echoTexts],
+  )
+  const keepInterleavedNarration = useCallback(
+    (_turn: UITurn, members: readonly UINode[]) => members.some((node) => isPromotedToolView(node)),
+    [isPromotedToolView],
   )
   const native = useMemo<Omit<ConversationMessagesProps, 'nodes' | 'turns' | 'visibleNodeIds'>>(() => {
     return {
@@ -491,18 +572,31 @@ function ScopedConversationMessages({
                           {node.resultPreview}
                         </div>
                       )}
-                    <ConversationToolCard
-                      key={node.id}
-                      node={node}
-                      turnStatus={turnStatus}
-                      resultAppendix={appendix}
-                      icon={toolIconReact(node.name)}
-                      presentation={interactionToolPresentation(
-                        node,
-                        (key, vars) => locale?.t(key, vars) ?? key,
-                      )}
-                      t={translate}
-                    />
+                    {isImageGalleryToolNode(node) ? (
+                      <ImageGalleryToolCard
+                        key={node.id}
+                        node={node}
+                        locale={locale?.locale}
+                        readToolDetail={session?.handle?.readToolDetail ? readGalleryToolDetail : undefined}
+                        loadImage={loadGalleryImage}
+                        downloadFile={downloadGalleryFile}
+                        onInspect={hasDeliverablesPanel ? inspectGalleryImage : undefined}
+                        onEdit={hasDesignViewPanel ? editGalleryImage : undefined}
+                      />
+                    ) : (
+                      <ConversationToolCard
+                        key={node.id}
+                        node={node}
+                        turnStatus={turnStatus}
+                        resultAppendix={appendix}
+                        icon={toolIconReact(node.name)}
+                        presentation={interactionToolPresentation(
+                          node,
+                          (key, vars) => locale?.t(key, vars) ?? key,
+                        )}
+                        t={translate}
+                      />
+                    )}
                   </>
                 ),
               }}
@@ -674,12 +768,20 @@ function ScopedConversationMessages({
     withdrawRefinement,
     saveRefinementEntry,
     voice,
+    readGalleryToolDetail,
+    loadGalleryImage,
+    downloadGalleryFile,
+    hasDeliverablesPanel,
+    hasDesignViewPanel,
+    inspectGalleryImage,
+    editGalleryImage,
   ])
   const messages = (
     <ConversationMessages
       key={sessionScope ?? ''}
       {...native}
       keepNodeVisible={keepNodeVisible}
+      keepInterleavedNarration={keepInterleavedNarration}
       nodes={displayNodes}
       {...(turns ? { turns } : {})}
       {...(shownNodeIds ? { visibleNodeIds: shownNodeIds } : {})}

@@ -170,6 +170,13 @@ export function summarizeTool(input: {
       if (answers) return say('trace.summary.submit', { n: answers })
       break
     }
+    case 'generate_image': {
+      const outputPath = field(args, raw, 'output_path')
+      if (outputPath) return say('trace.summary.subject', { subject: fileName(outputPath) })
+      const prompt = field(args, raw, 'prompt')
+      if (prompt) return say('trace.summary.quoted', { subject: oneLine(prompt, 60) })
+      break
+    }
   }
   const described = input.summary && input.summary !== input.name ? input.summary : undefined
   return {

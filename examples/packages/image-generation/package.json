@@ -1,0 +1,117 @@
+{
+  "name": "@agnes-examples/image-generation",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "exports": "./index.mjs",
+  "agnes": {
+    "plugins": [
+      {
+        "export": "imageGenerationPlugin",
+        "apiRange": "^5.0.0",
+        "id": "ext:agnes-examples/image-generation/main",
+        "runtime": "in-process",
+        "inject": [
+          "tools",
+          "projections",
+          "eventLog",
+          "hooks",
+          "self"
+        ],
+        "optionalInject": [
+          "projections",
+          "eventLog",
+          "hooks"
+        ],
+        "configReload": "live",
+        "configSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "baseUrl": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "defaultModel": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "accountLabel": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "profile": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "aghHome": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "outputDir": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "timeoutMs": {
+              "type": "integer",
+              "minimum": 5000,
+              "maximum": 300000
+            },
+            "maxImagesPerCall": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            }
+          }
+        },
+        "config": {
+          "defaultModel": "gemini-nano-banana-2.1",
+          "outputDir": "generated-images",
+          "timeoutMs": 120000,
+          "maxImagesPerCall": 4
+        },
+        "metadata": {
+          "displayName": "Image generation",
+          "summary": "Adds text-to-image, image-to-image editing, and batch image generation with inline preview and workspace saving.",
+          "description": "Adds the generate_image tool and an inline conversation image gallery for text-to-image, reference-based image editing, and batch generation.",
+          "locales": {
+            "zh-CN": {
+              "displayName": "图像生成",
+              "summary": "为通用助手提供文生图、图生图编辑与批量生图能力，支持工作区落盘、交付物登记与会话内嵌预览。",
+              "description": "注册 generate_image 工具与会话内嵌图库视图，支持文生图、基于参考图的图生图编辑及批量多张生成，自动保存至工作区并展示预览。"
+            }
+          }
+        }
+      }
+    ],
+    "clientDescriptors": [
+      {
+        "rowId": "ext:agnes-examples/image-generation/main",
+        "path": "./extensions/main/agnes.client.json"
+      }
+    ],
+    "provides": [
+      "tool",
+      "ui"
+    ],
+    "metadata": {
+      "displayName": "Image generation",
+      "summary": "Adds text-to-image, image-to-image editing, and batch image generation with inline preview and workspace saving.",
+      "description": "Adds the generate_image tool and an inline conversation image gallery for text-to-image, reference-based image editing, and batch generation.",
+      "locales": {
+        "zh-CN": {
+          "displayName": "图像生成",
+          "summary": "为通用助手提供文生图、图生图编辑与批量生图能力，支持工作区落盘、交付物登记与会话内嵌预览。",
+          "description": "注册 generate_image 工具与会话内嵌图库视图，支持文生图、基于参考图的图生图编辑及批量多张生成，自动保存至工作区并展示预览。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "description": "User-facing Feature Map for Agnes Harness Web UI (starting with the Agent Workbench sidebar MVP).",
+  "features": [
+    {
+      "id": "workbench.dock",
+      "name": "Agent 侧边栏工作台（Dock 外壳、布局、Tab 溢出与焦点）",
+      "aliases": [
+        "侧边栏",
+        "右侧工作台",
+        "agent侧边栏",
+        "workbench",
+        "dock",
+        "rightbar",
+        "工作台布局",
+        "展开折叠",
+        "窄屏工作台"
+      ],
+      "entry": {
+        "surface": "Session topbar right toggle -> #workbench-right",
+        "toggleTestId": "workbench-right-toggle"
+      },
+      "anchors": [
+        "workbench-right-toggle",
+        "workbench-tab-files",
+        "workbench-tab-terminal",
+        "workbench-tab-goal",
+        "workbench-tab-changed-files"
+      ],
+      "codePaths": [
+        "packages/web/src/workbench/dock.tsx",
+        "packages/web/src/workbench/dock-size.ts",
+        "packages/web/src/workbench/focus.ts",
+        "packages/web/src/workbench/tab-fit.ts",
+        "packages/web/src/workbench/application-panels.tsx",
+        "packages/web/src/workbench/approval-panel.tsx",
+        "packages/web/src/regions/rightbar.tsx"
+      ],
+      "styles": [
+        "packages/web/public/styles/05-workbench.css",
+        "packages/web/public/styles/22-session-dock.css",
+        "packages/web/public/styles/32-workbench-tabs.css",
+        "packages/web/public/styles/33-application-workbench.css",
+        "packages/web/public/styles/11-responsive-shell.css"
+      ],
+      "specs": ["tools/e2e-web/workbench.spec.ts", "tools/e2e-web/narrow.spec.ts"],
+      "defaultSpec": "tools/e2e-web/workbench.spec.ts",
+      "testGrep": "workspace dock previews and mentions",
+      "checks": ["layout:en/zh-CN", "theme:light/dark", "viewport:1440/1280", "keyboard:F6-cycle", "axe"]
+    },
+    {
+      "id": "workbench.files",
+      "name": "侧边栏文件面板（文件树、预览、多 Tab、Git 标记与 @mention）",
+      "aliases": [
+        "文件面板",
+        "侧边栏文件",
+        "文件树",
+        "文件预览",
+        "files panel",
+        "file tabs",
+        "file preview",
+        "@mention"
+      ],
+      "entry": {
+        "surface": "Workbench tab -> workbench-tab-files",
+        "toggleTestId": "workbench-tab-files"
+      },
+      "anchors": [
+        "workbench-tab-files",
+        "files-panel",
+        "files-tree",
+        "file-tabs",
+        "file-tab",
+        "file-preview",
+        "file-mention",
+        "workspace-file"
+      ],
+      "codePaths": [
+        "packages/web-conversation/src/workbench/files-panel.tsx",
+        "packages/web-conversation/src/workbench/files-tree.tsx",
+        "packages/web-conversation/src/workbench/files-tabs.tsx",
+        "packages/web-conversation/src/workbench/files-preview.tsx",
+        "packages/web-conversation/src/workbench/file-types.ts",
+        "packages/web-conversation/src/workbench/highlight.tsx",
+        "packages/web/src/workbench/mention-path.ts"
+      ],
+      "styles": [
+        "packages/web/public/styles/05-workbench.css",
+        "packages/web/public/styles/32-workbench-tabs.css"
+      ],
+      "specs": ["tools/e2e-web/workbench.spec.ts"],
+      "defaultSpec": "tools/e2e-web/workbench.spec.ts",
+      "testGrep": "workspace dock previews and mentions|file tabs open",
+      "checks": ["screenshot:light/dark", "i18n:en/zh-CN", "axe"]
+    },
+    {
+      "id": "workbench.terminal",
+      "name": "侧边栏终端面板（会话终端、多 Tab、中断/销毁与权限控制）",
+      "aliases": ["终端面板", "侧边栏终端", "命令行", "terminal", "terminal panel", "shell"],
+      "entry": {
+        "surface": "Workbench tab -> workbench-tab-terminal",
+        "toggleTestId": "workbench-tab-terminal"
+      },
+      "anchors": [
+        "workbench-tab-terminal",
+        "terminal-panel",
+        "terminal-new",
+        "terminal-tab",
+        "terminal-tab-close",
+        "terminal-interrupt",
+        "terminal-kill",
+        "workbench-terminal-output"
+      ],
+      "codePaths": [
+        "packages/web-conversation/src/workbench/terminal-panel.tsx",
+        "packages/web-conversation/src/workbench/terminal-tabs.tsx",
+        "packages/web-conversation/src/workbench/terminal-view.tsx",
+        "packages/web-conversation/src/workbench/terminal-client.ts",
+        "packages/web-conversation/src/workbench/terminal-preferences.ts",
+        "packages/web-ui/src/terminal/terminal.tsx",
+        "packages/web-ui/src/terminal-screen.ts"
+      ],
+      "styles": [
+        "packages/web/public/styles/05-workbench.css",
+        "packages/web/public/styles/32-workbench-tabs.css"
+      ],
+      "specs": ["tools/e2e-web/workbench.spec.ts"],
+      "defaultSpec": "tools/e2e-web/workbench.spec.ts",
+      "testGrep": "session terminal survives",
+      "checks": ["terminal:detach-reattach", "permission:preset-denial", "axe"]
+    },
+    {
+      "id": "workbench.browser",
+      "name": "侧边栏内置浏览器面板（画布自适应、人工接管与会话隔离）",
+      "aliases": ["浏览器面板", "侧边栏浏览器", "内置浏览器", "browser", "browser panel", "built-in browser"],
+      "entry": {
+        "surface": "Workbench tab -> browser (via browser plugin)",
+        "toggleTestId": "workbench-tab-browser"
+      },
+      "anchors": [".agh-browser-screen", ".agh-browser-screen canvas"],
+      "codePaths": [
+        "packages/package-manager/bundled-plugins/browser/src/browser.css",
+        "packages/web/src/workbench/application-panels.tsx",
+        "packages/web/src/workbench/dock.tsx"
+      ],
+      "styles": [
+        "packages/package-manager/bundled-plugins/browser/src/browser.css",
+        "packages/web/public/styles/33-application-workbench.css"
+      ],
+      "specs": ["tools/e2e-web/browser-layout.spec.ts", "tools/e2e-web/browser.spec.ts"],
+      "defaultSpec": "tools/e2e-web/browser-layout.spec.ts",
+      "testGrep": "browser display fits desktop frames",
+      "checks": ["canvas:fit/actual", "viewport:wide/narrow/short"]
+    },
+    {
+      "id": "workbench.changed-files",
+      "name": "侧边栏变更文件审查面板（Agent 变更 Diff 与 @mention）",
+      "aliases": ["变更文件", "文件变更", "diff面板", "changed files", "changes panel", "代码审查面板"],
+      "entry": {
+        "surface": "Workbench tab -> workbench-tab-changed-files",
+        "toggleTestId": "workbench-tab-changed-files"
+      },
+      "anchors": [
+        "workbench-tab-changed-files",
+        "changes-panel",
+        "changed-file",
+        "changes-diff",
+        "changes-effect",
+        "changes-mention"
+      ],
+      "codePaths": [
+        "packages/web-conversation/src/workbench/changes-panel.tsx",
+        "packages/web-conversation/src/workbench/diff-lines.ts",
+        "packages/web-conversation/src/workbench/tab-counts.ts"
+      ],
+      "styles": [
+        "packages/web/public/styles/05-workbench.css",
+        "packages/web/public/styles/32-workbench-tabs.css"
+      ],
+      "specs": ["tools/e2e-web/workbench.spec.ts"],
+      "defaultSpec": "tools/e2e-web/workbench.spec.ts",
+      "testGrep": "changed files review follows",
+      "checks": ["diff:confirmed-effects", "axe"]
+    },
+    {
+      "id": "workbench.goal",
+      "name": "侧边栏目标进度面板（Goal 阶段进度与人工控制）",
+      "aliases": ["目标面板", "任务进度", "goal", "goal panel", "进度面板"],
+      "entry": {
+        "surface": "Workbench tab -> workbench-tab-goal",
+        "toggleTestId": "workbench-tab-goal"
+      },
+      "anchors": [
+        "workbench-tab-goal",
+        "goal-panel",
+        "goal-panel-objective",
+        "goal-panel-phase",
+        "goal-panel-progress",
+        "goal-panel-resume",
+        "goal-panel-complete",
+        "goal-panel-clear"
+      ],
+      "codePaths": [
+        "packages/web-conversation/src/workbench/goal-panel.tsx",
+        "packages/web-conversation/src/workbench/register.tsx"
+      ],
+      "styles": [
+        "packages/web/public/styles/05-workbench.css",
+        "packages/web/public/styles/32-workbench-tabs.css"
+      ],
+      "specs": ["tools/e2e-web/workbench.spec.ts"],
+      "defaultSpec": "tools/e2e-web/workbench.spec.ts",
+      "testGrep": "goal panel follows durable progress",
+      "checks": ["goal:durable-progress", "controls:authorized-human", "axe"]
+    },
+    {
+      "id": "workbench.design-view",
+      "name": "侧边栏设计视图（画布落点/框选标注、参考图与版本对比）",
+      "aliases": ["设计视图", "图片编辑", "design view", "design-view", "标注修改"],
+      "entry": {
+        "surface": "Workbench tab -> design-view (via design-view plugin)",
+        "toggleTestId": "workbench-tab-design-view"
+      },
+      "anchors": [
+        "workbench-tab-design-view",
+        "design-view-panel",
+        "design-view-canvas",
+        "design-view-submit"
+      ],
+      "codePaths": [
+        "packages/package-manager/bundled-plugins/design-view/src/index.tsx",
+        "packages/package-manager/bundled-plugins/design-view/src/canvas-stage.tsx",
+        "packages/package-manager/bundled-plugins/design-view/src/prompt-compiler.ts",
+        "packages/package-manager/bundled-plugins/design-view/src/locales.ts"
+      ],
+      "styles": [
+        "packages/package-manager/bundled-plugins/design-view/src/design-view.css",
+        "packages/web/public/styles/33-application-workbench.css"
+      ],
+      "specs": ["tools/e2e-web/image-generation.spec.ts"],
+      "defaultSpec": "tools/e2e-web/image-generation.spec.ts",
+      "testGrep": "image-generation",
+      "checks": ["canvas:pin-and-box", "prompt:submit", "theme:light/dark"]
+    },
+    {
+      "id": "plugin.image-generation",
+      "name": "生图插件页与工具卡片视图（@agnes-examples/image-generation）",
+      "aliases": [
+        "生图插件",
+        "生图插件页",
+        "图像生成",
+        "文生图",
+        "图生图",
+        "image-generation",
+        "generate_image"
+      ],
+      "entry": {
+        "surface": "Plugins page (?page=plugins -> @agnes-examples/image-generation) & tool.call.toolview(generate_image)",
+        "toggleTestId": "plugin-config-tab"
+      },
+      "anchors": [
+        ".agnes-imggen-view",
+        ".agnes-imggen-grid",
+        ".agnes-imggen-card",
+        "imggen-inline-gallery",
+        "imggen-tile",
+        "plugin-config-tab",
+        "plugin-details-tab"
+      ],
+      "codePaths": [
+        "examples/packages/image-generation/index.mjs",
+        "examples/packages/image-generation/package.json",
+        "examples/packages/image-generation/extensions/main/agnes.client.json",
+        "examples/packages/image-generation/extensions/main/client/index.js",
+        "examples/packages/image-generation/lib/config.mjs",
+        "examples/packages/image-generation/lib/paths.mjs",
+        "examples/packages/image-generation/lib/wire.mjs",
+        "packages/web-client/src/services-resources.ts",
+        "packages/web-ui/src/conversation/image-gallery-card.tsx",
+        "packages/web/src/conversation-message-adapter.tsx",
+        "packages/web-ui/src/conversation/messages/turn.tsx"
+      ],
+      "styles": [
+        "examples/packages/image-generation/extensions/main/client/index.css",
+        "packages/web/public/styles/27-conversation-stream.css"
+      ],
+      "unitTests": [
+        "examples/packages/image-generation.test.ts",
+        "packages/web-client/test/web-client.test.ts",
+        "packages/web-ui/test/conversation-turn-timeline.test.ts",
+        "packages/web/test/conversation-message-adapter.test.ts",
+        "packages/web/test/deliverables-plugin.test.tsx"
+      ],
+      "specs": ["tools/e2e-web/image-generation.spec.ts"],
+      "defaultSpec": "tools/e2e-web/image-generation.spec.ts",
+      "testGrep": "image-generation",
+      "checks": [
+        "unit:tool-and-cordis-mount",
+        "plugin:install-and-config",
+        "toolview:layout",
+        "theme:light/dark",
+        "axe"
+      ]
+    }
+  ]
+}

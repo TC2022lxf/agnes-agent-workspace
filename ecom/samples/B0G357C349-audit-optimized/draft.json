@@ -1,0 +1,98 @@
+{
+  "draftId": "B0G357C349-audit-optimized",
+  "asin": "B0G357C349",
+  "market": "US",
+  "origin": "existing_asin_audit",
+  "revision": 2,
+  "autoFixRound": 0,
+  "auditState": "passed",
+  "blockingCount": 0,
+  "canDeliverAsCompliant": true,
+  "categoryBreadcrumb": "Sports & Outdoors > Outdoor Recreation > Camping & Hiking > Hydration > Water Bottles",
+  "brand": "TrailPeak Gear",
+  "price": "$26.99",
+  "title": "TrailPeak Collapsible Silicone Water Bottle 32oz BPA-Free Leakproof Wide Mouth Hiking Canteen with Carabiner Clip for Camping Travel",
+  "bullets": [
+    "COLLAPSIBLE SPACE-SAVING DESIGN - Folds from 9.2 inches down to a compact 4.8-inch puck, easily slipping into carry-on bags, daypacks, or jacket pockets when empty.",
+    "FOOD-GRADE BPA-FREE SILICONE - Made with 100% platinum food-grade silicone and a shatterproof polypropylene cap, tested safe for cold drinks and warm beverages up to 140F.",
+    "LEAKPROOF WIDE-MOUTH CAP - Precision-threaded seal ring prevents drips inside backpacks while the wide opening fits full-size ice cubes and simplifies hand washing.",
+    "CLIP-AND-GO CARABINER INCLUDED - Features an anodized aluminum D-ring clip and sturdy carry loop to attach securely to hiking packs, bike frames, or gym totes.",
+    "VERSATILE OUTDOOR COMPANION - Ideal 32 oz hydration capacity for trail running, camping trips, flights, and daily commuting with rugged shatterproof silicone durability."
+  ],
+  "description": "<p><strong>Hydration Without the Bulk</strong></p><p>The TrailPeak 32oz Collapsible Silicone Water Bottle is engineered for hikers, frequent flyers, and everyday commuters who want full-size capacity without carrying rigid dead weight. Once empty, twist and fold the flexible body to cut pack volume in half.</p><ul><li><b>32 fl oz (950 ml) Capacity:</b> Wide-mouth top lets you drop in ice or electrolyte tablets effortlessly.</li><li><b>Travel Ready:</b> Weighs only 6.4 oz and clips neatly onto backpacks with the included aluminum carabiner.</li><li><b>Easy Care:</b> Top-rack dishwasher safe silicone body for fast cleanup between trips.</li></ul>",
+  "searchTerms": "collapsible water bottle hiking travel silicone bottle foldable 32oz camping canteen gym bottle bpa free leakproof ultralight outdoor hydration gear backpacker bottle portable flask compact sports canteen durable travel water container olive green",
+  "technicalSpecs": {
+    "Brand": "TrailPeak Gear",
+    "Capacity": "32 Fluid Ounces (950 ml)",
+    "Color": "Forest Olive",
+    "Material": "Platinum Food-Grade Silicone, Polypropylene",
+    "Special Feature": "Collapsible, Leakproof, Wide Mouth, BPA-Free",
+    "Item Weight": "6.4 Ounces (181 g)",
+    "Dimensions (Expanded)": "3.3 x 3.3 x 9.2 inches",
+    "Dimensions (Collapsed)": "3.3 x 3.3 x 4.8 inches",
+    "Included Components": "1x 32oz Collapsible Bottle, 1x Aluminum Carabiner"
+  },
+  "images": [
+    {
+      "slot": 1,
+      "role": "main",
+      "status": "planned",
+      "alt": "TrailPeak 32oz Olive Collapsible Silicone Bottle on Pure White Background",
+      "prompt": "Studio product shot of olive collapsible silicone water bottle with carabiner on pure #FFFFFF white background, zero badges or text overlay.",
+      "requirements": "1600x1600px, 1:1 ratio, pure white #FFFFFF background"
+    }
+  ],
+  "referenceAsins": [
+    "B0HJ17ZRGT"
+  ],
+  "fieldSources": {
+    "title": "scraped",
+    "bullets": "scraped",
+    "description": "scraped",
+    "searchTerms": "scraped"
+  },
+  "revisionHistory": [
+    {
+      "revision": 1,
+      "mode": "initial_save",
+      "timestamp": "2026-12-07T10:38:20.937Z",
+      "summary": "Saved initial draft (existing_asin_audit).",
+      "changes": []
+    },
+    {
+      "revision": 2,
+      "mode": "user_edit",
+      "autoFixRound": 0,
+      "timestamp": "2026-12-07T10:38:20.954Z",
+      "summary": "Remove promotional BEST SELLER!, Free Shipping, third-party trademark YETI, and trim searchTerms <= 250 bytes.",
+      "changes": [
+        {
+          "target": "title",
+          "before": "TrailPeak Collapsible Silicone Water Bottle 32oz BPA-Free Leakproof Wide Mouth Hiking Bottle Lightweight Travel Canteen with Carabiner Clip for Camping Gym Backpacking Cycling Outdoor Adventure BEST SELLER!",
+          "after": "TrailPeak Collapsible Silicone Water Bottle 32oz BPA-Free Leakproof Wide Mouth Hiking Canteen with Carabiner Clip for Camping Travel",
+          "reason": "Within 200-char US limit; removed BEST SELLER! promo violation."
+        },
+        {
+          "target": "bullets[3]",
+          "before": "CLIP-AND-GO CARABINER INCLUDED - Features an anodized aluminum D-ring clip and sturdy carry loop to attach securely to hiking packs, bike frames, or gym totes; Free Shipping for Prime.",
+          "after": "CLIP-AND-GO CARABINER INCLUDED - Features an anodized aluminum D-ring clip and sturdy carry loop to attach securely to hiking packs, bike frames, or gym totes.",
+          "reason": "Removed prohibited \"Free Shipping for Prime\" promotional text."
+        },
+        {
+          "target": "bullets[4]",
+          "before": "VERSATILE OUTDOOR COMPANION - Ideal 32 oz hydration capacity for trail running, camping trips, flights, and daily commuting, offering YETI style rugged durability at a fraction of the weight.",
+          "after": "VERSATILE OUTDOOR COMPANION - Ideal 32 oz hydration capacity for trail running, camping trips, flights, and daily commuting with rugged shatterproof silicone durability.",
+          "reason": "Removed third-party YETI trademark mention."
+        },
+        {
+          "target": "searchTerms",
+          "before": "collapsible water bottle hiking travel silicone bottle foldable 32oz camping canteen gym bottle bpa free leakproof ultralight outdoor hydration gear backpacker bottle portable flask compact sports canteen durable travel water container olive green clip",
+          "after": "collapsible water bottle hiking travel silicone bottle foldable 32oz camping canteen gym bottle bpa free leakproof ultralight outdoor hydration gear backpacker bottle portable flask compact sports canteen durable travel water container olive green",
+          "reason": "Trim backend search terms to <= 250 UTF-8 bytes."
+        }
+      ]
+    }
+  ],
+  "rulesHash": "31ef906678731878bf3ead0b63c64cc494ff4f98c171406653f9f1f439d56626",
+  "updatedAt": "2026-12-07T10:38:20.954Z"
+}

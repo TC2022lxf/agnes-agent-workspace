@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:," />
+<title>Amazon US Preview — NEW-BLANK-ASIN (B08P5L81W1-blank-from-zero)</title>
+<style>
+  :root {
+    --amz-navy: #131921;
+    --amz-subnav: #232f3e;
+    --amz-orange: #ff9900;
+    --amz-yellow: #ffd814;
+    --amz-amber: #ffa41c;
+    --amz-teal: #007185;
+    --amz-price: #b12704;
+    --amz-ok: #067d62;
+    --amz-border: #d5d9d9;
+    --amz-bg: #ffffff;
+    --amz-soft: #f7fafa;
+    --amz-text: #0f1111;
+    --amz-muted: #565959;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: var(--amz-text); background: var(--amz-bg); line-height: 1.45; overflow-x: hidden; }
+  code { overflow-wrap: anywhere; word-break: break-word; }
+  .topbar { background: var(--amz-navy); color: #fff; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand-logo { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand-logo span { color: var(--amz-orange); }
+  .preview-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
+  .pill { padding: 3px 10px; border-radius: 999px; font-weight: 600; background: #2c3847; color: #fff; }
+  .badge-pass { background: #067d62; }
+  .badge-block { background: #b12704; }
+  .badge-warn { background: #8f5400; }
+  .subnav { background: var(--amz-subnav); color: #e6e6e6; padding: 7px 20px; font-size: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .page { max-width: 1320px; margin: 0 auto; padding: 16px 20px 48px; }
+  .breadcrumb { font-size: 12px; color: var(--amz-muted); margin-bottom: 16px; overflow-wrap: anywhere; }
+  .hero { display: grid; grid-template-columns: 80px minmax(280px, 420px) minmax(300px, 1fr) 290px; gap: 20px; align-items: start; }
+  .hero > * { min-width: 0; }
+  @media (max-width: 1024px) { .hero { grid-template-columns: 1fr; } }
+  .thumb-rail { display: flex; flex-direction: column; gap: 8px; }
+  @media (max-width: 1024px) { .thumb-rail { flex-direction: row; overflow-x: auto; } }
+  .thumb-item { border: 1px solid var(--amz-border); border-radius: 6px; padding: 6px; font-size: 11px; display: flex; flex-direction: column; gap: 2px; background: #fff; min-width: 72px; }
+  .thumb-item.active { border: 2px solid #e77600; box-shadow: 0 0 3px 2px rgba(228,121,17,.25); }
+  .thumb-slot { font-weight: 700; }
+  .thumb-status { color: var(--amz-teal); text-transform: uppercase; font-size: 10px; }
+  .stage-box { border: 1px solid #eaeded; border-radius: 8px; background: #fff; min-height: 360px; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .main-img { max-width: 100%; max-height: 400px; object-fit: contain; }
+  .planned-stage { width: 100%; min-height: 320px; border: 2px dashed #aab7b8; border-radius: 8px; background: #fff; padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .planned-tag { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700; color: #067d62; background: #e6f4f1; padding: 3px 8px; border-radius: 4px; }
+  .planned-title { font-weight: 700; font-size: 15px; }
+  .planned-prompt { font-size: 13px; color: #232f3e; background: var(--amz-soft); padding: 10px; border-radius: 6px; border: 1px solid #e7e7e7; }
+  .planned-spec { font-size: 12px; color: var(--amz-muted); }
+  .pdp-title { font-size: 22px; font-weight: 500; margin: 0 0 6px; color: var(--amz-text); overflow-wrap: anywhere; }
+  .store-link { font-size: 13px; color: var(--amz-teal); margin-bottom: 6px; display: inline-block; }
+  .rating-row { font-size: 13px; color: var(--amz-muted); padding-bottom: 10px; border-bottom: 1px solid #e7e7e7; margin-bottom: 10px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .stars { color: #9c4f00; font-weight: 700; }
+  .price-row { font-size: 24px; font-weight: 600; color: var(--amz-price); margin: 8px 0 12px; }
+  .metric-chip { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #f0f2f2; color: #0f1111; margin-left: 6px; font-weight: 500; }
+  .metric-over { background: #fbe9e7; color: #b12704; font-weight: 700; }
+  .section-h { font-size: 16px; font-weight: 700; margin: 14px 0 8px; }
+  .bullets { margin: 0; padding-left: 18px; }
+  .bullets li { margin-bottom: 8px; font-size: 14px; overflow-wrap: anywhere; }
+  .char-pill { font-size: 11px; color: var(--amz-muted); background: #f0f2f2; padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
+  .buybox { border: 1px solid var(--amz-border); border-radius: 8px; padding: 16px; background: #fff; }
+  .buybox .price-row { margin-top: 0; }
+  .stock { color: var(--amz-ok); font-size: 16px; font-weight: 600; margin: 8px 0; }
+  .btn-mock { width: 100%; border: none; border-radius: 999px; padding: 9px 12px; font-size: 13px; font-weight: 600; margin-top: 8px; cursor: default; color: #0f1111; }
+  .btn-cart { background: var(--amz-yellow); }
+  .btn-buy { background: var(--amz-amber); }
+  .buybox-meta { margin-top: 12px; font-size: 12px; color: var(--amz-muted); border-top: 1px solid #eaeded; padding-top: 10px; overflow-wrap: anywhere; }
+  .lower-section { margin-top: 28px; padding-top: 20px; border-top: 1px solid #e7e7e7; }
+  .desc-box { background: #fff; font-size: 14px; padding: 12px 16px; border: 1px solid #eaeded; border-radius: 8px; overflow-wrap: anywhere; }
+  .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
+  .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .spec-table th, .spec-table td { border: 1px solid #e7e7e7; padding: 8px 12px; text-align: left; overflow-wrap: anywhere; }
+  .spec-table th { width: 35%; max-width: 240px; background: #f3f3f3; font-weight: 600; color: #333; }
+  .search-box { background: var(--amz-soft); border: 1px solid var(--amz-border); border-radius: 8px; padding: 12px 16px; overflow-wrap: anywhere; }
+  .meter { height: 8px; background: #e7e7e7; border-radius: 4px; overflow: hidden; margin: 8px 0; }
+  .meter-fill { height: 100%; background: #067d62; width: 44%; }
+  .finding { border-left: 4px solid #888; padding: 10px 12px; margin-bottom: 10px; background: #fafafa; border-radius: 4px; overflow-wrap: anywhere; }
+  .finding-blocker { border-left-color: #b12704; background: #fff5f5; }
+  .finding-warning { border-left-color: #8f5400; background: #fffaf2; }
+  .finding-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; margin-bottom: 4px; }
+  .finding-sev { font-weight: 700; }
+  .finding-target { background: #eee; padding: 1px 6px; border-radius: 3px; }
+  .audit-ok { padding: 12px; background: #e6f4f1; color: #067d62; border-radius: 6px; font-weight: 600; }
+  .rev-item { border: 1px solid #e7e7e7; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; overflow-wrap: anywhere; }
+  .diff-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  .diff-table th, .diff-table td { border: 1px solid #e7e7e7; padding: 6px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .diff-table th:first-child, .diff-table td:first-child { white-space: nowrap; width: 1%; min-width: 110px; overflow-wrap: normal; word-break: normal; }
+  .diff-table td:first-child code { overflow-wrap: normal; word-break: normal; }
+  .diff-before { background: #fff5f5; }
+  .diff-after { background: #f0faf6; }
+  .escalation-box { margin-top: 14px; border: 2px solid #b12704; background: #fff5f5; border-radius: 8px; padding: 14px; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-logo">amazon<span>.com</span> <small style="font-weight:400;opacity:.85">US PDP Preview</small></div>
+    <div class="preview-meta">
+      <span class="pill">ASIN: NEW-BLANK-ASIN</span>
+      <span class="pill">Draft: B08P5L81W1-blank-from-zero</span>
+      <span class="pill">rev 1 · auto-fix 0/2</span>
+      <span class="pill badge-pass">COMPLIANT (PASSED)</span>
+    </div>
+  </header>
+  <div class="subnav" role="region" aria-label="Marketplace metadata">
+    <div>Marketplace: <strong>United States (en-US)</strong> · Origin: <strong>blank_from_asin_facts</strong></div>
+    <div>Image Mode: <strong>Conservative Planned Prompts</strong></div>
+  </div>
+  <main class="page">
+    <div class="breadcrumb">Sports &amp; Outdoors &gt; Outdoor Recreation &gt; Camping &amp; Hiking &gt; Hydration &gt; Water Bottles</div>
+    <section class="hero">
+      <aside class="thumb-rail" aria-label="Gallery slots"><div class="thumb-item active">
+        <span class="thumb-slot">#1</span>
+        <span class="thumb-role">main</span>
+        <span class="thumb-status">planned</span>
+      </div></aside>
+      <div class="stage-box">
+      <div class="planned-stage">
+        <div class="planned-tag">PLANNED MAIN IMAGE · PURE WHITE #FFFFFF</div>
+        <div class="planned-title">EcoTrail 32oz Wide Mouth Recycled Bottle on Pure White Background</div>
+        <div class="planned-prompt">Isolated studio product photo of clear 32oz wide-mouth trail water bottle with tethered loop cap on #FFFFFF pure white background, 1600x1600px, zero badges.</div>
+        <div class="planned-spec">1600x1600px, pure white #FFFFFF background</div>
+      </div>
+    </div>
+      <div>
+        <h1 class="pdp-title">EcoTrail 32oz Wide Mouth Recycled Copolyester Hiking Water Bottle BPA-Free Loop Cap for Backpacking
+          <span class="metric-chip ">99 / 200 chars</span>
+        </h1>
+        <span class="store-link">Brand: EcoTrail</span>
+        <div class="rating-row">
+          <span class="stars">★★★★☆ Preview</span>
+          <span>Target Marketplace: Amazon.com (US)</span>
+        </div>
+        <div class="price-row">$17.99</div>
+        <div class="section-h">About this item</div>
+        <ul class="bullets"><li>
+        <span class="bullet-text">Recycled Eco Resin Body: Molded from BPA/BPS-free copolyester derived from 50% certified recycled material.</span>
+        <span class="char-pill">107 chars</span>
+      </li><li>
+        <span class="bullet-text">Semi-Buttress Leakproof Threads: Precision cap seal prevents drips inside daypacks and camp duffels.</span>
+        <span class="char-pill">100 chars</span>
+      </li><li>
+        <span class="bullet-text">63mm Backcountry Wide Mouth: Fits large ice cubes and attaches directly to common trail water filters.</span>
+        <span class="char-pill">102 chars</span>
+      </li><li>
+        <span class="bullet-text">Tethered Loop-Top Lid: Attached screw cap prevents dropped or lost lids on rocky mountain switchbacks.</span>
+        <span class="char-pill">102 chars</span>
+      </li><li>
+        <span class="bullet-text">Dishwasher Safe &amp; Impact Tough: Built for cold or warm drinks at 6.25 oz empty weight for ultralight packs.</span>
+        <span class="char-pill">107 chars</span>
+      </li></ul>
+      </div>
+      <aside class="buybox" aria-label="Buy Box preview">
+        <div class="price-row">$17.99</div>
+        <div class="stock">Draft Readiness Preview</div>
+        <div style="font-size:12px;color:#565959;">Blockers: <strong>0</strong> · Warnings: <strong>0</strong></div>
+        <button type="button" class="btn-mock btn-cart">Add to Cart (Preview)</button>
+        <button type="button" class="btn-mock btn-buy">Publish Candidate (Requires Confirmation)</button>
+        <div class="buybox-meta">
+          <div>Draft ID: <code>B08P5L81W1-blank-from-zero</code></div>
+          <div>Revision: <code>rev 1</code></div>
+          <div>Reference ASINs: B08P5L81W1</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Product Description <span class="metric-chip">170 / 2000 chars</span></h2>
+      <div class="desc-box">Lighter Footprint on Every Trail EcoTrail combines a 63mm backcountry filter-compatible opening with shatter-resistant recycled copolyester.</div>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Product Information</h2>
+      <div class="table-wrap"><table class="spec-table"><tbody><tr>
+        <th>Capacity</th>
+        <td>32 Fluid Ounces (1000 ml)</td>
+      </tr><tr>
+        <th>Color</th>
+        <td>Clear</td>
+      </tr><tr>
+        <th>Material</th>
+        <td>Eastman Tritan Renew Copolyester (50% Recycled Content)</td>
+      </tr><tr>
+        <th>Special Feature</th>
+        <td>Leakproof Loop-Top Cap, Wide Mouth 63mm, BPA/BPS-Free, Graduated Volume Marks</td>
+      </tr><tr>
+        <th>Item Weight</th>
+        <td>6.25 Ounces (177.25 g)</td>
+      </tr><tr>
+        <th>Dimensions</th>
+        <td>3.5 x 3.5 x 8.25 inches</td>
+      </tr><tr>
+        <th>Cap Diameter</th>
+        <td>2.5 inches (63 mm)</td>
+      </tr><tr>
+        <th>Care Instructions</th>
+        <td>Top-Rack Dishwasher Safe</td>
+      </tr><tr>
+        <th>Country of Origin</th>
+        <td>Made in the USA</td>
+      </tr></tbody></table></div>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Backend Search Terms (Seller Central) <span class="metric-chip ">110 / 250 UTF-8 bytes</span></h2>
+      <div class="search-box">
+        <div class="meter"><div class="meter-fill"></div></div>
+        <code>32oz wide mouth hiking bottle bpa free recycled plastic leakproof backpacking canteen dishwasher safe loop cap</code>
+      </div>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Compliance Audit & Revision History</h2>
+      <div class="audit-ok">No compliance blockers or warnings recorded.</div>
+      
+      <div style="margin-top:16px;"><div class="rev-item">
+        <div class="rev-head"><strong>rev 1</strong> · initial_save · Saved initial draft (blank_from_asin_facts).</div>
+        
+      </div></div>
+    </section>
+  </main>
+</body>
+</html>

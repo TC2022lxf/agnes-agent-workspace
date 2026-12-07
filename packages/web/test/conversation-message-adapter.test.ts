@@ -644,6 +644,200 @@ it('keeps installed cards, jobs and children visible when settled process histor
   expect(item('question')?.parentElement?.hidden).toBe(false)
 })
 
+it('promotes tools with registered tool.call.toolview and keeps interleaved narration visible in chronological order', async () => {
+  const registry = new SlotRegistry(new Context())
+  registry.declare('tool.call.toolview', { kind: 'keyed', scope: 'session' })
+  registry.setSession('session')
+  const flowNodes: UINode[] = [
+    { kind: 'user', id: 'user', seq: 0, content: [{ type: 'text', text: 'describe and generate' }] },
+    { kind: 'assistant', id: 'n1', seq: 1, text: 'Step 1 analysis' },
+    { ...tool('completed'), id: 'img1', seq: 2, name: 'custom_render_tool' },
+    { kind: 'assistant', id: 'n2', seq: 3, text: 'Step 2 refinement' },
+    { ...tool('completed'), id: 'img2', seq: 4, name: 'custom_render_tool' },
+    { kind: 'assistant', id: 'final', seq: 5, text: 'Done.' },
+  ]
+  const turn: UITurn = {
+    id: 'turn:interleaved',
+    turn: 1,
+    startSeq: 0,
+    startedAt: '2026-10-01T00:00:00Z',
+    endedAt: '2026-10-01T00:00:02Z',
+    status: 'completed',
+    nodeIds: flowNodes.map((node) => node.id),
+    finalAssistantId: 'final',
+    inherited: false,
+    forkable: false,
+    usage: {
+      totals: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, reasoning: 0 },
+      reasoningComplete: true,
+      billingComplete: true,
+      calls: [],
+    },
+  }
+  const store = createConversationProjectionStore({ sessionId: 'session', nodes: flowNodes, turns: [turn] })
+  function FlowHarness() {
+    const projection = useConversationProjection(store)
+    return createElement(WebConversationMessages, {
+      nodes: projection.nodes,
+      registry,
+      turns: [turn],
+      locale: zhLocaleService(),
+    })
+  }
+  await act(async () => root.render(createElement(FlowHarness)))
+  expect(item('img1')?.parentElement?.hidden).toBe(true)
+  expect(item('n1')?.parentElement?.hidden).toBe(true)
+
+  const off = registry.register(
+    { name: 'tool.call.toolview', key: 'custom_render_tool', id: 'custom-view' },
+    ({ owner }: { owner?: { callId: string } }) =>
+      createElement('div', { className: 'imggen-stub' }, owner?.callId ?? ''),
+  )
+  await act(async () => {
+    await Promise.resolve()
+  })
+
+  expect(item('n1')?.parentElement?.hidden).toBe(false)
+  expect(item('img1')?.parentElement?.className).toBe('turn-attention')
+  expect(item('img1')?.parentElement?.hidden).toBe(false)
+  expect(item('n2')?.parentElement?.hidden).toBe(false)
+  expect(item('img2')?.parentElement?.className).toBe('turn-attention')
+  expect(item('img2')?.parentElement?.hidden).toBe(false)
+  expect(item('final')?.parentElement?.hidden).toBe(false)
+  expect(
+    [...host.querySelectorAll('.turn-node-flow [data-node-id]')].map((el) => el.getAttribute('data-node-id')),
+  ).toEqual(['n1', 'img1', 'n2', 'img2', 'final'])
+
+  await act(async () => {
+    off()
+    await Promise.resolve()
+  })
+  expect(item('img1')?.parentElement?.hidden).toBe(true)
+  expect(item('n1')?.parentElement?.hidden).toBe(true)
+})
+
+it('renders host-owned inline image gallery and interleaved narration for generate_image without any plugin UI', async () => {
+  const sha = 'a'.repeat(64)
+  const flowNodes: UINode[] = [
+    { kind: 'user', id: 'user', seq: 0, content: [{ type: 'text', text: 'make cup and morning scene' }] },
+    { kind: 'assistant', id: 'n1', seq: 1, text: '第一步说明' },
+    {
+      ...tool('completed'),
+      id: 'img1',
+      seq: 2,
+      resultSeq: 3,
+      name: 'generate_image',
+      argsPreview: JSON.stringify({ prompt: 'cup', response_mode: 'image_only' }),
+    },
+    { kind: 'assistant', id: 'n2', seq: 4, text: '第二步说明' },
+    {
+      ...tool('completed'),
+      id: 'img2',
+      seq: 5,
+      resultSeq: 6,
+      name: 'generate_image',
+      argsPreview: JSON.stringify({ prompt: 'window', response_mode: 'with_text' }),
+    },
+    { kind: 'assistant', id: 'final', seq: 7, text: '总结差异' },
+  ]
+  const turn: UITurn = {
+    id: 'turn:host-imggen',
+    turn: 1,
+    startSeq: 0,
+    startedAt: '2026-10-01T00:00:00Z',
+    endedAt: '2026-10-01T00:00:03Z',
+    status: 'completed',
+    nodeIds: flowNodes.map((node) => node.id),
+    finalAssistantId: 'final',
+    inherited: false,
+    forkable: false,
+    usage: {
+      totals: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, reasoning: 0 },
+      reasoningComplete: true,
+      billingComplete: true,
+      calls: [],
+    },
+  }
+  const session = new SessionService(new Context(), 'sess-host-img', {
+    sessions: {
+      get: () => ({
+        id: 'sess-host-img',
+        listeners: new Set(),
+        projectUI: async () => ({}),
+        readToolDetail: async (callSeq: number) => ({
+          result: {
+            structured: {
+              schema: 'agnes-examples.image-generation/1',
+              responseMode: callSeq === 2 ? 'image_only' : 'with_text',
+              mode: callSeq === 2 ? 'text-to-image' : 'image-to-image',
+              model: 'gemini-nano-banana-2.1',
+              laneId: 'main',
+              images: [
+                {
+                  index: 1,
+                  name: callSeq === 2 ? 'cup.png' : 'window.png',
+                  savedPath: `generated-images/${callSeq}.png`,
+                  size: 4096,
+                  ref: { sha256: sha, size: 4096, mime: 'image/png' },
+                },
+              ],
+            },
+          },
+        }),
+        prompt: async () => undefined,
+        steer: async () => undefined,
+        followUp: async () => undefined,
+        compact: async () => undefined,
+        cancel: async () => undefined,
+      }),
+    },
+  } as never)
+  const release = vi.fn()
+  const resources = {
+    images: {
+      load: vi.fn(async () => ({
+        artifact: { sha256: sha, size: 4096, mime: 'image/png' },
+        url: 'blob:host-preview',
+        compressed: true,
+        release,
+      })),
+    },
+    files: { load: vi.fn(async () => ({ url: 'blob:host-original', release: vi.fn() })) },
+  }
+  const store = createConversationProjectionStore({
+    sessionId: 'sess-host-img',
+    nodes: flowNodes,
+    turns: [turn],
+  })
+  function HostGalleryHarness() {
+    const projection = useConversationProjection(store)
+    return createElement(WebConversationMessages, {
+      nodes: projection.nodes,
+      turns: [turn],
+      session,
+      resources: resources as never,
+      locale: zhLocaleService(),
+    })
+  }
+  await act(async () => root.render(createElement(HostGalleryHarness)))
+  await vi.waitFor(() => expect(host.querySelectorAll('[data-testid="imggen-tile"] img')).toHaveLength(2))
+  expect(item('n1')?.parentElement?.hidden).toBe(false)
+  expect(item('img1')?.parentElement?.hidden).toBe(false)
+  expect(item('n2')?.parentElement?.hidden).toBe(false)
+  expect(item('img2')?.parentElement?.hidden).toBe(false)
+  expect(item('final')?.parentElement?.hidden).toBe(false)
+  expect(
+    [...host.querySelectorAll('.turn-node-flow [data-node-id]')].map((el) => el.getAttribute('data-node-id')),
+  ).toEqual(['n1', 'img1', 'n2', 'img2', 'final'])
+  expect(host.querySelectorAll('[data-testid="imggen-compressed-badge"]')).toHaveLength(2)
+  const galleries = [...host.querySelectorAll('[data-testid="imggen-inline-gallery"]')]
+  expect(galleries).toHaveLength(2)
+  expect(galleries.map((g) => g.getAttribute('data-imggen-minimal'))).toEqual(['true', 'true'])
+  expect(host.querySelectorAll('.agnes-imggen-header')).toHaveLength(0)
+  expect(host.querySelectorAll('.agnes-imggen-prompt')).toHaveLength(0)
+  expect(host.querySelectorAll('figcaption')).toHaveLength(0)
+})
+
 it('summarizes interaction protocol and exact demo echoes while preserving raw details and arbitrary prose', async () => {
   const protocol = 'Question remains open.\nSubmit through the authenticated surface.'
   const question: Extract<UINode, { kind: 'tool' }> = {

@@ -39,6 +39,9 @@ it.each([
     false,
     'No in-app preview — click to download',
   ],
+  ['image/png', 2 * 1024 * 1024, true, ''],
+  ['image/jpeg', 5 * 1024 * 1024, true, ''],
+  ['image/png', 21 * 1024 * 1024, false, 'No in-app preview — click to download'],
   ['text/html', 1024 * 1024 + 1, false, 'No in-app preview — click to download'],
 ])(
   'opens only a clicked previewable artifact (%s, %i bytes)',
@@ -131,6 +134,46 @@ it('answers a workbench selection of an unpreviewable file with a notice instead
     await act(async () => root.unmount())
     host.remove()
     anchor.mockRestore()
+  }
+})
+
+it('shows a compressed-preview notice when the loaded image preview was compressed (> 3 MiB)', async () => {
+  const host = document.createElement('div')
+  document.body.append(host)
+  const root = createRoot(host)
+  const release = vi.fn()
+  const ctx = {
+    locale: { locale: 'zh-CN', t: (key: string) => key },
+    resources: {
+      documents: {
+        load: vi.fn(async () => ({
+          artifact: { ...artifact, mime: 'image/png', size: 4 * 1024 * 1024 },
+          kind: 'image',
+          url: 'blob:compressed',
+          compressed: true,
+          release,
+        })),
+      },
+      files: { load: vi.fn() },
+    },
+  }
+  const file = {
+    id: 'large-png',
+    name: 'huge.png',
+    artifact: { ...artifact, mime: 'image/png', size: 4 * 1024 * 1024 },
+    laneId: 'main',
+    workbench: true,
+  }
+  try {
+    await act(async () => root.render(createElement(official.FileCard, { file, ctx })))
+    await act(async () => host.querySelector<HTMLButtonElement>('[data-testid=deliverable-open]')?.click())
+    await vi.waitFor(() =>
+      expect(host.querySelector('[data-testid=deliverable-preview-compressed]')).not.toBeNull(),
+    )
+    expect(host.textContent).toContain('原图超过 3 MiB，已压缩预览')
+  } finally {
+    await act(async () => root.unmount())
+    host.remove()
   }
 })
 
@@ -568,5 +611,44 @@ it('opens inline-only historical snapshots locally, reveals selected earlier ver
   } finally {
     await act(async () => root.unmount())
     stopNavigation()
+  }
+})
+
+it('opens preview when external workbench selection matches an artifact by sha256', async () => {
+  const host = document.createElement('div')
+  document.body.append(host)
+  const root = createRoot(host)
+  const release = vi.fn()
+  const load = vi.fn(async () => ({ kind: 'image', url: 'blob:inspected', release }))
+  const targetSha = 'f'.repeat(64)
+  const file = {
+    id: 'deliv-1',
+    sessionId: 's',
+    laneId: 'main',
+    source: { owner: 'image-generation', toolUseId: 'call-img' },
+    seq: 4,
+    name: 'hero.png',
+    description: 'Generated image',
+    artifact: { sha256: targetSha, size: 4096, mime: 'image/png' },
+    inline: false,
+    workbench: true,
+  }
+  const ctx = {
+    locale: { locale: 'zh-CN', t: (key: string) => key },
+    resources: { documents: { load }, files: { load: vi.fn() } },
+    selection: { sha256: targetSha, name: 'hero.png', laneId: 'main' },
+  }
+  try {
+    await act(async () => root.render(createElement(official.FileList, { files: [file], ctx })))
+    await vi.waitFor(() => expect(load).toHaveBeenCalledTimes(1))
+    expect(load).toHaveBeenCalledWith({
+      laneId: 'main',
+      artifact: file.artifact,
+      kind: 'image',
+      name: 'hero.png',
+    })
+  } finally {
+    await act(async () => root.unmount())
+    host.remove()
   }
 })

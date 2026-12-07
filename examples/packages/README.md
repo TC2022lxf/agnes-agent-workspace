@@ -24,7 +24,8 @@
 
 - `client-panel` v1/v2 用 `workbench.panel` 的可见版本标记验证前端更新与停用。
 - `acme-dashboard` v1/v2 声明 Cordis 后端行、静态 `services` 名称与 Surface 依赖；部署清单指向 v2。其 Surface artifact 有意在启动时失败，不应被算作健康部署。
-- `hot-tool-plugin` 与 `hook-context-note`、`hook-runner-takeover` 是可安装的单目录 Cordis 示例；
+- `hot-tool-plugin`、`image-generation` 与 `hook-context-note`、`hook-runner-takeover` 是可安装的单目录 Cordis 示例；
+  `image-generation` 同时提供 `generate_image` 后端工具（文生图、图生图、批量生图与工作区落盘）及 `tool.call.toolview` 内嵌图库前端视图；
   `cordis-greeting` 只作为 workspace 内部接线示例。
 
 包管理测试在隔离的临时 profile 中真实安装示例；这不等于用户 profile 或浏览器的发布验收。

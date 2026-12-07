@@ -1,0 +1,59 @@
+{
+  "name": "@local-ecom/amazon-listing",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.10"
+  },
+  "exports": "./index.mjs",
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "id": "ext:local-ecom/amazon-listing/main",
+        "runtime": "in-process",
+        "inject": ["tools", "skills", "self"],
+        "optionalInject": ["skills", "self"],
+        "capabilities": {
+          "tools": {
+            "prefix": "listing_",
+            "names": [
+              "listing_rules_get",
+              "listing_draft_save",
+              "listing_draft_get",
+              "listing_apply_patch",
+              "listing_render_deliverables"
+            ]
+          },
+          "resources": ["skill"],
+          "filesystem": {
+            "read": ["ecom/**"],
+            "write": ["ecom/**"]
+          }
+        },
+        "metadata": {
+          "displayName": "Amazon US Listing Studio & Draft Center",
+          "summary": "Shared US rules reader, structured ListingDraft version store, hard-capped auto-fix patch engine, and dual Amazon PDP deliverables.",
+          "description": "Manages structured Amazon US Listing drafts (title, 5 bullets, description, search terms, specs, and planned/generated images), enforces shared rules and max 2 auto-fix rounds in code, and renders ordered Amazon Markdown and HTML PDP previews.",
+          "locales": {
+            "zh-CN": {
+              "displayName": "亚马逊 Listing 创作与草稿中心",
+              "summary": "共享 US 规则源、结构化草稿版本中心、2 轮硬上限 Patch 引擎与亚马逊双格式交付物。",
+              "description": "管理亚马逊美国站 Listing 结构化草稿与版本 Diff，严格受控最大 2 轮自动修复上限，并输出亚马逊顺序 Markdown 与仿真 PDP HTML 预览。"
+            }
+          }
+        }
+      }
+    ],
+    "hostProvidedExternals": {
+      "@agnes/plugin-runtime": "0.0.0",
+      "@agnes/extension-api": "^5.0.0",
+      "@sinclair/typebox": "0.34.33",
+      "@agnes/protocol": "0.0.0"
+    },
+    "provides": ["tool", "skills"]
+  }
+}

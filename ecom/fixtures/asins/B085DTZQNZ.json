@@ -1,0 +1,70 @@
+{
+  "asin": "B085DTZQNZ",
+  "market": "US",
+  "dataOrigin": "amazon-us-public-product-specs",
+  "sourceUrls": ["https://www.amazon.com/dp/B085DTZQNZ", "https://owalalife.com", "https://www.target.com"],
+  "capturedAt": "2026-12-05T07:15:00Z",
+  "categoryBreadcrumb": "Sports & Outdoors > Outdoor Recreation > Camping & Hiking > Hydration > Water Bottles",
+  "brand": "Owala",
+  "price": "$34.99",
+  "rating": 4.8,
+  "reviewCount": 68420,
+  "title": "Owala FreeSip Insulated Stainless Steel Water Bottle with Straw, BPA-Free Sports Water Bottle, Great for Travel, 32 Oz, Shy Marshmallow",
+  "bullets": [
+    "32-ounce insulated stainless-steel water bottle with a FreeSip spout and push-button lid with lock",
+    "Patented FreeSip spout designed for either sipping upright through the built-in straw or tilting back to swig from the spout opening",
+    "Protective push-to-open lid keeps spout clean; convenient carry loop doubles as a lock",
+    "Double-wall insulation keeps drinks cold for up to 24 hours; wide opening for cleaning and adding ice; cup holder-friendly base",
+    "BPA, lead, and phthalate-free; hand-wash cup, dishwasher-safe lid; not for use with hot liquids"
+  ],
+  "description": "<p><strong>Sip or Swig Your Way</strong></p><p>The Owala FreeSip Insulated Stainless-Steel Water Bottle lets you sip upright through the built-in straw or tilt back to swig from the wide-mouth spout opening. Triple-layer double-wall vacuum insulation keeps beverages cold for up to 24 hours.</p><ul><li><b>Push-Button Lock:</b> Flip-top lid opens with one hand and locks securely via the carry loop.</li><li><b>Cup Holder Friendly:</b> Designed for travel, gym sessions, and everyday carry.</li><li><b>Easy Care:</b> Lid is top-rack dishwasher safe; hand-wash the insulated stainless steel body.</li></ul>",
+  "technicalSpecs": {
+    "Brand": "Owala",
+    "Capacity": "32 Fluid Ounces (946 ml)",
+    "Color": "Shy Marshmallow",
+    "Material": "Stainless Steel, BPA-Free Plastic Lid, Silicone Straw",
+    "Special Feature": "Patented FreeSip Spout, Push-Button Locking Lid, Triple-Layer Vacuum Insulation",
+    "Dimensions": "3.43 x 3.43 x 10.66 inches",
+    "Care Instructions": "Hand Wash Cup, Dishwasher Safe Lid",
+    "Included Components": "1x 32oz Insulated Bottle, 1x FreeSip Lid & Straw"
+  },
+  "searchTerms": "insulated stainless steel water bottle 32oz straw lid leakproof sports bottle travel gym hydration cup holder friendly cold 24 hours bpa free flip top lock",
+  "images": [
+    {
+      "slot": 1,
+      "role": "main",
+      "alt": "Owala FreeSip 32oz Insulated Stainless Steel Water Bottle on Pure White Background",
+      "width": 1600,
+      "height": 1600,
+      "whiteBg": true,
+      "notes": "Studio main shot on pure #FFFFFF white background."
+    },
+    {
+      "slot": 2,
+      "role": "secondary",
+      "alt": "Patented FreeSip Dual Sip and Swig Spout Illustration",
+      "width": 1600,
+      "height": 1600,
+      "whiteBg": false,
+      "notes": "Feature infographic."
+    }
+  ],
+  "rawProductFacts": {
+    "productType": "Insulated Stainless Steel Water Bottle with Dual-Way Straw/Spout",
+    "capacity": "32 fl oz (946 ml)",
+    "material": "Double-wall insulated stainless steel body + BPA/lead/phthalate-free plastic flip lid + removable silicone straw",
+    "dimensionsExpanded": "3.43 x 3.43 x 10.66 inches",
+    "weight": "14.4 oz",
+    "temperatureRange": "Cold beverages only (keeps cold up to 24 hours; not for hot liquids)",
+    "colorOptions": ["Shy Marshmallow", "Sleek", "Retro Boardwalk"],
+    "coreFeatures": [
+      "Dual-mode spout supports both upright straw sipping and tilt-back swigging",
+      "One-hand spring-loaded push-button flip lid with protective cover",
+      "Carry loop flips up to physically lock the push-button lid",
+      "Triple-layer vacuum insulation keeps drinks cold up to 24 hours",
+      "Wide mouth opening accommodates ice cubes and fits standard cup holders"
+    ],
+    "targetAudience": ["Commuters", "Gym users", "Students", "Travelers"],
+    "packageContents": ["1x 32oz insulated stainless steel bottle", "1x dual-spout lid with removable straw"]
+  }
+}

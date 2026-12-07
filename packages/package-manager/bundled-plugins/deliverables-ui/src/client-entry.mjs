@@ -40,7 +40,8 @@ export function FileCard({ file, ctx, inline = false, subtitle }) {
             : mime.startsWith('text/') || ['application/json', 'application/javascript'].includes(mime)
               ? 'text'
               : undefined
-  const previewable = Boolean(kind) && file.artifact.size <= 1024 * 1024
+  const rasterImage = mime === 'image/png' || mime === 'image/jpeg'
+  const previewable = Boolean(kind) && file.artifact.size <= (rasterImage ? 20 : 1) * 1024 * 1024
   // Inline cards carry no action of their own, so the row text must say what clicking does.
   const unsupported = previewable
     ? undefined
@@ -137,12 +138,20 @@ export function FileCard({ file, ctx, inline = false, subtitle }) {
       if (owner.live) setCopied(false)
     }
   }
-  // A turn card names the exact snapshot requested, including earlier versions.
+  // A turn card names the exact snapshot requested, including earlier versions or external inspect jumps.
   // biome-ignore lint/correctness/useExhaustiveDependencies: consume a navigation request once; preview state must not toggle it again.
   useEffect(() => {
-    if (!inline && (typeof ctx.selection === 'string' ? ctx.selection : ctx.selection?.id) === file.id)
-      void open(true)
-  }, [ctx.selection, file.id, inline])
+    const sel = ctx.selection
+    const matched =
+      typeof sel === 'string'
+        ? sel === file.id
+        : Boolean(
+            sel &&
+              ((sel.id && sel.id === file.id) ||
+                (!sel.id && sel.sha256 && sel.sha256 === file.artifact?.sha256)),
+          )
+    if (!inline && matched) void open(true)
+  }, [ctx.selection, file.id, file.artifact?.sha256, inline])
   const type =
     mime === 'text/html'
       ? 'html'
@@ -259,6 +268,14 @@ export function FileCard({ file, ctx, inline = false, subtitle }) {
     }),
     error && h(StatusMessage, { kind: 'error' }, error),
     notice && h(StatusMessage, { kind: 'notice', 'data-testid': 'deliverable-preview-unsupported' }, notice),
+    preview?.compressed &&
+      h(
+        StatusMessage,
+        { kind: 'notice', 'data-testid': 'deliverable-preview-compressed' },
+        zh
+          ? '原图超过 3 MiB，已压缩预览；点击下载获取原图。'
+          : 'Over 3 MiB — showing compressed preview; download for original.',
+      ),
     preview &&
       h(
         'div',
@@ -279,7 +296,12 @@ export function FileCard({ file, ctx, inline = false, subtitle }) {
 function History({ earlier, latest, ctx, inline, zh, onChoose }) {
   const [open, setOpen] = useState(false)
   const selectedId = typeof ctx.selection === 'string' ? ctx.selection : ctx.selection?.id
-  const selected = earlier.some((file) => file.id === selectedId) ? ctx.selection : undefined
+  const selectedSha = typeof ctx.selection === 'object' ? ctx.selection?.sha256 : undefined
+  const selected = earlier.some(
+    (file) => file.id === selectedId || (!selectedId && selectedSha && file.artifact?.sha256 === selectedSha),
+  )
+    ? ctx.selection
+    : undefined
   useEffect(() => {
     if (selected) setOpen(true)
   }, [selected])
@@ -330,14 +352,20 @@ function History({ earlier, latest, ctx, inline, zh, onChoose }) {
   )
 }
 
+function resolveSelectionId(files, sel) {
+  return typeof sel === 'string'
+    ? sel
+    : sel?.id || (sel?.sha256 ? files.find((file) => file.artifact?.sha256 === sel.sha256)?.id : undefined)
+}
+
 export function FileList({ files, ctx, inline = false }) {
   const zh = ctx.locale.locale === 'zh-CN'
   const [chosen, setChosen] = useState()
-  const selectedId = typeof ctx.selection === 'string' ? ctx.selection : ctx.selection?.id
+  const selectedId = resolveSelectionId(files, ctx.selection)
   useEffect(() => {
-    const id = typeof ctx.selection === 'string' ? ctx.selection : ctx.selection?.id
+    const id = resolveSelectionId(files, ctx.selection)
     if (id) setChosen(id)
-  }, [ctx.selection])
+  }, [ctx.selection, files])
   const groups = groupDeliveredFiles(files)
   if (!groups.length)
     return h(EmptyState, {
@@ -467,11 +495,11 @@ export function mountPresentation(ctx) {
       workbenchNavigation.open('deliverables')
     },
   }
-  function Panel() {
+  function Panel(props) {
     const selected = useSyncExternalStore(subscribe, read)
     const snapshot = useSyncExternalStore(store.subscribe, store.getSnapshot)
     if (snapshot.sessionId !== ctx.session.sessionId) return null
-    const panelContext = { ...cardContext, selection: selected }
+    const panelContext = { ...cardContext, selection: props?.context?.selection ?? selected }
     return h(
       Fragment,
       null,

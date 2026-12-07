@@ -1,0 +1,68 @@
+{
+  "draftId": "B085DTZQNZ-vs-B08P5L81W1-new",
+  "asin": null,
+  "market": "US",
+  "origin": "competitor_reference",
+  "revision": 1,
+  "autoFixRound": 0,
+  "auditState": "passed",
+  "blockingCount": 0,
+  "canDeliverAsCompliant": true,
+  "categoryBreadcrumb": "Sports & Outdoors > Outdoor Recreation > Camping & Hiking > Hydration > Water Bottles",
+  "brand": "GlacierTrail",
+  "price": "$28.99",
+  "title": "GlacierTrail 32oz Insulated Stainless Steel Water Bottle with Dual-Flow Locking Lid & Straw for Travel Gym",
+  "bullets": [
+    "Dual-Mode Drinking Lid: Sip cleanly through the internal straw upright or pour smoothly from the wide spout.",
+    "24-Hour Cold Vacuum Core: Triple-layer stainless steel wall keeps trail water icy cold without exterior sweat.",
+    "One-Hand Locking Flip Top: Integrated carry loop snaps upward to lock the push button inside packed bags.",
+    "Wide Ice-Cube Mouth: 2.5-inch opening fits large ice cubes and standard brushes for effortless hand cleanup.",
+    "BPA-Free & Cup-Holder Ready: Powder-coated 32oz body fits most car cup holders for commuting and gym days."
+  ],
+  "description": "<p><strong>Cold Hydration Built for Miles</strong></p><p>GlacierTrail pairs triple-wall vacuum insulation with a one-hand locking flip spout so you can sip upright on commutes or swig fast between sets.</p>",
+  "searchTerms": "insulated stainless steel water bottle 32oz straw lid leakproof sports flask gym travel cold 24h bpa free cup holder",
+  "technicalSpecs": {
+    "Brand": "GlacierTrail",
+    "Capacity": "32 Fluid Ounces (946 ml)",
+    "Material": "18/8 Stainless Steel, BPA-Free Lid",
+    "Dimensions": "3.4 x 3.4 x 10.6 inches",
+    "Item Weight": "14.4 Ounces"
+  },
+  "images": [
+    {
+      "slot": 1,
+      "role": "main",
+      "status": "generated",
+      "path": "ecom/drafts/B085DTZQNZ-vs-B08P5L81W1-new/main-image.png",
+      "alt": "GlacierTrail 32oz Insulated Water Bottle Studio Cutout on Pure White Background"
+    },
+    {
+      "slot": 2,
+      "role": "secondary",
+      "status": "planned",
+      "alt": "Dual Sip and Pour Lid Diagram",
+      "prompt": "Infographic showing upright straw sipping vs tilted wide-mouth pouring.",
+      "requirements": "1600x1600px feature callout"
+    }
+  ],
+  "referenceAsins": [
+    "B085DTZQNZ",
+    "B08P5L81W1"
+  ],
+  "fieldSources": {
+    "title": "inferred",
+    "bullets": "inferred",
+    "capacity": "scraped"
+  },
+  "revisionHistory": [
+    {
+      "revision": 1,
+      "mode": "initial_save",
+      "timestamp": "2026-12-07T10:38:20.814Z",
+      "summary": "Saved initial draft (competitor_reference).",
+      "changes": []
+    }
+  ],
+  "rulesHash": "31ef906678731878bf3ead0b63c64cc494ff4f98c171406653f9f1f439d56626",
+  "updatedAt": "2026-12-07T10:38:20.814Z"
+}

@@ -1,0 +1,75 @@
+{
+  "draftId": "escalation-2rounds-demo",
+  "revision": 3,
+  "autoFixRound": 2,
+  "maxAutoFixRounds": 2,
+  "rulesHash": "31ef906678731878bf3ead0b63c64cc494ff4f98c171406653f9f1f439d56626",
+  "auditState": "blocked",
+  "blockingCount": 1,
+  "warningCount": 1,
+  "infoCount": 0,
+  "incompleteChecks": [],
+  "subCheckModes": {
+    "rules": "deterministic"
+  },
+  "canDeliverAsCompliant": false,
+  "nextRequiredAction": "ESCALATE_TO_USER",
+  "escalationChoices": [
+    {
+      "id": "trim_to_rule",
+      "title": "Prioritize strict compliance",
+      "description": "Apply automated rule-safe trimming/replacements to clear all blockers even if some descriptive phrasing is shortened."
+    },
+    {
+      "id": "manual_rewrite",
+      "title": "Provide your preferred wording",
+      "description": "Tell the assistant which selling points must stay and edit the blocked fields together with mode=\"user_edit\"."
+    },
+    {
+      "id": "keep_for_manual_review",
+      "title": "Keep draft with explicit risk flag",
+      "description": "Save this draft as-is for manual Seller Central review without marking it compliant."
+    }
+  ],
+  "metrics": {
+    "titleChars": 75,
+    "titleMaxChars": 200,
+    "bulletCount": 5,
+    "bulletChars": [
+      92,
+      94,
+      88,
+      87,
+      84
+    ],
+    "descriptionChars": 95,
+    "searchTermsBytesUtf8": 66,
+    "searchTermsMaxBytesUtf8": 250
+  },
+  "findings": [
+    {
+      "id": "rule-1",
+      "ruleId": "US_PROHIBITED_PROMOTIONAL",
+      "target": "title",
+      "category": "amazon_policy",
+      "severity": "blocker",
+      "message": "Title contains prohibited promotional term(s): best seller.",
+      "evidence": "best seller",
+      "suggestedPatch": {
+        "target": "title",
+        "value": "CrestFlow Collapsible Silicone Water Bottle 32oz Travel Canteen",
+        "reason": "Remove prohibited promotional term(s): best seller"
+      }
+    },
+    {
+      "id": "rule-2",
+      "ruleId": "US_DESCRIPTION_MIN_CHARS",
+      "target": "description",
+      "category": "amazon_policy",
+      "severity": "warning",
+      "message": "Description is 95 chars, below recommended 100 chars.",
+      "evidence": "length=95"
+    }
+  ],
+  "auditedAt": "2026-12-07T10:38:21.028Z"
+}

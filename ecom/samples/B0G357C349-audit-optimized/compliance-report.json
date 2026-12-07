@@ -1,0 +1,48 @@
+{
+  "draftId": "B0G357C349-audit-optimized",
+  "revision": 2,
+  "autoFixRound": 0,
+  "maxAutoFixRounds": 2,
+  "rulesHash": "31ef906678731878bf3ead0b63c64cc494ff4f98c171406653f9f1f439d56626",
+  "auditState": "passed",
+  "blockingCount": 0,
+  "warningCount": 1,
+  "infoCount": 0,
+  "incompleteChecks": [],
+  "subCheckModes": {
+    "rules": "deterministic",
+    "similarity": "side_call",
+    "ip": "side_call",
+    "image": "not_needed_planned_only"
+  },
+  "canDeliverAsCompliant": true,
+  "nextRequiredAction": "READY_TO_DELIVER",
+  "escalationChoices": [],
+  "metrics": {
+    "titleChars": 132,
+    "titleMaxChars": 200,
+    "bulletCount": 5,
+    "bulletChars": [
+      164,
+      171,
+      164,
+      159,
+      169
+    ],
+    "descriptionChars": 652,
+    "searchTermsBytesUtf8": 247,
+    "searchTermsMaxBytesUtf8": 250
+  },
+  "findings": [
+    {
+      "id": "sim-1",
+      "ruleId": "US_SIMILARITY_WARNING",
+      "target": "title",
+      "category": "similar_asin",
+      "severity": "warning",
+      "message": "Moderate keyword overlap with ASIN B0HJ17ZRGT (titleOverlap=0.6538); ensure brand and selling points remain differentiated.",
+      "evidence": "B0HJ17ZRGT (https://www.amazon.com/dp/B0HJ17ZRGT)"
+    }
+  ],
+  "auditedAt": "2026-12-07T10:38:20.970Z"
+}

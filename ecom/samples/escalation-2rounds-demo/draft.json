@@ -1,0 +1,77 @@
+{
+  "draftId": "escalation-2rounds-demo",
+  "asin": null,
+  "market": "US",
+  "origin": "new_from_zero",
+  "revision": 3,
+  "autoFixRound": 2,
+  "auditState": "blocked",
+  "blockingCount": 1,
+  "canDeliverAsCompliant": false,
+  "categoryBreadcrumb": "Sports & Outdoors > Camping & Hiking",
+  "brand": "CrestFlow",
+  "price": "$23.50",
+  "title": "CrestFlow Best Seller Collapsible Silicone Water Bottle 32oz Travel Canteen",
+  "bullets": [
+    "Compact Folding Space Saver: Folds down to half height when empty for easy carry-on packing.",
+    "Platinum Food-Grade Silicone: Shatterproof BPA-free material safe for cold and warm beverages.",
+    "Leakproof Threaded Lid: Dual silicone seal prevents drips inside backpacks and gym bags.",
+    "Wide Ice-Cube Mouth: Fits ice cubes and standard brushes for effortless daily cleaning.",
+    "Aluminum Carabiner Clip: Attaches securely to daypacks, bike frames, or hiking gear."
+  ],
+  "description": "<p>Packable 32oz silicone water bottle engineered for hikers, campers, and frequent flyers.</p>",
+  "searchTerms": "collapsible silicone water bottle 32oz hiking camping travel flask",
+  "technicalSpecs": {},
+  "images": [
+    {
+      "slot": 1,
+      "role": "main",
+      "status": "planned",
+      "alt": "CrestFlow bottle studio shot",
+      "prompt": "Isolated bottle on pure white #FFFFFF background"
+    }
+  ],
+  "referenceAsins": [],
+  "fieldSources": {},
+  "revisionHistory": [
+    {
+      "revision": 1,
+      "mode": "initial_save",
+      "timestamp": "2026-12-07T10:38:20.992Z",
+      "summary": "Saved initial draft (new_from_zero).",
+      "changes": []
+    },
+    {
+      "revision": 2,
+      "mode": "auto_fix",
+      "autoFixRound": 1,
+      "timestamp": "2026-12-07T10:38:21.004Z",
+      "summary": "Auto-fix round 1: remove forbidden exclamation mark.",
+      "changes": [
+        {
+          "target": "title",
+          "before": "CrestFlow Best Seller Collapsible Silicone Water Bottle 32oz Hiking Canteen!",
+          "after": "CrestFlow Best Seller Collapsible Silicone Water Bottle 32oz Hiking Canteen",
+          "reason": "Remove ! punctuation."
+        }
+      ]
+    },
+    {
+      "revision": 3,
+      "mode": "auto_fix",
+      "autoFixRound": 2,
+      "timestamp": "2026-12-07T10:38:21.016Z",
+      "summary": "Auto-fix round 2: refine copy while promotional phrase conflict remains.",
+      "changes": [
+        {
+          "target": "title",
+          "before": "CrestFlow Best Seller Collapsible Silicone Water Bottle 32oz Hiking Canteen",
+          "after": "CrestFlow Best Seller Collapsible Silicone Water Bottle 32oz Travel Canteen",
+          "reason": "Second auto-fix attempt."
+        }
+      ]
+    }
+  ],
+  "rulesHash": "31ef906678731878bf3ead0b63c64cc494ff4f98c171406653f9f1f439d56626",
+  "updatedAt": "2026-12-07T10:38:21.016Z"
+}

@@ -1,0 +1,80 @@
+{
+  "asin": "B0HJ17ZRGT",
+  "market": "US",
+  "dataOrigin": "synthetic-fixture-awaiting-live-capture",
+  "capturedAt": "2026-12-05T00:00:00Z",
+  "categoryBreadcrumb": "Sports & Outdoors > Outdoor Recreation > Camping & Hiking > Hydration > Water Bottles",
+  "brand": "SummitFold Outdoors",
+  "price": "$24.50",
+  "rating": 4.5,
+  "reviewCount": 276,
+  "title": "SummitFold Foldable Camping Water Bottle 32oz BPA Free Silicone Travel Canteen with Leakproof Wide Mouth Cap and Carabiner Clip Lightweight Hiking Bottle for Backpacking Gym Travel",
+  "bullets": [
+    "COMPACT FOLDABLE HYDRATION: Rolls and compresses down to 4.7 inches tall when empty so hikers and flyers save critical pack space.",
+    "PLATINUM SILICONE CONSTRUCTION: Crafted from odor-resistant, BPA-free food-grade silicone built to withstand trail drops without denting or cracking.",
+    "SECURE LEAKPROOF LOCK: Reinforced screw-top lid with dual silicone O-rings keeps packs dry during bumpy climbs and commuter transit.",
+    "ICE-READY WIDE MOUTH: 2.1-inch opening accommodates ice cubes and bottle brushes effortlessly for clean daily hydration.",
+    "TRAIL READY CARRY LOOP: Includes lightweight aluminum carabiner to clip onto backpacks, duffel straps, or strollers; compatible with most backcountry gravity filters."
+  ],
+  "description": "<p><strong>Pack Lighter on Every Trail</strong></p><p>Designed for travelers, campers, and gym routines, the SummitFold 32oz Foldable Water Bottle delivers dependable hydration that shrinks out of the way when your bottle is empty. Its shatter-resistant silicone body handles cold mornings and afternoon hikes alike.</p><ul><li><b>Space-Saving Fold:</b> Compresses nearly 50% when stowed in luggage or side pockets.</li><li><b>Clean Taste:</b> Platinum-cured silicone resists lingering flavors between water and sports mixes.</li><li><b>Trail Hardware:</b> Ships with an anodized clip for external pack carry.</li></ul>",
+  "technicalSpecs": {
+    "Brand": "SummitFold Outdoors",
+    "Capacity": "32 Fluid Ounces (946 ml)",
+    "Color": "Alpine Blue",
+    "Material": "Food-Grade Silicone, PP Lid",
+    "Special Feature": "Foldable, Odor-Resistant, Wide Mouth, BPA-Free",
+    "Item Weight": "6.2 Ounces (176 g)",
+    "Dimensions (Expanded)": "3.2 x 3.2 x 9.1 inches",
+    "Dimensions (Collapsed)": "3.2 x 3.2 x 4.7 inches",
+    "Included Components": "1x 32oz Foldable Bottle, 1x Aluminum Clip"
+  },
+  "searchTerms": "foldable water bottle 32oz camping silicone canteen travel hydration flask leakproof wide mouth hiking bottle backpacking gear bpa free gym water bottle carabiner clip packable water bottle ultralight trail bottle",
+  "images": [
+    {
+      "slot": 1,
+      "role": "main",
+      "alt": "SummitFold 32oz Alpine Blue Foldable Silicone Water Bottle with Carabiner on Pure White Background",
+      "width": 1600,
+      "height": 1600,
+      "whiteBg": true,
+      "notes": "Main studio cutout on #FFFFFF."
+    },
+    {
+      "slot": 2,
+      "role": "secondary",
+      "alt": "Folded vs Full-Size Capacity Illustration (32oz to 4.7 inch Pocket Size)",
+      "width": 1600,
+      "height": 1600,
+      "whiteBg": false,
+      "notes": "Size comparison."
+    },
+    {
+      "slot": 3,
+      "role": "secondary",
+      "alt": "Dual Silicone O-Ring Leakproof Cap Close-up",
+      "width": 1400,
+      "height": 1400,
+      "whiteBg": false,
+      "notes": "Cap sealing detail."
+    }
+  ],
+  "rawProductFacts": {
+    "productType": "Foldable Silicone Camping Water Bottle",
+    "capacity": "32 fl oz (946 ml)",
+    "material": "Platinum-cured food-grade silicone + PP screw-top lid with dual O-rings",
+    "dimensionsExpanded": "3.2 x 3.2 x 9.1 inches",
+    "dimensionsCollapsed": "3.2 x 3.2 x 4.7 inches",
+    "weight": "6.2 oz (176 g)",
+    "temperatureRange": "-4F to 140F",
+    "colorOptions": ["Alpine Blue", "Granite Gray"],
+    "coreFeatures": [
+      "Compresses down to 4.7 inches when empty",
+      "Odor-resistant platinum silicone body resists drops",
+      "Dual O-ring screw lid prevents leakage",
+      "2.1-inch wide mouth fits ice cubes and bottle brushes",
+      "Includes carabiner clip; compatible with standard 28mm/wide backcountry filters"
+    ],
+    "targetAudience": ["Backpackers", "Campers", "Travelers", "Gym commuters"],
+    "packageContents": ["1x 32oz foldable silicone bottle", "1x carabiner clip"]
+  }
+}

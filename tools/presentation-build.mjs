@@ -16,6 +16,7 @@ export const presentationEntries = {
   'navigation-ui': 'packages/package-manager/bundled-plugins/navigation-ui/src/presentation.ts',
   'conversation-ui': 'packages/package-manager/bundled-plugins/conversation-ui/src/presentation.ts',
   'deliverables-ui': 'packages/package-manager/bundled-plugins/deliverables-ui/src/client-entry.mjs',
+  'design-view': 'packages/package-manager/bundled-plugins/design-view/src/index.tsx',
 }
 const require = createRequire(join(presentationRoot, 'packages/web/package.json'))
 const { build, version: esbuildVersion } = require('esbuild')

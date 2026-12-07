@@ -267,7 +267,7 @@ describe('clientModule fiber 绑定', () => {
           lifetime: 'profile',
           availability: 'active',
           packageId: 'acme/reports',
-          integrity: 'sha256-' + '0'.repeat(64),
+          integrity: `sha256-${'0'.repeat(64)}`,
           profileId: 'local',
           activationId: 'one',
         },
@@ -1449,7 +1449,7 @@ it('waits for session ready in the official service example and ignores old sess
   expect(registry.entries('workbench.panel')).toHaveLength(0)
   replies.get('b')?.({ version: 'ready-b' })
   await vi.waitFor(() => expect(registry.entries('workbench.panel')).toHaveLength(1))
-  const view = registry.entries('workbench.panel')[0]!.component as () => string
+  const view = registry.entries('workbench.panel')[0]?.component as () => string
   expect(view()).toContain('ready-b')
   await fiber.dispose()
   expect(registry.entries('workbench.panel')).toHaveLength(0)
@@ -1741,4 +1741,111 @@ it('the owner caller still reaches managedInput, and the page client cannot be r
   expect(sent).toEqual(['_agnes/v1/managedInput.decide', '_agnes/v1/managedInput.get'])
   expect(() => reserveOwnerOnly(client)).toThrow(/already reserved/)
   await fiber.dispose()
+})
+
+it('ClientResourceService: 原图直显上限为 3 MiB，3–20 MiB 自动压缩预览，超过 20 MiB 拒绝，且始终保留原图下载', async () => {
+  const ctx = new Context()
+  const session = new SessionService(ctx, 'session-a')
+  const chunkSize = 1024 * 1024
+  const makeArtifact = async (bytes: Uint8Array) => {
+    const digest = await crypto.subtle.digest('SHA-256', bytes as Uint8Array<ArrayBuffer>)
+    const sha256 = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')
+    return { sha256, size: bytes.length, mime: 'image/png' as const }
+  }
+  const base64 = (data: Uint8Array) => btoa(Array.from(data, (b) => String.fromCharCode(b)).join(''))
+
+  const twoMibBytes = new Uint8Array(2 * 1024 * 1024).fill(65)
+  const twoMibArtifact = await makeArtifact(twoMibBytes)
+  const fourMibBytes = new Uint8Array(4 * 1024 * 1024).fill(66)
+  const fourMibArtifact = await makeArtifact(fourMibBytes)
+
+  const call = vi.fn(async (_method, params: { artifact: { size: number }; range?: string }) => {
+    const source = params.artifact.size === twoMibBytes.length ? twoMibBytes : fourMibBytes
+    const artifact = params.artifact.size === twoMibBytes.length ? twoMibArtifact : fourMibArtifact
+    const match = /^bytes=(\d+)-(\d+)$/.exec(params.range ?? '')
+    if (!match) {
+      return {
+        ok: true as const,
+        status: 200 as const,
+        artifact,
+        acceptRanges: 'bytes' as const,
+        contentLength: source.length,
+        base64: base64(source),
+      }
+    }
+    const start = Number(match[1])
+    const end = Number(match[2]) + 1
+    return {
+      ok: true as const,
+      status: 206 as const,
+      artifact,
+      acceptRanges: 'bytes' as const,
+      contentLength: end - start,
+      contentRange: `bytes ${start}-${end - 1}/${source.length}`,
+      base64: base64(source.subarray(start, end)),
+    }
+  })
+  const service = new ClientResourceService(ctx, { call } as never, session)
+  const createdBlobs: Blob[] = []
+  const createObjectUrl = vi.spyOn(globalThis.URL, 'createObjectURL').mockImplementation((blob) => {
+    createdBlobs.push(blob as Blob)
+    return `blob:img-${createdBlobs.length}`
+  })
+  const revokeObjectUrl = vi.spyOn(globalThis.URL, 'revokeObjectURL').mockImplementation(() => undefined)
+  const origBitmap = globalThis.createImageBitmap
+  const origOffscreen = globalThis.OffscreenCanvas
+  const closeBitmap = vi.fn()
+  globalThis.createImageBitmap = vi.fn(async () => ({
+    width: 4000,
+    height: 2000,
+    close: closeBitmap,
+  })) as never
+  globalThis.OffscreenCanvas = class {
+    width: number
+    height: number
+    constructor(width: number, height: number) {
+      this.width = width
+      this.height = height
+    }
+    getContext() {
+      return { drawImage: vi.fn() }
+    }
+    async convertToBlob(options?: { type?: string }) {
+      return new Blob([new Uint8Array(128).fill(7)], { type: options?.type ?? 'image/webp' })
+    }
+  } as never
+
+  try {
+    // 2 MiB: 分片读取并在 <= 3 MiB 时原图直显
+    const img2 = await service.images.load({ laneId: 'lane-a', artifact: twoMibArtifact })
+    expect(img2.compressed).toBeUndefined()
+    expect(createdBlobs[0]?.size).toBe(2 * 1024 * 1024)
+    expect(call).toHaveBeenCalledTimes(2)
+    expect(call.mock.calls[0]?.[1]).toMatchObject({ range: `bytes=0-${chunkSize - 1}` })
+
+    // 4 MiB: 超过 3 MiB 时自动缩放/压缩预览，但 files.load 仍返回无损原图
+    const img4 = await service.images.load({ laneId: 'lane-a', artifact: fourMibArtifact })
+    expect(img4.compressed).toBe(true)
+    expect(closeBitmap).toHaveBeenCalledTimes(1)
+    expect(createdBlobs[1]?.size).toBe(128)
+    expect(createdBlobs[1]?.type).toBe('image/webp')
+
+    const download4 = await service.files.load({ laneId: 'lane-a', artifact: fourMibArtifact })
+    expect(download4.url).toBe('blob:img-3')
+    expect(createdBlobs[2]?.size).toBe(4 * 1024 * 1024)
+
+    // 21 MiB: 超过 20 MiB 预览安全上限时拒绝内嵌图片加载
+    await expect(
+      service.images.load({
+        laneId: 'lane-a',
+        artifact: { sha256: 'e'.repeat(64), size: 21 * 1024 * 1024, mime: 'image/png' },
+      }),
+    ).rejects.toThrow('image resource reference is invalid')
+  } finally {
+    globalThis.createImageBitmap = origBitmap
+    globalThis.OffscreenCanvas = origOffscreen
+    await ctx.fiber.dispose()
+    createObjectUrl.mockRestore()
+    revokeObjectUrl.mockRestore()
+  }
 })

@@ -1,0 +1,101 @@
+{
+  "version": "1.0.0",
+  "market": "US",
+  "language": "en-US",
+  "workflow": {
+    "maxAutoFixRounds": 2,
+    "defaultImageMode": "planned",
+    "requireUserApprovalForExistingAsinEdit": true
+  },
+  "title": {
+    "minChars": 40,
+    "maxChars": 200,
+    "maxAllCapsWords": 1,
+    "forbidChars": ["!", "$", "?", "_", "{", "}", "^", "¬", "¦"],
+    "forbidHtml": true,
+    "capitalizeNote": "Title Case recommended; avoid ALL-CAPS except standard acronyms like BPA/LED/USB."
+  },
+  "bullets": {
+    "minCount": 5,
+    "maxCount": 5,
+    "minCharsPerBullet": 30,
+    "maxCharsPerBullet": 500,
+    "recommendedMaxChars": 250,
+    "forbidHtml": true,
+    "forbidEmoji": true
+  },
+  "description": {
+    "minChars": 100,
+    "maxChars": 2000,
+    "allowedHtmlTags": ["p", "br", "b", "strong", "ul", "li"],
+    "forbidScripts": true
+  },
+  "searchTerms": {
+    "maxBytesUtf8": 250,
+    "forbidPunctuation": true,
+    "forbidAsins": true,
+    "forbidBrandNames": true
+  },
+  "prohibitedTerms": {
+    "promotional": [
+      "best seller",
+      "#1",
+      "free shipping",
+      "100% guarantee",
+      "limited time",
+      "cheapest",
+      "hot sale",
+      "top rated",
+      "discount",
+      "money back"
+    ],
+    "medicalClaims": [
+      "cure",
+      "cures",
+      "treat disease",
+      "fda approved",
+      "clinically proven",
+      "anti-cancer",
+      "heal"
+    ],
+    "restrictedSuperlatives": ["world's best", "number one", "guaranteed results"],
+    "highRiskBrands": [
+      "Apple",
+      "Nike",
+      "YETI",
+      "Hydro Flask",
+      "Stanley",
+      "Dyson",
+      "Lego",
+      "Disney",
+      "Marvel",
+      "Adidas",
+      "Sony",
+      "Samsung",
+      "Amazon"
+    ]
+  },
+  "images": {
+    "main": {
+      "minLongestSidePx": 1000,
+      "recommendedMinPx": 1600,
+      "maxSidePx": 10000,
+      "allowedAspectRatioRange": [0.8, 1.25],
+      "requirePureWhiteBg": true,
+      "whiteRgbThreshold": 245,
+      "minWhiteBorderRatio": 0.88,
+      "forbidTextOverlay": true,
+      "forbidBadges": true,
+      "forbidWatermarks": true
+    },
+    "secondary": {
+      "minLongestSidePx": 1000,
+      "maxCount": 8
+    }
+  },
+  "similarity": {
+    "highRiskTitleOverlap": 0.72,
+    "highRiskBulletOverlap": 0.65,
+    "warningTitleOverlap": 0.5
+  }
+}

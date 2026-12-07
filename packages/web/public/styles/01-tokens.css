@@ -450,11 +450,11 @@
     --font-size-caption: 0.78125rem;
     --line-title: 2rem;
     --tracking-title: -0.022em;
-    /* Conversation prose: 14px at a 72ch measure; CJK body text never drops below 1.6. */
+    /* Conversation prose fills the chat reading column (--chat-content-width); CJK body text never drops below 1.6. */
     --font-size-prose: 0.875rem;
     --line-height-body: 1.6;
     --line-height-prose: 1.7;
-    --measure-prose: 72ch;
+    --measure-prose: 100%;
     --line-xs: 1rem;
     --line-sm: 1.25rem;
     --line-md: 1.5rem;

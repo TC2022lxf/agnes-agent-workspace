@@ -781,6 +781,69 @@ describe('turn timeline', () => {
     )
     expect(host.querySelector('[data-node-id="a1"]')?.textContent).toContain('BY')
   })
+
+  it('keeps interleaved narration prose visible around attention tool cards when requested while ordinary turns keep narration collapsed', async () => {
+    const nodes: UINode[] = [
+      user,
+      say('n1', '第一段：分析原图材质与光线。'),
+      tool('rd', 'read', { path: 'notes.md' }),
+      tool('img1', 'generate_image', { prompt: 'hero' }),
+      say('n2', '第二段：基于主图扩展场景。'),
+      tool('img2', 'generate_image', { prompt: 'cafe' }),
+      say('final', '总结：两张图已完成。'),
+    ]
+    const completedTurn = turn(nodes, {
+      status: 'completed',
+      finalAssistantId: 'final',
+      durationMs: 4200,
+    })
+
+    await act(async () =>
+      root.render(
+        createElement(ConversationMessages, {
+          t,
+          nodes,
+          turns: [completedTurn],
+          keepNodeVisible: (node) => node.kind === 'tool' && node.name === 'generate_image',
+          keepInterleavedNarration: () => true,
+        }),
+      ),
+    )
+
+    expect(wrapper('n1')?.className).toBe('turn-process-body turn-narration')
+    expect(wrapper('n1')?.hidden).toBe(false)
+    expect(wrapper('img1')?.className).toBe('turn-attention')
+    expect(wrapper('img1')?.hidden).toBe(false)
+    expect(wrapper('n2')?.className).toBe('turn-process-body turn-narration')
+    expect(wrapper('n2')?.hidden).toBe(false)
+    expect(wrapper('img2')?.className).toBe('turn-attention')
+    expect(wrapper('img2')?.hidden).toBe(false)
+    expect(wrapper('final')?.className).toBe('turn-final')
+    expect(wrapper('final')?.hidden).toBe(false)
+    expect(wrapper('rd')?.hidden).toBe(true)
+    expect(
+      [...host.querySelectorAll('.turn-node-flow [data-node-id]')].map((node) =>
+        node.getAttribute('data-node-id'),
+      ),
+    ).toEqual(['n1', 'rd', 'img1', 'n2', 'img2', 'final'])
+
+    // Without keepInterleavedNarration, narration collapses when the turn is settled.
+    await act(async () =>
+      root.render(
+        createElement(ConversationMessages, {
+          t,
+          nodes,
+          turns: [completedTurn],
+          keepNodeVisible: (node) => node.kind === 'tool' && node.name === 'generate_image',
+        }),
+      ),
+    )
+    expect(wrapper('n1')?.hidden).toBe(true)
+    expect(wrapper('n2')?.hidden).toBe(true)
+    expect(wrapper('img1')?.hidden).toBe(false)
+    expect(wrapper('img2')?.hidden).toBe(false)
+    expect(wrapper('final')?.hidden).toBe(false)
+  })
 })
 
 // The package manifests are the shipped inventory, independent of the display catalog.

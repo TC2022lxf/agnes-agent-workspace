@@ -1,14 +1,14 @@
 import { ARTIFACT_READ_RPC_MAX_BYTES, type ArtifactReadResult, type ArtifactRef } from '@agnes/protocol'
 import type { HostAgnesClient } from './services.js'
 
-/** Download through the existing session/lane-authorized bounded RPC. No raw path or URL input. */
-export async function downloadArtifact(
+/** Read bounded artifact chunks via the authorized RPC and verify length + SHA-256 digest. */
+export async function readArtifactRangeBytes(
   client: Pick<HostAgnesClient, 'call'>,
   sessionId: string,
   laneId: string,
   artifact: Pick<ArtifactRef, 'sha256' | 'size' | 'mime'>,
   signal?: AbortSignal,
-) {
+): Promise<Uint8Array<ArrayBuffer>> {
   signal?.throwIfAborted()
   artifact = { sha256: artifact.sha256, size: artifact.size, mime: artifact.mime }
   if (
@@ -21,7 +21,7 @@ export async function downloadArtifact(
     !artifact.mime
   )
     throw new Error('invalid deliverable reference')
-  const bytes = new Uint8Array(artifact.size)
+  const bytes = new Uint8Array(new ArrayBuffer(artifact.size))
   for (let start = 0; start < artifact.size || start === 0; start += ARTIFACT_READ_RPC_MAX_BYTES) {
     signal?.throwIfAborted()
     const end = Math.min(start + ARTIFACT_READ_RPC_MAX_BYTES, artifact.size)
@@ -57,6 +57,18 @@ export async function downloadArtifact(
   signal?.throwIfAborted()
   if ([...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('') !== artifact.sha256)
     throw new Error('deliverable digest mismatch')
+  return bytes
+}
+
+/** Download through the existing session/lane-authorized bounded RPC. No raw path or URL input. */
+export async function downloadArtifact(
+  client: Pick<HostAgnesClient, 'call'>,
+  sessionId: string,
+  laneId: string,
+  artifact: Pick<ArtifactRef, 'sha256' | 'size' | 'mime'>,
+  signal?: AbortSignal,
+) {
+  const bytes = await readArtifactRangeBytes(client, sessionId, laneId, artifact, signal)
   // HTML and unknown types download as bytes; active content never receives a same-origin document.
   const mime = /^(text\/plain|application\/pdf|image\/(png|jpeg|webp))$/.test(artifact.mime)
     ? artifact.mime

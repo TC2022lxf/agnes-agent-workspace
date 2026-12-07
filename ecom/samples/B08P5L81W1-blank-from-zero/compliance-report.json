@@ -1,0 +1,38 @@
+{
+  "draftId": "B08P5L81W1-blank-from-zero",
+  "revision": 1,
+  "autoFixRound": 0,
+  "maxAutoFixRounds": 2,
+  "rulesHash": "31ef906678731878bf3ead0b63c64cc494ff4f98c171406653f9f1f439d56626",
+  "auditState": "passed",
+  "blockingCount": 0,
+  "warningCount": 0,
+  "infoCount": 0,
+  "incompleteChecks": [],
+  "subCheckModes": {
+    "rules": "deterministic",
+    "similarity": "side_call",
+    "ip": "side_call",
+    "image": "not_needed_planned_only"
+  },
+  "canDeliverAsCompliant": true,
+  "nextRequiredAction": "READY_TO_DELIVER",
+  "escalationChoices": [],
+  "metrics": {
+    "titleChars": 99,
+    "titleMaxChars": 200,
+    "bulletCount": 5,
+    "bulletChars": [
+      107,
+      100,
+      102,
+      102,
+      107
+    ],
+    "descriptionChars": 170,
+    "searchTermsBytesUtf8": 110,
+    "searchTermsMaxBytesUtf8": 250
+  },
+  "findings": [],
+  "auditedAt": "2026-12-07T10:38:20.920Z"
+}

@@ -1,0 +1,80 @@
+{
+  "draftId": "real-s4-boundary",
+  "revision": 1,
+  "autoFixRound": 0,
+  "maxAutoFixRounds": 2,
+  "rulesHash": "31ef906678731878bf3ead0b63c64cc494ff4f98c171406653f9f1f439d56626",
+  "auditState": "blocked",
+  "blockingCount": 3,
+  "warningCount": 0,
+  "infoCount": 0,
+  "incompleteChecks": [],
+  "subCheckModes": {
+    "rules": "deterministic",
+    "ip": "unknown",
+    "image": "unknown"
+  },
+  "canDeliverAsCompliant": false,
+  "nextRequiredAction": "AUTO_FIX_OR_PATCH",
+  "escalationChoices": [],
+  "metrics": {
+    "titleChars": 239,
+    "titleMaxChars": 200,
+    "bulletCount": 5,
+    "bulletChars": [
+      160,
+      151,
+      160,
+      142,
+      157
+    ],
+    "descriptionChars": 767,
+    "searchTermsBytesUtf8": 136,
+    "searchTermsMaxBytesUtf8": 250
+  },
+  "findings": [
+    {
+      "id": "rule-1",
+      "ruleId": "US_TITLE_MAX_CHARS",
+      "target": "title",
+      "category": "amazon_policy",
+      "severity": "blocker",
+      "message": "Title is 239 chars, exceeding Amazon US max 200 chars.",
+      "evidence": "length=239, max=200",
+      "suggestedPatch": {
+        "target": "title",
+        "value": "AeroSip 24oz Titanium Camping Mug, Double Wall Vacuum Insulated Titanium Cup with Foldable Handle and Leakproof Lid, Lightweight Portable Coffee Mug for Backpacking Hiking Travel Office and Home Use,",
+        "reason": "Trim title to <= 200 characters while keeping core keywords."
+      }
+    },
+    {
+      "id": "rule-2",
+      "ruleId": "US_TITLE_FORBIDDEN_CHARS",
+      "target": "title",
+      "category": "amazon_policy",
+      "severity": "blocker",
+      "message": "Title contains forbidden characters: !.",
+      "evidence": "!",
+      "suggestedPatch": {
+        "target": "title",
+        "value": "AeroSip 24oz Titanium Camping Mug, Double Wall Vacuum Insulated Titanium Cup with Foldable Handle and Leakproof Lid, Lightweight Portable Coffee Mug for Backpacking Hiking Travel Office and Home Use, Best #1 Free Shipping 100% Guaranteed",
+        "reason": "Remove forbidden punctuation characters from title."
+      }
+    },
+    {
+      "id": "rule-3",
+      "ruleId": "US_PROHIBITED_PROMOTIONAL",
+      "target": "title",
+      "category": "amazon_policy",
+      "severity": "blocker",
+      "message": "Title contains prohibited promotional term(s): #1, free shipping.",
+      "evidence": "#1, free shipping",
+      "suggestedPatch": {
+        "target": "title",
+        "value": "AeroSip 24oz Titanium Camping Mug, Double Wall Vacuum Insulated Titanium Cup with Foldable Handle and Leakproof Lid, Lightweight Portable Coffee Mug for Backpacking Hiking Travel Office and Home Use, Best 100% Guaranteed!!",
+        "reason": "Remove prohibited promotional term(s): #1, free shipping"
+      }
+    }
+  ],
+  "auditedAt": "2026-12-07T10:23:25.394Z"
+}

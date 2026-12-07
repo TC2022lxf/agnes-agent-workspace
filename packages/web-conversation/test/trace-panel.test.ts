@@ -288,6 +288,80 @@ describe('trace panel', () => {
     )
   })
 
+  it('renders structured image-generation metadata and readable summary in Trace', async () => {
+    const sha = 'b'.repeat(64)
+    const readToolDetail = vi.fn().mockResolvedValue({
+      call: {
+        toolUseId: 'call-img',
+        name: 'generate_image',
+        args: {
+          prompt: 'Minimal ceramic cup by morning window',
+          output_path: 'generated-images/ceramic-cup.png',
+          response_mode: 'with_text',
+        },
+        ordinal: 0,
+      },
+      result: {
+        toolUseId: 'call-img',
+        content: [
+          { type: 'text', text: 'Generated 1 image(s) via gemini-nano-banana-2.1 (image-to-image).' },
+        ],
+        structured: {
+          schema: 'agnes-examples.image-generation/1',
+          model: 'gemini-nano-banana-2.1',
+          mode: 'image-to-image',
+          responseMode: 'with_text',
+          laneId: 'main',
+          images: [
+            {
+              index: 1,
+              name: 'ceramic-cup.png',
+              savedPath: 'generated-images/ceramic-cup.png',
+              size: 1300234,
+              ref: { sha256: sha, size: 1300234, mime: 'image/png' },
+            },
+          ],
+        },
+        isError: false,
+      },
+    })
+    const imgNodes: UINode[] = [
+      { kind: 'user', id: 'u1', seq: 1, content: [{ type: 'text', text: 'make cup' }] },
+      { kind: 'assistant', id: 'a1', seq: 2, text: 'generating' },
+      {
+        kind: 'tool',
+        id: 't-img',
+        seq: 3,
+        resultSeq: 4,
+        toolUseId: 'call-img',
+        name: 'generate_image',
+        status: 'completed',
+        summary: 'generate_image',
+        argsPreview: JSON.stringify({
+          prompt: 'Minimal ceramic cup by morning window',
+          output_path: 'generated-images/ceramic-cup.png',
+          response_mode: 'with_text',
+        }),
+        resultPreview: 'Generated 1 image(s)',
+      },
+    ]
+    const { root, panel } = mount(true, readToolDetail)
+    panel.render(imgNodes, [turn(sampleTrace, ['u1', 'a1', 't-img'])], {
+      hasEarlier: false,
+      sessionId: 'session-img',
+    })
+    const row = root.querySelector<HTMLButtonElement>('[data-trace-row-id="t-img"]')
+    expect(row?.textContent).toContain('ceramic-cup.png')
+    row?.click()
+    await vi.waitFor(() => expect(root.querySelector('[data-testid="trace-imggen-summary"]')).not.toBeNull())
+    const summaryText = root.querySelector('[data-testid="trace-imggen-summary"]')?.textContent ?? ''
+    expect(summaryText).toContain('gemini-nano-banana-2.1')
+    expect(summaryText).toContain('with_text')
+    expect(summaryText).toContain('generated-images/ceramic-cup.png')
+    expect(summaryText).toContain('1.24 MiB')
+    expect(summaryText).toContain(`artifact://${sha}`)
+  })
+
   it('opens a failed tool on its result and shows the recorded error before the full read', async () => {
     const readToolDetail = vi.fn().mockResolvedValue({
       call: { toolUseId: 'call-1', name: 'bash', args: { command: 'npx serve .' }, ordinal: 0 },

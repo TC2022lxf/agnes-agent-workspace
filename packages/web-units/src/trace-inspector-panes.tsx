@@ -1,5 +1,7 @@
 import type { ToolCall, ToolResult } from '@agnes/protocol'
 import { Button, Icon } from '@agnes/web-ui'
+import { extractImageGalleryPayload } from '@agnes/web-ui/conversation'
+import { Fragment } from 'react'
 import { TraceCard, TraceCode, TraceField } from './trace-inspector-parts.js'
 import { traceLocale, traceText } from './trace-locale.js'
 import {
@@ -268,6 +270,28 @@ export function ToolError({ row }: { row: TraceRow }) {
   )
 }
 
+function formatArtifactSize(size: number): string {
+  if (!Number.isFinite(size) || size <= 0) return '0 B'
+  if (size >= 1024 * 1024) return `${(size / (1024 * 1024)).toFixed(2)} MiB`
+  if (size >= 1024) return `${Math.max(1, Math.round(size / 1024))} KiB`
+  return `${size} B`
+}
+
+function imageGenerationModeLabel(mode: string): string {
+  switch (mode) {
+    case 'image-to-image':
+      return traceText('trace.imageMode.i2i')
+    case 'image-to-image-batch':
+      return traceText('trace.imageMode.i2iBatch')
+    case 'batch':
+      return traceText('trace.imageMode.batch')
+    case 'text-to-image':
+      return traceText('trace.imageMode.t2i')
+    default:
+      return mode
+  }
+}
+
 export function ToolResultPane({
   row,
   detail,
@@ -280,9 +304,48 @@ export function ToolResultPane({
   setLightbox: Lightbox
 }) {
   const result = detail?.result
+  const imageSummary = extractImageGalleryPayload(result?.structured)
   return (
     <>
       {row.statusCode === 'failed' ? <ToolError row={row} /> : null}
+      {imageSummary ? (
+        <TraceCard title={traceText('trace.card.imageGeneration')} testId="trace-imggen-summary">
+          <dl className="trace-fields">
+            {imageSummary.model ? (
+              <TraceField label={traceText('trace.field.imageModel')} value={imageSummary.model} />
+            ) : null}
+            {imageSummary.mode ? (
+              <TraceField
+                label={traceText('trace.field.imageMode')}
+                value={imageGenerationModeLabel(imageSummary.mode)}
+              />
+            ) : null}
+            {imageSummary.responseMode ? (
+              <TraceField label={traceText('trace.field.responseMode')} value={imageSummary.responseMode} />
+            ) : null}
+            <TraceField
+              label={traceText('trace.field.imageCount')}
+              value={String(imageSummary.images.length)}
+            />
+            {imageSummary.images.map((item, idx) => (
+              <Fragment key={item.ref.sha256 ? `${item.ref.sha256}:${idx}` : `img:${idx}`}>
+                <TraceField label={traceText('trace.field.imageFile', { n: idx + 1 })} value={item.name} />
+                {item.savedPath ? (
+                  <TraceField label={traceText('trace.field.imagePath')} value={item.savedPath} />
+                ) : null}
+                <TraceField
+                  label={traceText('trace.field.imageSize')}
+                  value={`${formatArtifactSize(item.size ?? item.ref.size)} · ${item.ref.mime}`}
+                />
+                <TraceField
+                  label={traceText('trace.field.imageUri')}
+                  value={`artifact://${item.ref.sha256}`}
+                />
+              </Fragment>
+            ))}
+          </dl>
+        </TraceCard>
+      ) : null}
       {result ? (
         <>
           {result.content.map((block, index) => {

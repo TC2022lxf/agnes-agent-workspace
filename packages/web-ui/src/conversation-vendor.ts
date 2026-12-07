@@ -10,6 +10,19 @@ export {
 export { documentResourceUrl, sanitizeDocumentHtml } from './conversation/document-preview-policy.js'
 export { HTML_PREVIEW_FRAME, HtmlPreviewFrame } from './conversation/html-preview-frame.js'
 export {
+  extractImageGalleryPayload,
+  type ImageGalleryActionInput,
+  type ImageGalleryArtifactRef,
+  type ImageGalleryDetailReader,
+  type ImageGalleryDownloader,
+  type ImageGalleryItem,
+  type ImageGalleryLoader,
+  type ImageGalleryPayload,
+  ImageGalleryToolCard,
+  type ImageGalleryToolCardProps,
+  isImageGalleryToolNode,
+} from './conversation/image-gallery-card.js'
+export {
   ConversationInteractionResult,
   interactionToolPresentation,
 } from './conversation/interaction-result.js'

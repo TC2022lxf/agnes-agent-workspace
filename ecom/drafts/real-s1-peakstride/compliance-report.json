@@ -1,0 +1,38 @@
+{
+  "draftId": "real-s1-peakstride",
+  "revision": 2,
+  "autoFixRound": 1,
+  "maxAutoFixRounds": 2,
+  "rulesHash": "31ef906678731878bf3ead0b63c64cc494ff4f98c171406653f9f1f439d56626",
+  "auditState": "passed",
+  "blockingCount": 0,
+  "warningCount": 0,
+  "infoCount": 0,
+  "incompleteChecks": [],
+  "subCheckModes": {
+    "rules": "deterministic",
+    "similarity": "fallback",
+    "ip": "fallback",
+    "image": "not_needed_planned_only"
+  },
+  "canDeliverAsCompliant": true,
+  "nextRequiredAction": "READY_TO_DELIVER",
+  "escalationChoices": [],
+  "metrics": {
+    "titleChars": 152,
+    "titleMaxChars": 200,
+    "bulletCount": 5,
+    "bulletChars": [
+      201,
+      209,
+      187,
+      169,
+      173
+    ],
+    "descriptionChars": 1224,
+    "searchTermsBytesUtf8": 161,
+    "searchTermsMaxBytesUtf8": 250
+  },
+  "findings": [],
+  "auditedAt": "2026-12-07T10:19:31.170Z"
+}

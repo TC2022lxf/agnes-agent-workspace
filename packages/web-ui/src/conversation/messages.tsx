@@ -135,16 +135,17 @@ export function ConversationMessages(props: ConversationMessagesProps) {
     // Call records belong to the turn's process/metadata views, including late unassigned costs.
     const loose = [...nodes].filter(([id, node]) => !assigned.has(id) && node.kind !== 'cost')
     const last = stable.turns.at(-1)
-    items = stable.turns.map((turn) =>
-      item(
+    items = stable.turns.map((turn) => {
+      const members = turn.nodeIds.flatMap((id) => {
+        const node = nodes.get(id)
+        return node && ownerByNodeId.get(id) === turn.id ? [node] : []
+      })
+      return item(
         turn.id,
         'turn',
         <Turn
           turn={turn}
-          members={turn.nodeIds.flatMap((id) => {
-            const node = nodes.get(id)
-            return node && ownerByNodeId.get(id) === turn.id ? [node] : []
-          })}
+          members={members}
           attentionIds={turn.nodeIds.filter((id) => {
             const node = nodes.get(id)
             return (
@@ -156,11 +157,12 @@ export function ConversationMessages(props: ConversationMessagesProps) {
               props.keepNodeVisible?.(node)
             )
           })}
+          interleavedNarration={props.keepInterleavedNarration?.(turn, members) ?? false}
           props={presentation}
           latest={turn === last}
         />,
-      ),
-    )
+      )
+    })
     items.push(
       item(
         'timeline-unassigned',

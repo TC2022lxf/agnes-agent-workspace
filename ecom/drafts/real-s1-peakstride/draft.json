@@ -1,0 +1,199 @@
+{
+  "draftId": "real-s1-peakstride",
+  "asin": null,
+  "market": "US",
+  "origin": "new_from_zero",
+  "revision": 2,
+  "autoFixRound": 1,
+  "auditState": "passed",
+  "blockingCount": 0,
+  "canDeliverAsCompliant": true,
+  "categoryBreadcrumb": "Sports & Outdoors > Outdoor Recreation > Camping & Hiking > Hydration > Water Bottles",
+  "brand": "PeakStride",
+  "price": "29.99",
+  "title": "PeakStride 32 oz Insulated Stainless Steel Water Bottle with Straw Lid and Flip Top, Leakproof Double Wall Vacuum Bottle for Gym Travel Hiking, BPA Free",
+  "bullets": [
+    "ALL-DAY COLD, NO SWEAT: Double-wall vacuum insulation keeps 32 oz of water icy for up to 24 hours, while the powder-coated exterior stays dry and grippy in your hand, even through a sweaty gym session.",
+    "TWO WAYS TO SIP: Flip up the built-in straw for easy sipping at your desk, or tilt the bottle back for a fast swig after a run. A spring-loaded push-button lid opens with one hand and locks shut for the trail.",
+    "BUILT TO TOSS IN A BAG: The leakproof lid, silicone gasket and locking carry loop keep your backpack dry, and the slim base slides into standard car cup holders and backpack side pockets.",
+    "EASY TO FILL AND CLEAN: The wide 2.5 inch mouth takes ice cubes and a bottle brush, and the lid and straw come apart in seconds for a thorough rinse after every workout.",
+    "SIMPLE, SAFE MATERIALS: Food-grade 18/8 stainless steel body with a BPA-free lid and removable silicone straw, so your water tastes like water and not like plastic or metal."
+  ],
+  "description": "<p><b>Meet your everyday hydration partner.</b> The PeakStride 32 oz Insulated Stainless Steel Water Bottle is built for the gym bag, the desk, the trailhead and the back seat of the car. Double-wall vacuum insulation keeps your water cold for up to 24 hours, and the powder-coated shell stays condensation-free so it never slips out of your hand.</p><p>The dual-mode lid gives you two ways to drink from one bottle. Flip the straw up for easy sipping while you work or drive, or tilt the bottle back for a quick swig mid-run. A one-hand push-button release and a locking carry loop make it simple to open on the move and safe to toss in a pack.</p><p><b>Built for real days:</b></p><ul><li>32 oz capacity holds enough water for a full workout or a long commute</li><li>Wide 2.5 inch mouth fits ice cubes and a cleaning brush</li><li>Leakproof gasket and locking loop keep bags dry</li><li>Fits standard cup holders and backpack side pockets</li><li>BPA-free lid and removable silicone straw</li></ul><p>Hand wash the bottle, and the lid is top-rack dishwasher safe. Available in three trail-inspired colors, it makes a practical gift for hikers, commuters, students and anyone who forgets to drink water during the day.</p>",
+  "searchTerms": "insulated water bottle 32 oz straw lid stainless steel vacuum flask gym hiking travel leakproof bpa free reusable wide mouth flip top sports hydration cup holder",
+  "technicalSpecs": {
+    "Capacity": "32 Fluid Ounces (946 ml)",
+    "Body Material": "18/8 Food-Grade Stainless Steel",
+    "Lid Material": "BPA-Free Plastic with Silicone Gasket",
+    "Straw": "Removable Silicone Straw",
+    "Insulation": "Double-Wall Vacuum Insulation, Cold up to 24 Hours",
+    "Lid Type": "Dual-Mode Straw and Flip-Top Push-Button Lid with Locking Carry Loop",
+    "Mouth Diameter": "2.5 inches (63 mm)",
+    "Dimensions": "3.4 x 3.4 x 10.7 inches",
+    "Color Options": "Midnight Teal, Glacier Blue, Sandstone",
+    "Care Instructions": "Hand Wash Bottle, Top-Rack Dishwasher Safe Lid",
+    "Included Components": "1x 32 oz Insulated Bottle, 1x Dual-Mode Lid, 1x Removable Straw"
+  },
+  "images": [
+    {
+      "slot": 1,
+      "role": "main",
+      "status": "planned",
+      "whiteBg": true,
+      "width": 2000,
+      "height": 2000,
+      "alt": "PeakStride 32 oz insulated stainless steel water bottle with straw lid on plain white background",
+      "requirements": "Pure #FFFFFF seamless background, product fills about 85% of frame, 2000x2000 px, square 1:1, no text, no logos, no overlays, no props, no lifestyle background.",
+      "prompt": "Professional e-commerce studio product photo of a single 32 oz insulated stainless steel water bottle, matte midnight teal powder-coated finish, upright and perfectly centered, straight-on eye-level front view, dual-mode lid with a raised silicone straw and a closed flip cover, slim locking carry loop at the top, subtle brushed metal rim at the mouth, soft even diffused studio lighting with a gentle gradient highlight along the left edge, a faint soft contact shadow directly under the base, seamless pure white #FFFFFF background, no props, no hands, no text, no logo, clean unmarked surface, no droplets, ultra sharp focus, 2000x2000 square composition, product occupies about 85 percent of the frame height."
+    },
+    {
+      "slot": 2,
+      "role": "secondary",
+      "status": "planned",
+      "whiteBg": false,
+      "width": 2000,
+      "height": 2000,
+      "alt": "Two ways to sip from the dual-mode straw and flip lid",
+      "requirements": "Square 1:1, 2000x2000 px, clean light gray studio gradient, split-diagram composition, minimal short labels allowed, no brand logos.",
+      "prompt": "Clean product feature image, split composition showing the same matte midnight teal 32 oz insulated bottle twice, left side with the straw raised for upright sipping and right side tilted back with the flip cover open for swigging, thin light gray divider line between the two views, soft studio lighting, light neutral gray gradient background, small neat sans-serif labels reading STRAW MODE and FLIP MODE, no other text, no brand logos, 2000x2000 square."
+    },
+    {
+      "slot": 3,
+      "role": "secondary",
+      "status": "planned",
+      "whiteBg": false,
+      "width": 2000,
+      "height": 2000,
+      "alt": "Double-wall vacuum insulation cross section keeping drinks cold 24 hours",
+      "requirements": "Square 1:1, 2000x2000 px, technical cross-section render, minimal callout labels, no medical claims.",
+      "prompt": "Technical cutaway render of a 32 oz insulated stainless steel bottle in midnight teal, outer shell sliced open to reveal the double-wall vacuum gap, inner stainless liner filled with clear water and ice cubes, small frost-blue arrows showing cold retention, thin callout lines with short sans-serif labels reading VACUUM GAP, STAINLESS LINER and COLD 24H, deep navy gradient background, soft rim lighting, crisp studio render, 2000x2000 square, no brand logo."
+    },
+    {
+      "slot": 4,
+      "role": "secondary",
+      "status": "planned",
+      "whiteBg": false,
+      "width": 2000,
+      "height": 2000,
+      "alt": "Bottle in gym bag side pocket and car cup holder",
+      "requirements": "Square 1:1, 2000x2000 px, lifestyle context, bottle clearly readable, no competitor brands visible, no text overlay.",
+      "prompt": "Lifestyle photo of the matte midnight teal 32 oz insulated bottle standing in the side pocket of a dark gray gym duffel bag on a gym floor, second bottle visible in a car cup holder in the softly blurred background, morning light through a window, shallow depth of field, bottle in sharp focus and label-free, no visible brand logos on any bag or car interior, no text, 2000x2000 square."
+    },
+    {
+      "slot": 5,
+      "role": "secondary",
+      "status": "planned",
+      "whiteBg": false,
+      "width": 2000,
+      "height": 2000,
+      "alt": "Wide mouth opening with ice cubes and bottle brush",
+      "requirements": "Square 1:1, 2000x2000 px, top-down and three-quarter view, clean white surface, no text overlay.",
+      "prompt": "Top-down three-quarter product photo of the open 32 oz midnight teal bottle on a clean white surface, wide 2.5 inch mouth clearly visible with large ice cubes dropping in, a slim bottle brush resting beside it, soft daylight, crisp shadows, composition shows the wide opening and the removable straw lying next to the lid, no text, no logo, 2000x2000 square."
+    },
+    {
+      "slot": 6,
+      "role": "secondary",
+      "status": "planned",
+      "whiteBg": false,
+      "width": 2000,
+      "height": 2000,
+      "alt": "Three color options of the PeakStride bottle",
+      "requirements": "Square 1:1, 2000x2000 px, very light gray background, three bottles evenly spaced, no text overlay, no logos.",
+      "prompt": "Studio group shot of three identical 32 oz insulated stainless steel bottles standing side by side and evenly spaced, colors midnight teal, glacier blue and warm sandstone, straight-on eye-level view, soft even diffused lighting, faint contact shadows, seamless very light gray background, no text, no logos, sharp product detail, 2000x2000 square."
+    },
+    {
+      "slot": 7,
+      "role": "secondary",
+      "status": "planned",
+      "whiteBg": false,
+      "width": 2000,
+      "height": 2000,
+      "alt": "Hiker drinking from the bottle on a trail",
+      "requirements": "Square 1:1, 2000x2000 px, outdoor lifestyle, bottle prominent, no competitor branding, no text.",
+      "prompt": "Outdoor lifestyle photo of a hiker in a light shell jacket on a rocky mountain trail pausing to drink from the midnight teal 32 oz insulated bottle, one hand on the bottle with the straw raised, backpack straps visible, soft late afternoon sun, blurred green ridge behind, bottle in sharp focus, natural candid feel, no visible brand logos on clothing or gear, no text, 2000x2000 square."
+    }
+  ],
+  "referenceAsins": [],
+  "fieldSources": {
+    "title": "authored",
+    "bullets": "authored",
+    "description": "authored",
+    "searchTerms": "authored",
+    "brand": "user_provided",
+    "price": "user_provided",
+    "categoryBreadcrumb": "reference_asin_facts",
+    "technicalSpecs.Capacity": "reference_asin_facts",
+    "technicalSpecs.Body Material": "inferred",
+    "technicalSpecs.Lid Material": "reference_asin_facts",
+    "technicalSpecs.Straw": "reference_asin_facts",
+    "technicalSpecs.Insulation": "reference_asin_facts",
+    "technicalSpecs.Lid Type": "reference_asin_facts",
+    "technicalSpecs.Mouth Diameter": "reference_asin_facts",
+    "technicalSpecs.Dimensions": "inferred",
+    "technicalSpecs.Color Options": "inferred",
+    "technicalSpecs.Care Instructions": "reference_asin_facts",
+    "technicalSpecs.Included Components": "reference_asin_facts"
+  },
+  "revisionHistory": [
+    {
+      "revision": 1,
+      "mode": "initial_save",
+      "timestamp": "2026-12-07T10:18:55.107Z",
+      "summary": "Saved initial draft (new_from_zero).",
+      "changes": []
+    },
+    {
+      "revision": 2,
+      "mode": "auto_fix",
+      "autoFixRound": 1,
+      "timestamp": "2026-12-07T10:19:15.329Z",
+      "summary": "Remove banned element token from all 7 planned image prompts",
+      "changes": [
+        {
+          "target": "images[0]",
+          "before": "{\"slot\":1,\"role\":\"main\",\"status\":\"planned\",\"whiteBg\":true,\"width\":2000,\"height\":2000,\"alt\":\"PeakStride 32 oz insulated stainless steel water bottle with straw lid on white background\",\"requirements\":\"Pure #FFFFFF seamless background, product fills about 85% of frame, 2000x2000 px, square 1:1, no text, no badges, no watermark, no props, no lifestyle background.\",\"prompt\":\"Professional e-commerce studio product photo of a single 32 oz insulated stainless steel water bottle, matte midnight teal powder-coated finish, upright and perfectly centered, straight-on eye-level front view, dual-mode lid with a raised silicone straw and a closed flip cover, slim locking carry loop at the top, subtle brushed metal rim at the mouth, soft even diffused studio lighting with a gentle gradient highlight along the left edge, a faint soft contact shadow directly under the base, seamless pure white #FFFFFF background, no props, no hands, no text, no logo, no badges, no watermark, no droplets, ultra sharp focus, 2000x2000 square composition, product occupies about 85 percent of the frame height.\"}",
+          "after": "{\"slot\":1,\"role\":\"main\",\"status\":\"planned\",\"whiteBg\":true,\"width\":2000,\"height\":2000,\"alt\":\"PeakStride 32 oz insulated stainless steel water bottle with straw lid on plain white background\",\"requirements\":\"Pure #FFFFFF seamless background, product fills about 85% of frame, 2000x2000 px, square 1:1, no text, no logos, no overlays, no props, no lifestyle background.\",\"prompt\":\"Professional e-commerce studio product photo of a single 32 oz insulated stainless steel water bottle, matte midnight teal powder-coated finish, upright and perfectly centered, straight-on eye-level front view, dual-mode lid with a raised silicone straw and a closed flip cover, slim locking carry loop at the top, subtle brushed metal rim at the mouth, soft even diffused studio lighting with a gentle gradient highlight along the left edge, a faint soft contact shadow directly under the base, seamless pure white #FFFFFF background, no props, no hands, no text, no logo, clean unmarked surface, no droplets, ultra sharp focus, 2000x2000 square composition, product occupies about 85 percent of the frame height.\"}",
+          "reason": "Banned element token removed; main image stays pure white, square, 2000px"
+        },
+        {
+          "target": "images[1]",
+          "before": "{\"slot\":2,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":2000,\"height\":2000,\"alt\":\"Two ways to sip from the dual-mode straw and flip lid\",\"requirements\":\"Square 1:1, 2000x2000 px, clean light gray studio gradient, cutaway or split-diagram composition, minimal short labels allowed, no brand logos.\",\"prompt\":\"Clean product feature image, split composition showing the same matte midnight teal 32 oz insulated bottle twice, left side with the straw raised for upright sipping and right side tilted back with the flip cover open for swigging, thin light gray divider line between the two views, soft studio lighting, light neutral gray gradient background, small neat sans-serif labels reading STRAW MODE and FLIP MODE, no other text, no brand logos, no watermark, 2000x2000 square.\"}",
+          "after": "{\"slot\":2,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":2000,\"height\":2000,\"alt\":\"Two ways to sip from the dual-mode straw and flip lid\",\"requirements\":\"Square 1:1, 2000x2000 px, clean light gray studio gradient, split-diagram composition, minimal short labels allowed, no brand logos.\",\"prompt\":\"Clean product feature image, split composition showing the same matte midnight teal 32 oz insulated bottle twice, left side with the straw raised for upright sipping and right side tilted back with the flip cover open for swigging, thin light gray divider line between the two views, soft studio lighting, light neutral gray gradient background, small neat sans-serif labels reading STRAW MODE and FLIP MODE, no other text, no brand logos, 2000x2000 square.\"}",
+          "reason": "Banned element token removed"
+        },
+        {
+          "target": "images[2]",
+          "before": "{\"slot\":3,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":2000,\"height\":2000,\"alt\":\"Double-wall vacuum insulation cross section keeping drinks cold 24 hours\",\"requirements\":\"Square 1:1, 2000x2000 px, technical cross-section render, ice cubes and cold condensation-free wall, minimal icon labels, no medical claims.\",\"prompt\":\"Technical cutaway render of a 32 oz insulated stainless steel bottle in midnight teal, outer shell sliced open to reveal the double-wall vacuum gap, inner stainless liner filled with clear water and ice cubes, small frost-blue arrows showing cold retention, thin callout lines with short sans-serif labels reading VACUUM GAP, STAINLESS LINER and COLD 24H, deep navy gradient background, soft rim lighting, crisp studio render, 2000x2000 square, no watermark, no brand logo.\"}",
+          "after": "{\"slot\":3,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":2000,\"height\":2000,\"alt\":\"Double-wall vacuum insulation cross section keeping drinks cold 24 hours\",\"requirements\":\"Square 1:1, 2000x2000 px, technical cross-section render, minimal callout labels, no medical claims.\",\"prompt\":\"Technical cutaway render of a 32 oz insulated stainless steel bottle in midnight teal, outer shell sliced open to reveal the double-wall vacuum gap, inner stainless liner filled with clear water and ice cubes, small frost-blue arrows showing cold retention, thin callout lines with short sans-serif labels reading VACUUM GAP, STAINLESS LINER and COLD 24H, deep navy gradient background, soft rim lighting, crisp studio render, 2000x2000 square, no brand logo.\"}",
+          "reason": "Banned element token removed"
+        },
+        {
+          "target": "images[3]",
+          "before": "{\"slot\":4,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":2000,\"height\":2000,\"alt\":\"Bottle in gym bag side pocket and car cup holder\",\"requirements\":\"Square 1:1, 2000x2000 px, lifestyle context, bottle clearly readable, no competitor brands visible, no text overlay.\",\"prompt\":\"Lifestyle photo of the matte midnight teal 32 oz insulated bottle standing in the side pocket of a dark gray gym duffel bag on a gym floor, second bottle visible in a car cup holder in the softly blurred background, morning light through a window, shallow depth of field, bottle in sharp focus and label-free, no visible brand logos on any bag or car interior, no text, no watermark, 2000x2000 square.\"}",
+          "after": "{\"slot\":4,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":2000,\"height\":2000,\"alt\":\"Bottle in gym bag side pocket and car cup holder\",\"requirements\":\"Square 1:1, 2000x2000 px, lifestyle context, bottle clearly readable, no competitor brands visible, no text overlay.\",\"prompt\":\"Lifestyle photo of the matte midnight teal 32 oz insulated bottle standing in the side pocket of a dark gray gym duffel bag on a gym floor, second bottle visible in a car cup holder in the softly blurred background, morning light through a window, shallow depth of field, bottle in sharp focus and label-free, no visible brand logos on any bag or car interior, no text, 2000x2000 square.\"}",
+          "reason": "Banned element token removed"
+        },
+        {
+          "target": "images[4]",
+          "before": "{\"slot\":5,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":2000,\"height\":2000,\"alt\":\"Wide mouth opening with ice cubes and bottle brush\",\"requirements\":\"Square 1:1, 2000x2000 px, top-down and three-quarter view, clean white surface, no text overlay.\",\"prompt\":\"Top-down three-quarter product photo of the open 32 oz midnight teal bottle on a clean white surface, wide 2.5 inch mouth clearly visible with large ice cubes dropping in, a slim bottle brush resting beside it, soft daylight, crisp shadows, composition shows the wide opening and the removable straw lying next to the lid, no text, no logo, no watermark, 2000x2000 square.\"}",
+          "after": "{\"slot\":5,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":2000,\"height\":2000,\"alt\":\"Wide mouth opening with ice cubes and bottle brush\",\"requirements\":\"Square 1:1, 2000x2000 px, top-down and three-quarter view, clean white surface, no text overlay.\",\"prompt\":\"Top-down three-quarter product photo of the open 32 oz midnight teal bottle on a clean white surface, wide 2.5 inch mouth clearly visible with large ice cubes dropping in, a slim bottle brush resting beside it, soft daylight, crisp shadows, composition shows the wide opening and the removable straw lying next to the lid, no text, no logo, 2000x2000 square.\"}",
+          "reason": "Banned element token removed"
+        },
+        {
+          "target": "images[5]",
+          "before": "{\"slot\":6,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":2000,\"height\":2000,\"alt\":\"Three color options of the PeakStride bottle\",\"requirements\":\"Square 1:1, 2000x2000 px, pure white or very light gray background, three bottles evenly spaced, no text overlay, no logos.\",\"prompt\":\"Studio group shot of three identical 32 oz insulated stainless steel bottles standing side by side and evenly spaced, colors midnight teal, glacier blue and warm sandstone, straight-on eye-level view, soft even diffused lighting, faint contact shadows, seamless very light gray background, no text, no badges, no logos, no watermark, sharp product detail, 2000x2000 square.\"}",
+          "after": "{\"slot\":6,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":2000,\"height\":2000,\"alt\":\"Three color options of the PeakStride bottle\",\"requirements\":\"Square 1:1, 2000x2000 px, very light gray background, three bottles evenly spaced, no text overlay, no logos.\",\"prompt\":\"Studio group shot of three identical 32 oz insulated stainless steel bottles standing side by side and evenly spaced, colors midnight teal, glacier blue and warm sandstone, straight-on eye-level view, soft even diffused lighting, faint contact shadows, seamless very light gray background, no text, no logos, sharp product detail, 2000x2000 square.\"}",
+          "reason": "Banned element token removed"
+        },
+        {
+          "target": "images[6]",
+          "before": "{\"slot\":7,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":2000,\"height\":2000,\"alt\":\"Hiker drinking from the bottle on a trail\",\"requirements\":\"Square 1:1, 2000x2000 px, outdoor lifestyle, face optional, bottle prominent, no competitor branding, no text.\",\"prompt\":\"Outdoor lifestyle photo of a hiker in a light shell jacket on a rocky mountain trail pausing to drink from the midnight teal 32 oz insulated bottle, one hand on the bottle with the straw raised, backpack straps visible, soft late afternoon sun, blurred green ridge behind, bottle in sharp focus, natural candid feel, no visible brand logos on clothing or gear, no text, no watermark, 2000x2000 square.\"}",
+          "after": "{\"slot\":7,\"role\":\"secondary\",\"status\":\"planned\",\"whiteBg\":false,\"width\":2000,\"height\":2000,\"alt\":\"Hiker drinking from the bottle on a trail\",\"requirements\":\"Square 1:1, 2000x2000 px, outdoor lifestyle, bottle prominent, no competitor branding, no text.\",\"prompt\":\"Outdoor lifestyle photo of a hiker in a light shell jacket on a rocky mountain trail pausing to drink from the midnight teal 32 oz insulated bottle, one hand on the bottle with the straw raised, backpack straps visible, soft late afternoon sun, blurred green ridge behind, bottle in sharp focus, natural candid feel, no visible brand logos on clothing or gear, no text, 2000x2000 square.\"}",
+          "reason": "Banned element token removed"
+        }
+      ]
+    }
+  ],
+  "rulesHash": "31ef906678731878bf3ead0b63c64cc494ff4f98c171406653f9f1f439d56626",
+  "updatedAt": "2026-12-07T10:19:15.329Z"
+}

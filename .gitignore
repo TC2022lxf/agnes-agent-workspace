@@ -25,7 +25,8 @@ packages/host/native/macos-live-app-identity
 .idea/
 /.windows-core-host-check.log
 .agnes
-.agh
+.agh/*
+!.agh/plugins/
 learn/
 .DS_Store
 

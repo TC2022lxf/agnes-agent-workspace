@@ -37,12 +37,14 @@ function TurnView({
   turn,
   members,
   attentionIds,
+  interleavedNarration = false,
   props,
   latest = false,
 }: {
   turn: UITurn
   members: readonly UINode[]
   attentionIds: readonly string[]
+  interleavedNarration?: boolean
   props: Omit<ConversationMessagesProps, 'nodes' | 'turns' | 'visibleNodeIds'>
   /** The newest turn keeps its action bar in view; earlier ones show it on hover or focus. */
   latest?: boolean
@@ -196,7 +198,9 @@ function TurnView({
   }
   const processCount = flow.filter(
     (entry) =>
-      entry.type === 'step' || entry.type === 'block' || (entry.type === 'narration' && !entry.quiet),
+      entry.type === 'step' ||
+      entry.type === 'block' ||
+      (entry.type === 'narration' && !entry.quiet && !interleavedNarration),
   ).length
   const hasProcess = processCount > 0
   const settled = !processActive && Boolean(turn.finalAssistantId)
@@ -398,7 +402,7 @@ function TurnView({
           const always =
             entry.type === 'final' ||
             entry.type === 'attention' ||
-            (verification === 'blocked' && entry.type === 'narration')
+            ((verification === 'blocked' || interleavedNarration) && entry.type === 'narration')
           return (
             <div
               key={node.id}
@@ -479,6 +483,7 @@ export const Turn = memo(
   (before, after) =>
     before.turn === after.turn &&
     before.latest === after.latest &&
+    before.interleavedNarration === after.interleavedNarration &&
     before.props === after.props &&
     before.attentionIds.length === after.attentionIds.length &&
     before.attentionIds.every((id, i) => id === after.attentionIds[i]) &&

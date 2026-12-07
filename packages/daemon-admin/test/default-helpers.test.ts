@@ -183,6 +183,7 @@ it('installs release defaults and their primary entries offline once and preserv
     ['@agnes/browser', true, true],
     ['@agnes/conversation-ui', true, true],
     ['@agnes/deliverables-ui', true, true],
+    ['@agnes/design-view', true, true],
     ['@agnes/document-reader', true, true],
     ['@agnes/goal-ui', true, true],
     ['@agnes/interaction-ui', true, true],
@@ -294,6 +295,7 @@ it('installs release defaults and their primary entries offline once and preserv
     ['@agnes/browser', true],
     ['@agnes/conversation-ui', true],
     ['@agnes/deliverables-ui', true],
+    ['@agnes/design-view', true],
     ['@agnes/document-reader', true],
     ['@agnes/goal-ui', true],
     ['@agnes/interaction-ui', true],
@@ -347,11 +349,12 @@ it.each([
     }
     await initializeDefaultHelpers(s)
     const packages = (await s.manager.inventory(s.profileDir)).packages
-    expect(packages).toHaveLength(restricted ? 4 : 11)
+    expect(packages).toHaveLength(restricted ? 4 : 12)
     for (const id of [
       '@agnes/browser',
       '@agnes/conversation-ui',
       '@agnes/deliverables-ui',
+      '@agnes/design-view',
       '@agnes/goal-ui',
       '@agnes/interaction-ui',
       '@agnes/navigation-ui',
@@ -373,6 +376,7 @@ it.each([
     for (const id of [
       '@agnes/conversation-ui',
       '@agnes/deliverables-ui',
+      '@agnes/design-view',
       '@agnes/goal-ui',
       '@agnes/interaction-ui',
       '@agnes/navigation-ui',
@@ -591,6 +595,7 @@ it('records completion without activation when all helpers are already installed
     'goal-ui',
     'interaction-ui',
     'deliverables-ui',
+    'design-view',
     'document-reader',
     'superagent',
   ]) {
@@ -656,7 +661,7 @@ it.each([1, 2, 3, 4])(
     )
     await initializeDefaultHelpers(s)
     const inventory = await s.manager.inventory(s.profileDir)
-    expect(inventory.packages).toHaveLength(version === 3 ? 11 : 10)
+    expect(inventory.packages).toHaveLength(version === 3 ? 12 : 11)
     expect(inventory.packages.every((pkg) => pkg.trusted)).toBe(true)
     expect(inventory.packages.filter((pkg) => !pkg.enabled).map((pkg) => pkg.id)).toEqual(
       version === 3 ? [] : ['@agnes/skill-helper'],
@@ -676,6 +681,7 @@ it.each([1, 2, 3, 4])(
       'goal-ui',
       'interaction-ui',
       'deliverables-ui',
+      'design-view',
       'navigation-ui',
       'conversation-ui',
       'superagent',
@@ -701,7 +707,7 @@ it.each([1, 2, 3, 4])(
       phase: 'complete',
       offered: expect.arrayContaining(inventory.packages.map((pkg) => pkg.id)),
     })
-    expect(JSON.parse(readFileSync(file, 'utf8')).offered).toHaveLength(11)
+    expect(JSON.parse(readFileSync(file, 'utf8')).offered).toHaveLength(12)
     await s.manager.setEnabled(s.profileDir, '@agnes/goal-ui', false)
     await s.manager.remove(s.profileDir, '@agnes/goal-ui')
     await s.manager.setEnabled(s.profileDir, '@agnes/interaction-ui', false)

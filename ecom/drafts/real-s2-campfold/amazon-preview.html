@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:," />
+<title>Amazon US Preview — NEW-BLANK-ASIN (real-s2-campfold)</title>
+<style>
+  :root {
+    --amz-navy: #131921;
+    --amz-subnav: #232f3e;
+    --amz-orange: #ff9900;
+    --amz-yellow: #ffd814;
+    --amz-amber: #ffa41c;
+    --amz-teal: #007185;
+    --amz-price: #b12704;
+    --amz-ok: #067d62;
+    --amz-border: #d5d9d9;
+    --amz-bg: #ffffff;
+    --amz-soft: #f7fafa;
+    --amz-text: #0f1111;
+    --amz-muted: #565959;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: var(--amz-text); background: var(--amz-bg); line-height: 1.45; overflow-x: hidden; }
+  code { overflow-wrap: anywhere; word-break: break-word; }
+  .topbar { background: var(--amz-navy); color: #fff; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand-logo { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand-logo span { color: var(--amz-orange); }
+  .preview-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
+  .pill { padding: 3px 10px; border-radius: 999px; font-weight: 600; background: #2c3847; color: #fff; }
+  .badge-pass { background: #067d62; }
+  .badge-block { background: #b12704; }
+  .badge-warn { background: #8f5400; }
+  .subnav { background: var(--amz-subnav); color: #e6e6e6; padding: 7px 20px; font-size: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .page { max-width: 1320px; margin: 0 auto; padding: 16px 20px 48px; }
+  .breadcrumb { font-size: 12px; color: var(--amz-muted); margin-bottom: 16px; overflow-wrap: anywhere; }
+  .hero { display: grid; grid-template-columns: 80px minmax(280px, 420px) minmax(300px, 1fr) 290px; gap: 20px; align-items: start; }
+  .hero > * { min-width: 0; }
+  @media (max-width: 1024px) { .hero { grid-template-columns: 1fr; } }
+  .thumb-rail { display: flex; flex-direction: column; gap: 8px; }
+  @media (max-width: 1024px) { .thumb-rail { flex-direction: row; overflow-x: auto; } }
+  .thumb-item { border: 1px solid var(--amz-border); border-radius: 6px; padding: 6px; font-size: 11px; display: flex; flex-direction: column; gap: 2px; background: #fff; min-width: 72px; }
+  .thumb-item.active { border: 2px solid #e77600; box-shadow: 0 0 3px 2px rgba(228,121,17,.25); }
+  .thumb-slot { font-weight: 700; }
+  .thumb-status { color: var(--amz-teal); text-transform: uppercase; font-size: 10px; }
+  .stage-box { border: 1px solid #eaeded; border-radius: 8px; background: #fff; min-height: 360px; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .main-img { max-width: 100%; max-height: 400px; object-fit: contain; }
+  .planned-stage { width: 100%; min-height: 320px; border: 2px dashed #aab7b8; border-radius: 8px; background: #fff; padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .planned-tag { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700; color: #067d62; background: #e6f4f1; padding: 3px 8px; border-radius: 4px; }
+  .planned-title { font-weight: 700; font-size: 15px; }
+  .planned-prompt { font-size: 13px; color: #232f3e; background: var(--amz-soft); padding: 10px; border-radius: 6px; border: 1px solid #e7e7e7; }
+  .planned-spec { font-size: 12px; color: var(--amz-muted); }
+  .pdp-title { font-size: 22px; font-weight: 500; margin: 0 0 6px; color: var(--amz-text); overflow-wrap: anywhere; }
+  .store-link { font-size: 13px; color: var(--amz-teal); margin-bottom: 6px; display: inline-block; }
+  .rating-row { font-size: 13px; color: var(--amz-muted); padding-bottom: 10px; border-bottom: 1px solid #e7e7e7; margin-bottom: 10px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .stars { color: #9c4f00; font-weight: 700; }
+  .price-row { font-size: 24px; font-weight: 600; color: var(--amz-price); margin: 8px 0 12px; }
+  .metric-chip { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #f0f2f2; color: #0f1111; margin-left: 6px; font-weight: 500; }
+  .metric-over { background: #fbe9e7; color: #b12704; font-weight: 700; }
+  .section-h { font-size: 16px; font-weight: 700; margin: 14px 0 8px; }
+  .bullets { margin: 0; padding-left: 18px; }
+  .bullets li { margin-bottom: 8px; font-size: 14px; overflow-wrap: anywhere; }
+  .char-pill { font-size: 11px; color: var(--amz-muted); background: #f0f2f2; padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
+  .buybox { border: 1px solid var(--amz-border); border-radius: 8px; padding: 16px; background: #fff; }
+  .buybox .price-row { margin-top: 0; }
+  .stock { color: var(--amz-ok); font-size: 16px; font-weight: 600; margin: 8px 0; }
+  .btn-mock { width: 100%; border: none; border-radius: 999px; padding: 9px 12px; font-size: 13px; font-weight: 600; margin-top: 8px; cursor: default; color: #0f1111; }
+  .btn-cart { background: var(--amz-yellow); }
+  .btn-buy { background: var(--amz-amber); }
+  .buybox-meta { margin-top: 12px; font-size: 12px; color: var(--amz-muted); border-top: 1px solid #eaeded; padding-top: 10px; overflow-wrap: anywhere; }
+  .lower-section { margin-top: 28px; padding-top: 20px; border-top: 1px solid #e7e7e7; }
+  .desc-box { background: #fff; font-size: 14px; padding: 12px 16px; border: 1px solid #eaeded; border-radius: 8px; overflow-wrap: anywhere; }
+  .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
+  .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .spec-table th, .spec-table td { border: 1px solid #e7e7e7; padding: 8px 12px; text-align: left; overflow-wrap: anywhere; }
+  .spec-table th { width: 35%; max-width: 240px; background: #f3f3f3; font-weight: 600; color: #333; }
+  .search-box { background: var(--amz-soft); border: 1px solid var(--amz-border); border-radius: 8px; padding: 12px 16px; overflow-wrap: anywhere; }
+  .meter { height: 8px; background: #e7e7e7; border-radius: 4px; overflow: hidden; margin: 8px 0; }
+  .meter-fill { height: 100%; background: #067d62; width: 48%; }
+  .finding { border-left: 4px solid #888; padding: 10px 12px; margin-bottom: 10px; background: #fafafa; border-radius: 4px; overflow-wrap: anywhere; }
+  .finding-blocker { border-left-color: #b12704; background: #fff5f5; }
+  .finding-warning { border-left-color: #8f5400; background: #fffaf2; }
+  .finding-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; margin-bottom: 4px; }
+  .finding-sev { font-weight: 700; }
+  .finding-target { background: #eee; padding: 1px 6px; border-radius: 3px; }
+  .audit-ok { padding: 12px; background: #e6f4f1; color: #067d62; border-radius: 6px; font-weight: 600; }
+  .rev-item { border: 1px solid #e7e7e7; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; overflow-wrap: anywhere; }
+  .diff-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  .diff-table th, .diff-table td { border: 1px solid #e7e7e7; padding: 6px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .diff-table th:first-child, .diff-table td:first-child { white-space: nowrap; width: 1%; min-width: 110px; overflow-wrap: normal; word-break: normal; }
+  .diff-table td:first-child code { overflow-wrap: normal; word-break: normal; }
+  .diff-before { background: #fff5f5; }
+  .diff-after { background: #f0faf6; }
+  .escalation-box { margin-top: 14px; border: 2px solid #b12704; background: #fff5f5; border-radius: 8px; padding: 14px; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-logo">amazon<span>.com</span> <small style="font-weight:400;opacity:.85">US PDP Preview</small></div>
+    <div class="preview-meta">
+      <span class="pill">ASIN: NEW-BLANK-ASIN</span>
+      <span class="pill">Draft: real-s2-campfold</span>
+      <span class="pill">rev 4 · auto-fix 1/2</span>
+      <span class="pill badge-pass">COMPLIANT (PASSED)</span>
+    </div>
+  </header>
+  <div class="subnav" role="region" aria-label="Marketplace metadata">
+    <div>Marketplace: <strong>United States (en-US)</strong> · Origin: <strong>blank_from_asin_facts</strong></div>
+    <div>Image Mode: <strong>Conservative Planned Prompts</strong></div>
+  </div>
+  <main class="page">
+    <div class="breadcrumb">Sports &amp; Outdoors &gt; Outdoor Recreation &gt; Camping &amp; Hiking &gt; Hydration &gt; Water Bottles</div>
+    <section class="hero">
+      <aside class="thumb-rail" aria-label="Gallery slots"><div class="thumb-item active">
+        <span class="thumb-slot">#1</span>
+        <span class="thumb-role">main</span>
+        <span class="thumb-status">planned</span>
+      </div><div class="thumb-item ">
+        <span class="thumb-slot">#2</span>
+        <span class="thumb-role">secondary</span>
+        <span class="thumb-status">planned</span>
+      </div><div class="thumb-item ">
+        <span class="thumb-slot">#3</span>
+        <span class="thumb-role">secondary</span>
+        <span class="thumb-status">planned</span>
+      </div><div class="thumb-item ">
+        <span class="thumb-slot">#4</span>
+        <span class="thumb-role">secondary</span>
+        <span class="thumb-status">planned</span>
+      </div><div class="thumb-item ">
+        <span class="thumb-slot">#5</span>
+        <span class="thumb-role">secondary</span>
+        <span class="thumb-status">planned</span>
+      </div><div class="thumb-item ">
+        <span class="thumb-slot">#6</span>
+        <span class="thumb-role">secondary</span>
+        <span class="thumb-status">planned</span>
+      </div><div class="thumb-item ">
+        <span class="thumb-slot">#7</span>
+        <span class="thumb-role">secondary</span>
+        <span class="thumb-status">planned</span>
+      </div></aside>
+      <div class="stage-box">
+      <div class="planned-stage">
+        <div class="planned-tag">PLANNED MAIN IMAGE · PURE WHITE #FFFFFF</div>
+        <div class="planned-title">CampFold collapsible silicone water bottle in Forest Olive standing upright on a pure white background</div>
+        <div class="planned-prompt">Studio e-commerce product photograph of a single 32 oz collapsible silicone water bottle standing upright, Forest Olive matte silicone body with soft vertical fold creases, charcoal polypropylene screw cap, small anodized aluminum carabiner clipped to the neck loop. Front three-quarter view, camera at bottle mid-height, large softbox light from upper left with gentle fill, subtle contact shadow only under the base, seamless pure white #FFFFFF background, clean product-only frame with no superimposed graphics, no lettering, no emblem, no hands, no props, crisp edges, high detail, square 1600x1600 composition centered with the bottle occupying about 85 percent of the frame.</div>
+        <div class="planned-spec">Seamless pure white #FFFFFF background, product fills about 85% of frame, product only with no overlaid graphics or lettering, 1600x1600 px square.</div>
+      </div>
+    </div>
+      <div>
+        <h1 class="pdp-title">CampFold Collapsible Silicone Water Bottle 32 oz, Leakproof Foldable Bottle with Carabiner for Hiking, Camping and Travel
+          <span class="metric-chip ">121 / 200 chars</span>
+        </h1>
+        <span class="store-link">Brand: CampFold</span>
+        <div class="rating-row">
+          <span class="stars">★★★★☆ Preview</span>
+          <span>Target Marketplace: Amazon.com (US)</span>
+        </div>
+        <div class="price-row">$0.00</div>
+        <div class="section-h">About this item</div>
+        <ul class="bullets"><li>
+        <span class="bullet-text">Collapses to Half Height: Folds from 9.2 inches down to 4.8 inches when empty, so it slides into a daypack, duffel or carry-on and leaves room for gear.</span>
+        <span class="char-pill">152 chars</span>
+      </li><li>
+        <span class="bullet-text">Leakproof Threaded Cap: A threaded silicone gasket seals the wide-mouth opening, keeping the inside of your pack dry on the trail, at the gym or in a suitcase.</span>
+        <span class="char-pill">159 chars</span>
+      </li><li>
+        <span class="bullet-text">Wide Mouth Takes Ice: The 3.3 inch opening accepts standard ice cubes and makes filling, sipping and rinsing quick at a tap or a campsite water point.</span>
+        <span class="char-pill">150 chars</span>
+      </li><li>
+        <span class="bullet-text">32 oz of Hydration at 6.4 oz: Holds 950 ml in a platinum food-grade silicone body that stays flexible from -4F to 140F and is BPA-free.</span>
+        <span class="char-pill">135 chars</span>
+      </li><li>
+        <span class="bullet-text">Carabiner Included: A detachable anodized aluminum clip hooks the carry loop to a backpack strap or belt, and the bottle is top-rack dishwasher safe.</span>
+        <span class="char-pill">149 chars</span>
+      </li></ul>
+      </div>
+      <aside class="buybox" aria-label="Buy Box preview">
+        <div class="price-row">$0.00</div>
+        <div class="stock">Draft Readiness Preview</div>
+        <div style="font-size:12px;color:#565959;">Blockers: <strong>0</strong> · Warnings: <strong>0</strong></div>
+        <button type="button" class="btn-mock btn-cart">Add to Cart (Preview)</button>
+        <button type="button" class="btn-mock btn-buy">Publish Candidate (Requires Confirmation)</button>
+        <div class="buybox-meta">
+          <div>Draft ID: <code>real-s2-campfold</code></div>
+          <div>Revision: <code>rev 4</code></div>
+          <div>Reference ASINs: B0G357C349</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Product Description <span class="metric-chip">1064 / 2000 chars</span></h2>
+      <div class="desc-box">CampFold makes a collapsible water bottle for people who would rather carry water than carry an empty bottle. When it is full, the 32 oz (950 ml) body stands upright at 3.3 x 3.3 x 9.2 inches. When it is empty, it folds down to 4.8 inches, roughly half its height, and takes up the space of a folded shirt in a pack. Built for the trail, the gym and the terminal Platinum food-grade silicone body with a polypropylene leakproof cap Threaded silicone gasket that keeps water in and pack contents dry Wide 3.3 inch mouth for standard ice cubes and easy rinsing Detachable anodized aluminum carabiner for backpack or belt attachment Top-rack dishwasher safe and BPA-free, 6.4 oz (181 g) empty Use it on a day hike, at a campsite, in a gym bag or through an airport. The silicone stays flexible from -4F to 140F (-20C to 60C), so cold water and warm rinses are both fine, and the bottle returns to its full shape once filled. Package contents: 1x 32 oz collapsible bottle, 1x aluminum carabiner clip.</div>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Product Information</h2>
+      <div class="table-wrap"><table class="spec-table"><tbody><tr>
+        <th>Capacity</th>
+        <td>32 Fluid Ounces (950 ml)</td>
+      </tr><tr>
+        <th>Color</th>
+        <td>Forest Olive</td>
+      </tr><tr>
+        <th>Material</th>
+        <td>Platinum Food-Grade Silicone, Polypropylene</td>
+      </tr><tr>
+        <th>Special Feature</th>
+        <td>Collapsible, Leakproof, Wide Mouth, BPA-Free</td>
+      </tr><tr>
+        <th>Item Weight</th>
+        <td>6.4 Ounces (181 g)</td>
+      </tr><tr>
+        <th>Dimensions (Expanded)</th>
+        <td>3.3 x 3.3 x 9.2 inches</td>
+      </tr><tr>
+        <th>Dimensions (Collapsed)</th>
+        <td>3.3 x 3.3 x 4.8 inches</td>
+      </tr><tr>
+        <th>Temperature Range</th>
+        <td>-4F to 140F (-20C to 60C)</td>
+      </tr><tr>
+        <th>Included Components</th>
+        <td>1x 32oz Collapsible Bottle, 1x Aluminum Carabiner</td>
+      </tr></tbody></table></div>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Backend Search Terms (Seller Central) <span class="metric-chip ">121 / 250 UTF-8 bytes</span></h2>
+      <div class="search-box">
+        <div class="meter"><div class="meter-fill"></div></div>
+        <code>collapsible water bottle silicone foldable camping bottle leakproof travel hydration 32 oz hiking gym bpa free wide mouth</code>
+      </div>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Compliance Audit & Revision History</h2>
+      <div class="audit-ok">No compliance blockers or warnings recorded.</div>
+      
+      <div style="margin-top:16px;"><div class="rev-item">
+        <div class="rev-head"><strong>rev 1</strong> · initial_save · Saved initial draft (blank_from_asin_facts).</div>
+        
+      </div><div class="rev-item">
+        <div class="rev-head"><strong>rev 2</strong> · user_edit · Trim to the required 5 bullets</div>
+        <div class="table-wrap"><table class="diff-table"><thead><tr><th>Field</th><th>Before</th><th>After</th><th>Reason</th></tr></thead><tbody><tr>
+            <td><code>bullets</code></td>
+            <td class="diff-before">[&quot;Collapses to Half Height: Folds from 9.2 inches down to 4.8 inches when empty, so it slides into a daypack, duffel or carry-on and leaves room for gear.&quot;,&quot;Leakproof Threaded Cap: A threaded silicone gasket seals the wide-mouth opening, keeping the inside of your pack dry on the trail, at the gym or in a suitcase.&quot;,&quot;Wide Mouth Takes Ice: The 3.3 inch opening accepts standard ice cubes and makes filling, sipping and rinsing quick at a tap or a campsite water point.&quot;,&quot;32 oz of Hydration at 6.4 oz: Holds 950 ml in a platinum food-grade silicone body that stays flexible from -4F to 140F and is BPA-free.&quot;,&quot;Carabiner Included: A detachable anodized aluminum clip hooks the carry loop to a backpack strap or belt, and the bottle is top-rack dishwasher safe.&quot;,&quot;Fits Travel and Commute: Rolls tight when empty for airport security lines, then stands upright on a desk, in a bike cage or beside a tent.&quot;]</td>
+            <td class="diff-after">[&quot;Collapses to Half Height: Folds from 9.2 inches down to 4.8 inches when empty, so it slides into a daypack, duffel or carry-on and leaves room for gear.&quot;,&quot;Leakproof Threaded Cap: A threaded silicone gasket seals the wide-mouth opening, keeping the inside of your pack dry on the trail, at the gym or in a suitcase.&quot;,&quot;Wide Mouth Takes Ice: The 3.3 inch opening accepts standard ice cubes and makes filling, sipping and rinsing quick at a tap or a campsite water point.&quot;,&quot;32 oz of Hydration at 6.4 oz: Holds 950 ml in a platinum food-grade silicone body that stays flexible from -4F to 140F and is BPA-free.&quot;,&quot;Carabiner Included: A detachable anodized aluminum clip hooks the carry loop to a backpack strap or belt, and the bottle is top-rack dishwasher safe.&quot;]</td>
+            <td>Rules require exactly 5 bullets.</td>
+          </tr></tbody></table></div>
+      </div><div class="rev-item">
+        <div class="rev-head"><strong>rev 3</strong> · auto_fix · Rewrite image prompts without banned words (auto-fix round 1)</div>
+        <div class="table-wrap"><table class="diff-table"><thead><tr><th>Field</th><th>Before</th><th>After</th><th>Reason</th></tr></thead><tbody><tr>
+            <td><code>images[0]</code></td>
+            <td class="diff-before">{&quot;slot&quot;:1,&quot;role&quot;:&quot;main&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:true,&quot;width&quot;:1600,&quot;height&quot;:1600,&quot;alt&quot;:&quot;CampFold collapsible silicone water bottle in Forest Olive, upright, on pure white background&quot;,&quot;requirements&quot;:&quot;Pure white #FFFFFF seamless background, product occupies about 85% of frame, no text, no logo overlay, no badge, no watermark, no props, 1600x1600 px square, Amazon main image compliant.&quot;,&quot;prompt&quot;:&quot;Studio e-commerce product photograph of a single 32 oz collapsible silicone water bottle standing upright, Forest Olive matte silicone body with soft vertical fold creases, charcoal polypropylene screw cap, small anodized aluminum carabiner clipped to the neck loop. Front three-quarter view, camera at bottle mid-height, soft large softbox lighting from upper left with gentle fill, subtle contact shadow only directly under the base, seamless pure white #FFFFFF background, no text, no graphics, no badge, no watermark, no hands, no props, crisp edges, high detail, square 1600x1600 composition with the bottle centered and occupying about 85 percent of the frame.&quot;}</td>
+            <td class="diff-after">{&quot;slot&quot;:1,&quot;role&quot;:&quot;main&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:true,&quot;width&quot;:1600,&quot;height&quot;:1600,&quot;alt&quot;:&quot;CampFold collapsible silicone water bottle in Forest Olive standing upright on a pure white background&quot;,&quot;requirements&quot;:&quot;Seamless pure white #FFFFFF background, product fills about 85% of frame, product only with no overlaid graphics or lettering, 1600x1600 px square.&quot;,&quot;prompt&quot;:&quot;Studio e-commerce product photograph of a single 32 oz collapsible silicone water bottle standing upright, Forest Olive matte silicone body with soft vertical fold creases, charcoal polypropylene screw cap, small anodized aluminum carabiner clipped to the neck loop. Front three-quarter view, camera at bottle mid-height, large softbox light from upper left with gentle fill, subtle contact shadow only under the base, seamless pure white #FFFFFF background, clean product-only frame with no superimposed graphics, no lettering, no emblem, no hands, no props, crisp edges, high detail, square 1600x1600 composition centered with the bottle occupying about 85 percent of the frame.&quot;}</td>
+            <td>Image audit flagged the banned word watermark in slot 1 prompt.</td>
+          </tr><tr>
+            <td><code>images[1]</code></td>
+            <td class="diff-before">{&quot;slot&quot;:2,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:true,&quot;width&quot;:1600,&quot;height&quot;:1600,&quot;alt&quot;:&quot;Side by side comparison of the CampFold bottle expanded and collapsed to half height&quot;,&quot;requirements&quot;:&quot;White or light gray studio background, no text baked in, 1600x1600 px, leave clean margins for overlay copy added later in layout.&quot;,&quot;prompt&quot;:&quot;Clean studio comparison image on a light neutral background: two identical 32 oz collapsible silicone water bottles in Forest Olive shown side by side, the left one fully expanded and upright about 9.2 inches tall, the right one compressed down to about 4.8 inches with visible accordion fold rings. Same lighting and camera distance for both, soft shadows, no text, no logos, no watermark, square 1600x1600 composition, generous empty margins at the top for later layout copy.&quot;}</td>
+            <td class="diff-after">{&quot;slot&quot;:2,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:true,&quot;width&quot;:1600,&quot;height&quot;:1600,&quot;alt&quot;:&quot;Side by side comparison of the CampFold bottle expanded and collapsed to half height&quot;,&quot;requirements&quot;:&quot;White or light gray studio background, no overlaid lettering baked in, 1600x1600 px, clean margins for copy added later.&quot;,&quot;prompt&quot;:&quot;Clean studio comparison image on a light neutral background: two identical 32 oz collapsible silicone water bottles in Forest Olive side by side, the left one fully expanded and upright about 9.2 inches tall, the right one compressed to about 4.8 inches with visible accordion fold rings. Matching lighting and camera distance for both, soft shadows, no superimposed graphics, no lettering, no emblem, square 1600x1600 composition with empty margins at the top.&quot;}</td>
+            <td>Same banned-word rewrite applied for consistency.</td>
+          </tr><tr>
+            <td><code>images[2]</code></td>
+            <td class="diff-before">{&quot;slot&quot;:3,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:1600,&quot;height&quot;:1600,&quot;alt&quot;:&quot;Close-up of the wide mouth opening with ice cubes going in&quot;,&quot;requirements&quot;:&quot;Lifestyle macro shot, natural daylight, shallow depth of field, 1600x1600 px, no text overlay.&quot;,&quot;prompt&quot;:&quot;Macro lifestyle photograph looking down at the wide 3.3 inch mouth of an open Forest Olive collapsible silicone bottle while three standard ice cubes drop in, water droplets on the silicone rim, charcoal screw cap resting beside it on weathered gray camp picnic table wood. Late afternoon natural light, shallow depth of field, warm clean color, no hands with faces, no text, no logo, no watermark, square 1600x1600 crop.&quot;}</td>
+            <td class="diff-after">{&quot;slot&quot;:3,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:1600,&quot;height&quot;:1600,&quot;alt&quot;:&quot;Close-up of the wide mouth opening with ice cubes going in&quot;,&quot;requirements&quot;:&quot;Lifestyle macro shot, natural daylight, shallow depth of field, 1600x1600 px, no overlaid graphics.&quot;,&quot;prompt&quot;:&quot;Macro lifestyle photograph looking down at the wide 3.3 inch mouth of an open Forest Olive collapsible silicone bottle while three standard ice cubes drop in, water droplets on the silicone rim, charcoal screw cap resting beside it on weathered gray camp picnic table wood. Late afternoon natural light, shallow depth of field, warm clean color, no hands, no superimposed graphics, no lettering, square 1600x1600 crop.&quot;}</td>
+            <td>Same banned-word rewrite applied for consistency.</td>
+          </tr><tr>
+            <td><code>images[3]</code></td>
+            <td class="diff-before">{&quot;slot&quot;:4,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:1600,&quot;height&quot;:1600,&quot;alt&quot;:&quot;Bottle clipped to a hiking backpack strap on a forest trail&quot;,&quot;requirements&quot;:&quot;Outdoor lifestyle, product clearly visible and in focus, 1600x1600 px, no text overlay, no recognizable third-party brand marks.&quot;,&quot;prompt&quot;:&quot;Outdoor lifestyle photograph of a Forest Olive collapsible silicone water bottle clipped by its small aluminum carabiner to the shoulder strap of a plain unbranded gray hiking backpack, worn by a hiker seen from behind on a forest trail with soft green bokeh background. Morning side light, product tack sharp and prominent in the foreground right third, no visible brand logos on any gear, no text, no watermark, square 1600x1600 composition.&quot;}</td>
+            <td class="diff-after">{&quot;slot&quot;:4,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:1600,&quot;height&quot;:1600,&quot;alt&quot;:&quot;Bottle clipped to a hiking backpack strap on a forest trail&quot;,&quot;requirements&quot;:&quot;Outdoor lifestyle, product clearly visible and in focus, 1600x1600 px, gear free of third-party brand marks.&quot;,&quot;prompt&quot;:&quot;Outdoor lifestyle photograph of a Forest Olive collapsible silicone water bottle clipped by its small aluminum carabiner to the shoulder strap of a plain unbranded gray hiking backpack, worn by a hiker seen from behind on a forest trail with soft green bokeh background. Morning side light, product tack sharp in the foreground right third, all gear plain and unbranded, no superimposed graphics, no lettering, square 1600x1600 composition.&quot;}</td>
+            <td>Same banned-word rewrite applied for consistency.</td>
+          </tr><tr>
+            <td><code>images[4]</code></td>
+            <td class="diff-before">{&quot;slot&quot;:5,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:1600,&quot;height&quot;:1600,&quot;alt&quot;:&quot;Empty bottle folded flat next to a packed daypack and travel items&quot;,&quot;requirements&quot;:&quot;Flat lay on neutral surface, top-down, 1600x1600 px, no text overlay.&quot;,&quot;prompt&quot;:&quot;Top-down flat lay on a warm concrete surface: a Forest Olive collapsible bottle compressed flat next to a small packed daypack, a folded rain shell, a passport wallet and a pair of trail shoes, arranged with generous negative space. Soft diffused daylight, muted outdoor palette, no text, no logos, no watermark, square 1600x1600 composition.&quot;}</td>
+            <td class="diff-after">{&quot;slot&quot;:5,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:1600,&quot;height&quot;:1600,&quot;alt&quot;:&quot;Empty bottle folded flat next to a packed daypack and travel items&quot;,&quot;requirements&quot;:&quot;Flat lay on neutral surface, top-down, 1600x1600 px, no overlaid graphics.&quot;,&quot;prompt&quot;:&quot;Top-down flat lay on a warm concrete surface: a Forest Olive collapsible bottle compressed flat next to a small packed daypack, a folded rain shell, a passport wallet and a pair of trail shoes, arranged with generous negative space. Soft diffused daylight, muted outdoor palette, no superimposed graphics, no lettering, square 1600x1600 composition.&quot;}</td>
+            <td>Same banned-word rewrite applied for consistency.</td>
+          </tr><tr>
+            <td><code>images[5]</code></td>
+            <td class="diff-before">{&quot;slot&quot;:6,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:true,&quot;width&quot;:1600,&quot;height&quot;:1600,&quot;alt&quot;:&quot;Exploded detail view of cap, silicone gasket and carabiner&quot;,&quot;requirements&quot;:&quot;Pure white or very light gray background, technical detail clarity, 1600x1600 px, no text baked in.&quot;,&quot;prompt&quot;:&quot;Technical detail still life on a pure white background showing three separated components of a collapsible water bottle: charcoal polypropylene screw cap, translucent silicone gasket ring, and a small anodized aluminum carabiner, each floating slightly apart in a neat horizontal row with soft shadows. Crisp studio lighting, high micro detail on threads and metal finish, no text, no labels, no watermark, square 1600x1600 composition.&quot;}</td>
+            <td class="diff-after">{&quot;slot&quot;:6,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:true,&quot;width&quot;:1600,&quot;height&quot;:1600,&quot;alt&quot;:&quot;Exploded detail view of cap, silicone gasket and carabiner&quot;,&quot;requirements&quot;:&quot;Pure white or very light gray background, technical detail clarity, 1600x1600 px, no lettering baked in.&quot;,&quot;prompt&quot;:&quot;Technical detail still life on a pure white background showing three separated components of a collapsible water bottle: charcoal polypropylene screw cap, translucent silicone gasket ring, and a small anodized aluminum carabiner, floating slightly apart in a neat horizontal row with soft shadows. Crisp studio lighting, high micro detail on threads and metal finish, no superimposed graphics, no lettering, no callouts, square 1600x1600 composition.&quot;}</td>
+            <td>Same banned-word rewrite applied for consistency.</td>
+          </tr><tr>
+            <td><code>images[6]</code></td>
+            <td class="diff-before">{&quot;slot&quot;:7,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:1600,&quot;height&quot;:1600,&quot;alt&quot;:&quot;Bottle standing on a campsite table at dusk beside a lantern&quot;,&quot;requirements&quot;:&quot;Warm lifestyle scene, product in focus, 1600x1600 px, no text overlay.&quot;,&quot;prompt&quot;:&quot;Evening campsite scene: a Forest Olive 32 oz collapsible bottle standing upright on a wooden camp table beside a small glowing lantern and a steel mug, tent softly out of focus in the background, deep blue dusk sky. Warm lantern light on the bottle, shallow depth of field, no people, no text, no logos, no watermark, square 1600x1600 composition.&quot;}</td>
+            <td class="diff-after">{&quot;slot&quot;:7,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:false,&quot;width&quot;:1600,&quot;height&quot;:1600,&quot;alt&quot;:&quot;Bottle standing on a campsite table at dusk beside a lantern&quot;,&quot;requirements&quot;:&quot;Warm lifestyle scene, product in focus, 1600x1600 px, no overlaid graphics.&quot;,&quot;prompt&quot;:&quot;Evening campsite scene: a Forest Olive 32 oz collapsible bottle standing upright on a wooden camp table beside a small glowing lantern and a steel mug, tent softly out of focus in the background, deep blue dusk sky. Warm lantern light on the bottle, shallow depth of field, no people, no superimposed graphics, no lettering, square 1600x1600 composition.&quot;}</td>
+            <td>Same banned-word rewrite applied for consistency.</td>
+          </tr></tbody></table></div>
+      </div><div class="rev-item">
+        <div class="rev-head"><strong>rev 4</strong> · user_edit · Clear unsourced placeholder price</div>
+        <div class="table-wrap"><table class="diff-table"><thead><tr><th>Field</th><th>Before</th><th>After</th><th>Reason</th></tr></thead><tbody><tr>
+            <td><code>price</code></td>
+            <td class="diff-before">$24.99</td>
+            <td class="diff-after"></td>
+            <td>Price was not supplied by the user; clear the placeholder instead of inventing one.</td>
+          </tr></tbody></table></div>
+      </div></div>
+    </section>
+  </main>
+</body>
+</html>
