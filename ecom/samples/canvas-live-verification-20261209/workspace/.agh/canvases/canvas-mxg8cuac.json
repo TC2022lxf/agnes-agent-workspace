@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "canvasId": "canvas-mxg8cuac",
+  "title": "Visual Assets",
+  "revision": 4,
+  "updatedAt": "2026-12-09T14:44:37.670Z",
+  "viewport": {
+    "x": 90.56,
+    "y": -62.67,
+    "zoom": 2
+  },
+  "items": [
+    {
+      "id": "img-ceramic-cup-window-morning.png-mxg8cxs4-1",
+      "kind": "image",
+      "title": "ceramic-cup-window-morning.png",
+      "x": 60,
+      "y": 60,
+      "width": 320,
+      "height": 360,
+      "path": "generated-images/ceramic-cup-window-morning.png",
+      "badge": "Image"
+    }
+  ],
+  "edges": []
+}

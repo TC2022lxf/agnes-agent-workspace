@@ -1,0 +1,55 @@
+{
+  "name": "@local-ecom/collector",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.10"
+  },
+  "exports": "./index.mjs",
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "id": "ext:local-ecom/collector/main",
+        "runtime": "in-process",
+        "inject": ["tools", "skills", "self"],
+        "optionalInject": ["skills", "self"],
+        "capabilities": {
+          "tools": {
+            "prefix": "ecom_source_",
+            "names": ["ecom_source_read", "ecom_source_fetch"]
+          },
+          "filesystem": {
+            "read": ["ecom/**"],
+            "write": ["ecom/**"]
+          },
+          "network.publicRead": true,
+          "store": true,
+          "resources": ["skill"]
+        },
+        "metadata": {
+          "displayName": "Pluggable E-commerce Data Collector",
+          "summary": "Pluggable e-commerce data collection gateway supporting Amazon multi-market ASIN crawling now and API providers later.",
+          "description": "Collects Amazon product detail pages across supported marketplaces via pluggable providers (public HTML crawler first, API adapters such as SP-API and Sellersprite pluggable later), parses structured product data compatible with ecom fixtures, and caches results with host circuit-breaking.",
+          "locales": {
+            "zh-CN": {
+              "displayName": "可插拔电商数据采集插件",
+              "summary": "面向电商场景的可插拔采集网关：前期支持多站点亚马逊 ASIN 爬虫采集与结构化解析，后期可无缝接入官方/第三方 API。",
+              "description": "提供缓存只读查询 (ecom_source_read) 与实时采集解析 (ecom_source_fetch) 两个工具。内置多站点路由、亚马逊 PDP HTML 结构化解析器、站点熔断预算控制及可插拔 Provider 注册表。"
+            }
+          }
+        }
+      }
+    ],
+    "hostProvidedExternals": {
+      "@agnes/plugin-runtime": "0.0.0",
+      "@agnes/extension-api": "^5.0.0",
+      "@sinclair/typebox": "0.34.33",
+      "@agnes/protocol": "0.0.0"
+    },
+    "provides": ["tool", "skills"]
+  }
+}

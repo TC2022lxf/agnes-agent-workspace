@@ -1,0 +1,555 @@
+@layer app {
+  .agnes-dv-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--agnes-bg-subtle);
+    background-image: radial-gradient(circle, var(--agnes-line-primary) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .agnes-dv-top-overlay {
+    flex: 0 0 auto;
+    z-index: 12;
+    padding: 10px 14px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+  }
+
+  .agnes-dv-strip-dock {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--agnes-bg-popover-material);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--agnes-line-hairline);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .agh-btn.agnes-dv-thumb-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 2px;
+    flex: 0 0 auto;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  .agh-btn.agnes-dv-thumb-btn[data-selected="true"] {
+    background: var(--agnes-brand-emphasis-soft);
+    box-shadow: var(--focus-line);
+  }
+
+  .agnes-dv-thumb-img {
+    width: 28px;
+    height: 28px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+  }
+
+  .agnes-dv-thumb-fallback {
+    font-size: 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .agnes-dv-toast {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: min(100%, 460px);
+    padding: 5px 8px 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 1.35;
+    border: 1px solid var(--agnes-status-info-border);
+    background: var(--agnes-status-info-bg);
+    color: var(--agnes-status-info-text);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .agnes-dv-toast[data-tone="error"] {
+    border-color: var(--agnes-status-danger-border);
+    background: var(--agnes-status-danger-bg);
+    color: var(--agnes-status-danger-text);
+  }
+
+  .agnes-dv-toast-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .agh-btn.agnes-dv-toast-close {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    padding: 0;
+    border-radius: 999px;
+  }
+
+  .agnes-dv-stage-area {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    gap: 14px;
+    padding: 12px 62px 18px 16px;
+  }
+
+  .agnes-dv-stage-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .agnes-dv-stage-frame {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--agnes-line-hairline);
+    box-shadow: var(--shadow-elevation-soft);
+    background: var(--agnes-bg-surface);
+  }
+
+  .agnes-dv-stage-img {
+    display: block;
+    max-width: 100%;
+    max-height: min(46vh, 450px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    user-select: none;
+  }
+
+  .agnes-dv-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  .agnes-dv-hint {
+    margin: 0;
+    font-size: 12px;
+    color: var(--agnes-text-tertiary);
+    text-align: center;
+  }
+
+  .agnes-dv-compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 780px;
+  }
+
+  .agnes-dv-compare-col {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid var(--agnes-line-hairline);
+    background: var(--agnes-bg-surface);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .agnes-dv-compare-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--agnes-text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .agnes-dv-compare-img {
+    display: block;
+    width: 100%;
+    max-height: min(46vh, 420px);
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  .agnes-dv-canvas-refs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .agnes-dv-ref-tile {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    border: 1px solid var(--agnes-line-hairline);
+    background: var(--agnes-bg-surface);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .agnes-dv-ref-tile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 9px;
+    display: block;
+  }
+
+  .agnes-dv-ref-tile-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 4px;
+    font-size: 10px;
+    color: var(--agnes-text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .agnes-dv-ref-tile-badge {
+    position: absolute;
+    left: -5px;
+    top: -5px;
+    min-width: 18px;
+    height: 18px;
+    padding-inline: 4px;
+    border-radius: 999px;
+    background: var(--agnes-brand-primary);
+    color: var(--agnes-button-primary-content);
+    font-size: 10px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-control);
+  }
+
+  .agh-btn.agnes-dv-ref-tile-remove {
+    position: absolute;
+    right: -6px;
+    top: -6px;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    padding: 0;
+    border-radius: 999px;
+    background: var(--agnes-bg-popover);
+    border: 1px solid var(--agnes-line-hairline);
+    box-shadow: var(--shadow-control);
+  }
+
+  .agnes-dv-rail {
+    position: absolute;
+    right: 12px;
+    top: 66px;
+    z-index: 11;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 14px;
+    background: var(--agnes-bg-surface);
+    border: 1px solid var(--agnes-line-hairline);
+    box-shadow: var(--shadow-popover);
+  }
+
+  .agh-btn.agnes-dv-rail-btn {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    padding: 0;
+    border-radius: 9px;
+  }
+
+  .agh-btn.agnes-dv-rail-btn[data-active="true"] {
+    background: var(--agnes-brand-emphasis-soft);
+    color: var(--agnes-brand-primary);
+  }
+
+  .agnes-dv-rail-sep {
+    width: 18px;
+    height: 1px;
+    background: var(--agnes-line-primary);
+    margin-block: 2px;
+  }
+
+  .agnes-dv-composer {
+    flex: 0 0 auto;
+    position: relative;
+    z-index: 12;
+    margin: 0 14px 12px;
+    padding: 10px 12px 8px;
+    border-radius: 18px;
+    background: var(--agnes-bg-surface);
+    border: 1px solid var(--agnes-line-hairline);
+    box-shadow: var(--shadow-popover);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 140ms ease;
+  }
+
+  .agnes-dv-composer:focus-within {
+    border-color: var(--agnes-line-emphasis);
+  }
+
+  .agnes-dv-mark-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 140px;
+    overflow-y: auto;
+  }
+
+  .agnes-dv-mark-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 6px;
+    border-radius: 10px;
+    background: var(--agnes-bg-subtle);
+    border: 1px solid transparent;
+    transition:
+      border-color 120ms ease,
+      background 120ms ease;
+  }
+
+  .agnes-dv-mark-row[data-active="true"] {
+    background: var(--agnes-brand-emphasis-soft);
+    border-color: var(--agnes-brand-primary);
+  }
+
+  .agnes-dv-mark-crop {
+    display: block;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex: 0 0 auto;
+    border: 1px solid var(--agnes-line-hairline);
+  }
+
+  .agnes-dv-mark-badge {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--agnes-brand-primary);
+    color: var(--agnes-button-primary-content);
+  }
+
+  .agnes-dv-composer .agnes-settings-input.agnes-dv-mark-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 24px;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: 13px;
+    color: var(--agnes-text-primary);
+  }
+
+  .agnes-dv-composer .agnes-settings-input.agnes-dv-mark-input:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  .agh-btn.agnes-dv-mark-remove {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    padding: 0;
+    border-radius: 999px;
+  }
+
+  .agnes-dv-composer .agnes-ui-textarea.agnes-dv-prompt-input {
+    width: 100%;
+    min-height: 32px;
+    max-height: 110px;
+    padding: 4px 2px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    resize: none;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--agnes-text-primary);
+  }
+
+  .agnes-dv-composer .agnes-ui-textarea.agnes-dv-prompt-input:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  .agnes-dv-composer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  .agnes-dv-composer-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .agnes-dv-plus-wrap {
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .agh-btn.agnes-dv-plus-btn {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid var(--agnes-line-hairline);
+    background: var(--agnes-bg-subtle);
+  }
+
+  .agnes-dv-add-popover {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 8px);
+    z-index: 20;
+    width: 224px;
+    padding: 8px;
+    border-radius: 12px;
+    background: var(--agnes-bg-popover);
+    border: 1px solid var(--agnes-line-hairline);
+    box-shadow: var(--shadow-popover);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .agh-btn.agnes-dv-popover-upload {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .agnes-dv-popover-sep {
+    height: 1px;
+    background: var(--agnes-line-primary);
+  }
+
+  .agnes-dv-popover-title {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--agnes-text-tertiary);
+    padding-inline: 4px;
+  }
+
+  .agnes-dv-popover-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .agh-btn.agnes-dv-popover-thumb {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    padding: 2px;
+    border-radius: 8px;
+    border: 1px solid var(--agnes-line-primary);
+    overflow: hidden;
+  }
+
+  .agnes-dv-popover-thumb-img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+  }
+
+  .agnes-dv-composer-hint {
+    font-size: 11px;
+    color: var(--agnes-text-tertiary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .agh-btn.agnes-dv-send-btn {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    padding: 0;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+
+  .agh-btn.agnes-dv-send-btn[data-ready="false"] {
+    opacity: 0.45;
+  }
+
+  .agh-btn.agnes-dv-send-btn[data-ready="false"]:hover {
+    opacity: 0.78;
+  }
+
+  @media (max-width: 520px) {
+    .agnes-dv-stage-area {
+      padding: 12px 54px 12px 12px;
+    }
+
+    .agnes-dv-compare {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .agnes-dv-composer {
+      margin: 0 10px 10px;
+    }
+  }
+}

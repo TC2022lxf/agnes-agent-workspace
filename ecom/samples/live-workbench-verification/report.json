@@ -1,0 +1,320 @@
+{
+  "executedAt": "2026-12-08T07:24:51.527Z",
+  "liveUrl": "http://127.0.0.1:4177",
+  "liveSessionUrl": "http://127.0.0.1:4177/?session=416e9c43-45be-4533-9ab5-be29aca571aa",
+  "handoffMode": "L2_design_view_switched",
+  "nodeVersion": "v24.20.0",
+  "browserExecutable": "C:\\Users\\xulin\\AppData\\Local\\Agnes\\browser\\1243-win32-x64\\chrome-win64\\chrome.exe",
+  "draftsVerified": [
+    "real-s1-peakstride",
+    "real-s3-audit-b0g357",
+    "real-s4-boundary"
+  ],
+  "noteOnHistoricalSessions": "Pre-existing sessions ([实测1]..[实测4]) are version-pinned by Agnes daemon to @local-ecom/amazon-listing@0.1.0; live interactive verification opened a fresh 0.2.0 session in agnes-agent-workspace while reading/patching real ecom/drafts/real-s* files on disk.",
+  "assertions": [
+    {
+      "name": "Session.realWorkspaceDraftsLoaded",
+      "status": "passed",
+      "detail": "options=real-s3-audit-b0g357, real-s4-boundary, real-s2-campfold, real-s1-peakstride"
+    },
+    {
+      "name": "Flow1.realDraftLoaded",
+      "status": "passed",
+      "detail": "rev=rev 2, titleLen=193"
+    },
+    {
+      "name": "Flow1.diskPersistence",
+      "status": "passed",
+      "detail": "disk revision=3, mode=user_edit"
+    },
+    {
+      "name": "Flow2.realBoundaryBlockers",
+      "status": "passed",
+      "detail": "statusPill=3 项阻塞, diskBlocking=3"
+    },
+    {
+      "name": "Flow2.lockedAnchor",
+      "status": "passed",
+      "detail": "anchor=锁定锚点：real-s4-boundary · title · rev 1"
+    },
+    {
+      "name": "Flow2.directiveSentToLiveChat",
+      "status": "passed",
+      "detail": "Directive anchored with Target field: \"title\" delivered to live Agnes session"
+    },
+    {
+      "name": "Flow3.rollbackRestoredTitle",
+      "status": "passed",
+      "detail": "rev=4, titleRestored=true"
+    },
+    {
+      "name": "Flow4.designViewHandoffSwitched",
+      "status": "passed",
+      "detail": "Live dock switched active tab to @agnes/design-view (L2)"
+    },
+    {
+      "name": "Flow4.manualBindAndPixelCheck",
+      "status": "passed",
+      "detail": "imgLoaded=true, diskPath=ecom/fixtures/images/main-white-1200.png"
+    },
+    {
+      "name": "MediaBudget.under20MB",
+      "status": "passed",
+      "detail": "totalBytes=3520604 (3.36 MB) < 20.00 MB"
+    },
+    {
+      "name": "LiveApi.clientModuleServiceHealthy",
+      "status": "passed",
+      "detail": "activeSessionCalls=43, failures=0"
+    },
+    {
+      "name": "LiveUi.noPageErrors",
+      "status": "passed",
+      "detail": "pageErrors=0"
+    }
+  ],
+  "clientServiceCalls": [
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/effect",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/effect",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/service",
+      "status": 200
+    },
+    {
+      "url": "/api/client-modules/effect",
+      "status": 200
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "mediaFiles": [
+    {
+      "path": "ecom/samples/live-workbench-verification/live-flow1-real-data-edit.gif",
+      "bytes": 413622
+    },
+    {
+      "path": "ecom/samples/live-workbench-verification/live-flow2-compliance-and-directive.gif",
+      "bytes": 444527
+    },
+    {
+      "path": "ecom/samples/live-workbench-verification/live-flow3-pdp-preview-and-rollback.gif",
+      "bytes": 626956
+    },
+    {
+      "path": "ecom/samples/live-workbench-verification/live-flow4-design-view-handoff.gif",
+      "bytes": 426171
+    },
+    {
+      "path": "ecom/samples/live-workbench-verification/screenshots/00-live-home-boot.png",
+      "bytes": 182339
+    },
+    {
+      "path": "ecom/samples/live-workbench-verification/screenshots/01-live-real-session-and-workbench.png",
+      "bytes": 182592
+    },
+    {
+      "path": "ecom/samples/live-workbench-verification/screenshots/02-live-inline-edit-saved.png",
+      "bytes": 184383
+    },
+    {
+      "path": "ecom/samples/live-workbench-verification/screenshots/03-live-compliance-blockers.png",
+      "bytes": 182778
+    },
+    {
+      "path": "ecom/samples/live-workbench-verification/screenshots/04-live-agent-directive-sent.png",
+      "bytes": 187561
+    },
+    {
+      "path": "ecom/samples/live-workbench-verification/screenshots/05-live-pdp-preview-mobile.png",
+      "bytes": 188196
+    },
+    {
+      "path": "ecom/samples/live-workbench-verification/screenshots/06-live-revision-diff.png",
+      "bytes": 197967
+    },
+    {
+      "path": "ecom/samples/live-workbench-verification/screenshots/07-live-handoff-design-view.png",
+      "bytes": 124731
+    },
+    {
+      "path": "ecom/samples/live-workbench-verification/screenshots/08-live-image-bound-pixel-check.png",
+      "bytes": 178781
+    }
+  ],
+  "totalMediaBytes": 3520604,
+  "totalMediaMB": 3.358,
+  "budgetLimitMB": 20,
+  "screenshots": [
+    "ecom/samples/live-workbench-verification/screenshots/00-live-home-boot.png",
+    "ecom/samples/live-workbench-verification/screenshots/01-live-real-session-and-workbench.png",
+    "ecom/samples/live-workbench-verification/screenshots/02-live-inline-edit-saved.png",
+    "ecom/samples/live-workbench-verification/screenshots/03-live-compliance-blockers.png",
+    "ecom/samples/live-workbench-verification/screenshots/04-live-agent-directive-sent.png",
+    "ecom/samples/live-workbench-verification/screenshots/05-live-pdp-preview-mobile.png",
+    "ecom/samples/live-workbench-verification/screenshots/06-live-revision-diff.png",
+    "ecom/samples/live-workbench-verification/screenshots/07-live-handoff-design-view.png",
+    "ecom/samples/live-workbench-verification/screenshots/08-live-image-bound-pixel-check.png"
+  ]
+}

@@ -160,6 +160,33 @@ it('registers the design-view panel, loads incoming selection, and prompts the m
       artifact: { sha256: SHA_A, size: 1024, mime: 'image/png' },
     })
 
+    const pinBtn = host.querySelector<HTMLButtonElement>('[data-testid="design-view-mode-pin"]')
+    const boxBtn = host.querySelector<HTMLButtonElement>('[data-testid="design-view-mode-box"]')
+    expect(pinBtn?.getAttribute('data-active')).toBe('true')
+    expect(boxBtn?.getAttribute('data-active')).toBe('false')
+    await act(async () => {
+      boxBtn?.click()
+    })
+    expect(boxBtn?.getAttribute('data-active')).toBe('true')
+    await act(async () => {
+      pinBtn?.click()
+    })
+    expect(pinBtn?.getAttribute('data-active')).toBe('true')
+
+    const canvas = host.querySelector<HTMLCanvasElement>('[data-testid="design-view-canvas"]')
+    expect(canvas).not.toBeNull()
+    await act(async () => {
+      canvas?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: 50, clientY: 50 }))
+    })
+    expect(host.querySelector('[data-testid="design-view-mark-row"]')).not.toBeNull()
+    const markInput = host.querySelector<HTMLInputElement>('[data-testid="design-view-mark-input-1"]')
+    expect(markInput).not.toBeNull()
+    const inputSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set
+    await act(async () => {
+      inputSetter?.call(markInput, '这里加一束小雏菊')
+      markInput?.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+
     const textarea = host.querySelector<HTMLTextAreaElement>('[data-testid="design-view-overall-note"]')
     expect(textarea).not.toBeNull()
     const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set
@@ -179,6 +206,7 @@ it('registers the design-view panel, loads incoming selection, and prompts the m
     }>
     expect(sentBlocks[0]?.type).toBe('text')
     expect(sentBlocks[0]?.text).toContain('output/cup.png')
+    expect(sentBlocks[0]?.text).toContain('这里加一束小雏菊')
     expect(sentBlocks[0]?.text).toContain('把背景色调改成暖木色')
   } finally {
     await act(async () => root.unmount())

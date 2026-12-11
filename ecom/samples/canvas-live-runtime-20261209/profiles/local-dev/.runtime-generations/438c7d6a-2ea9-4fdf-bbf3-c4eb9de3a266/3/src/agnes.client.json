@@ -1,0 +1,10 @@
+{
+  "client": {
+    "id": "design-view",
+    "entry": "./client.js",
+    "styles": ["./design-view.css"],
+    "lifetime": "profile",
+    "slotCatalogVersion": "dsh-client-slots/v1",
+    "slots": []
+  }
+}

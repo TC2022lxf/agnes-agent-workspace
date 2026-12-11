@@ -1,0 +1,112 @@
+{
+  "draftId": "adv-s2-nomadpeak",
+  "revision": 4,
+  "autoFixRound": 1,
+  "maxAutoFixRounds": 2,
+  "officialRulesHash": "cd85512d7947766b9f3105932396935ebff30ae21f9de5c380971223b645526c",
+  "personalRulesHash": "c3e3190edeea0e9789a22ec322b34b4bed1966fdc70d6b1420e7b545498b6153",
+  "rulesHash": "37e988bc46c367284de5f89f897337d73424d1359d34e06a695fa162ecbb9f17",
+  "auditState": "passed",
+  "blockingCount": 0,
+  "warningCount": 4,
+  "infoCount": 0,
+  "tierSummary": {
+    "official": {
+      "blockingCount": 0,
+      "warningCount": 0
+    },
+    "personal": {
+      "blockingCount": 0,
+      "warningCount": 4
+    },
+    "taskBrief": {
+      "blockingCount": 0,
+      "warningCount": 0
+    }
+  },
+  "keywordCoverage": [],
+  "incompleteChecks": [],
+  "subCheckModes": {
+    "rules": "deterministic",
+    "ip": "unknown",
+    "image": "unknown",
+    "subjective": "fallback"
+  },
+  "canDeliverAsCompliant": true,
+  "nextRequiredAction": "READY_TO_DELIVER",
+  "escalationChoices": [],
+  "ipCompliance": {
+    "status": "not_implemented",
+    "enabled": false,
+    "note": "商品 ASIN 知识产权（商标/外观专利/版权）违规检测预留槽位，待后续补充。",
+    "findings": []
+  },
+  "metrics": {
+    "titleChars": 66,
+    "highlightsChars": 122,
+    "combinedTitleChars": 189,
+    "titleMaxChars": 200,
+    "bulletCount": 5,
+    "bulletChars": [
+      330,
+      297,
+      296,
+      318,
+      304
+    ],
+    "descriptionChars": 1923,
+    "searchTermsBytesUtf8": 163,
+    "searchTermsMaxBytesUtf8": 250
+  },
+  "findings": [
+    {
+      "id": "rule-1",
+      "ruleOrigin": "personal",
+      "ruleTier": 2,
+      "checkLayer": "deterministic",
+      "ruleId": "PERSONAL_TITLE_URL_ROOTS",
+      "target": "title",
+      "category": "personal_preference",
+      "severity": "warning",
+      "message": "标题冒号前实词词根数为 1（nomadpeak），个人 SOP 要求恰好 5 个 URL 词根。",
+      "evidence": "NomadPeak"
+    },
+    {
+      "id": "rule-2",
+      "ruleOrigin": "personal",
+      "ruleTier": 2,
+      "checkLayer": "deterministic",
+      "ruleId": "PERSONAL_TITLE_ROOT_DEDUP",
+      "target": "highlights",
+      "category": "personal_preference",
+      "severity": "warning",
+      "message": "标题与亮点合并后词根重复超过 2 次：bottle(3)。",
+      "evidence": "bottle(3)"
+    },
+    {
+      "id": "rule-3",
+      "ruleOrigin": "personal",
+      "ruleTier": 2,
+      "checkLayer": "deterministic",
+      "ruleId": "PERSONAL_ST_PREPOSITIONS",
+      "target": "searchTerms",
+      "category": "personal_preference",
+      "severity": "warning",
+      "message": "后台搜索词包含个人 SOP 不建议填入的独立介词/冠词：for。",
+      "evidence": "for"
+    },
+    {
+      "id": "rule-4",
+      "ruleOrigin": "personal",
+      "ruleTier": 2,
+      "checkLayer": "deterministic",
+      "ruleId": "PERSONAL_ST_DUPLICATE_ROOTS",
+      "target": "searchTerms",
+      "category": "personal_preference",
+      "severity": "warning",
+      "message": "后台搜索词第 1 行存在重复词根：bottle。",
+      "evidence": "bottle"
+    }
+  ],
+  "auditedAt": "2026-12-08T10:49:47.968Z"
+}

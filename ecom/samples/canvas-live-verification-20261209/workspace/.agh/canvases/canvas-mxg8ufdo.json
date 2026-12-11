@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "canvasId": "canvas-mxg8ufdo",
+  "title": "Canvas 10",
+  "revision": 6,
+  "updatedAt": "2026-12-09T14:49:28.381Z",
+  "viewport": {
+    "x": 1.79,
+    "y": 144.97,
+    "zoom": 1.4
+  },
+  "items": [
+    {
+      "id": "img-ceramic-cup-window-morning.png-mxg8ujft-1",
+      "kind": "image",
+      "title": "ceramic-cup-window-morning.png",
+      "x": 60,
+      "y": 60,
+      "width": 320,
+      "height": 360,
+      "path": "generated-images/ceramic-cup-window-morning.png",
+      "badge": "Image"
+    },
+    {
+      "id": "img-ceramic-cup-white-hero.png-mxg8unb6-1",
+      "kind": "image",
+      "title": "ceramic-cup-white-hero.png",
+      "x": 460,
+      "y": 60,
+      "width": 320,
+      "height": 360,
+      "path": "generated-images/ceramic-cup-white-hero.png",
+      "badge": "Image"
+    }
+  ],
+  "edges": []
+}

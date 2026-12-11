@@ -1,0 +1,51 @@
+{
+  "node": "v24.20.0",
+  "serviceCalls": [
+    {
+      "service": "canvas.list",
+      "status": 200
+    },
+    {
+      "service": "canvas.read",
+      "status": 200
+    },
+    {
+      "service": "canvas.read",
+      "status": 200
+    },
+    {
+      "service": "canvas.asset",
+      "status": 200
+    },
+    {
+      "service": "canvas.save",
+      "status": 200
+    },
+    {
+      "service": "canvas.asset",
+      "status": 200
+    },
+    {
+      "service": "canvas.save",
+      "status": 200
+    },
+    {
+      "service": "canvas.asset",
+      "status": 200
+    },
+    {
+      "service": "canvas.asset",
+      "status": 200
+    },
+    {
+      "service": "canvas.asset",
+      "status": 200
+    },
+    {
+      "service": "canvas.asset",
+      "status": 200
+    }
+  ],
+  "canvas": true,
+  "spentRmb": 0
+}

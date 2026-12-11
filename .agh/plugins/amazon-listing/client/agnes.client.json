@@ -1,0 +1,21 @@
+{
+  "client": {
+    "id": "listing-workbench",
+    "entry": "./client.js",
+    "styles": ["./styles.css"],
+    "assets": [],
+    "slots": ["workbench.panel"],
+    "services": ["listing.draft.list", "listing.draft.read", "listing.draft.check", "listing.draft.patch"],
+    "projections": [],
+    "lifetime": "profile",
+    "homeEntries": [
+      {
+        "id": "listing-workbench",
+        "placement": "primary"
+      }
+    ],
+    "publicConfig": {
+      "visualWorkbenchPanelId": "design-view"
+    }
+  }
+}

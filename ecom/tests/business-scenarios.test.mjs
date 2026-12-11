@@ -563,4 +563,143 @@ describe('Business Scenarios Dataset Matrix (B0G357C349 & B0HJ17ZRGT + Zero/Imag
       .structured
     expect(blankSum.canDeliverAsCompliant).toBe(true)
   })
+
+  it('Scenario 7: brief.json syncs designated keywords & sessionPreferences into L1 rules check and L2 subjective audit', async () => {
+    const side = createScriptedSideCall(async (req) => ({
+      status: 'ok',
+      invocationId: req.invocationId,
+      text: JSON.stringify({
+        findings: [
+          {
+            ruleId: 'SUBJ_SESSION_PREF',
+            target: 'description',
+            ruleOrigin: 'task_brief',
+            severity: 'warning',
+            message: 'Session preference requested highlighting commuter backpack fit.',
+            evidence: 'description opening',
+            rewriteGuidance: 'Mention commuter backpack sleeve in opening paragraph.',
+          },
+        ],
+      }),
+      json: {
+        findings: [
+          {
+            ruleId: 'SUBJ_SESSION_PREF',
+            target: 'description',
+            ruleOrigin: 'task_brief',
+            severity: 'warning',
+            message: 'Session preference requested highlighting commuter backpack fit.',
+            evidence: 'description opening',
+            rewriteGuidance: 'Mention commuter backpack sleeve in opening paragraph.',
+          },
+        ],
+      },
+      usage: { tokens: { input: 80, output: 30, total: 110 }, credits: 1, creditSource: 'estimated' },
+      latencyMs: 12,
+      replayed: false,
+    }))
+    const suite = await mountEcomSuite({ sideCall: side })
+    cleanups.push(() => suite.dispose())
+
+    const draftId = 'brief-context-sync'
+    await suite.invoke('listing_draft_save', {
+      draftId,
+      origin: 'new_from_zero',
+      brand: 'PeakLite',
+      title: 'PeakLite Water Bottle Travel: Foldable Silicone Canteen - 32oz',
+      highlights:
+        'Leakproof Dual Gasket Threaded Cap with Wide Ice Mouth, Food-Grade Platinum Silicone and Clip-On Aluminum Carabiner',
+      bullets: [
+        'Compact Folding Space Saver: Collapses to 4.8 inches when empty so commuters and travelers save daily pack space.',
+        'Platinum Food-Grade Silicone: Shatterproof BPA-free body handles cold water and warm drinks from -4F to 140F.',
+        'Leakproof Threaded Lid Seal: Dual silicone gasket keeps laptops and documents dry on flights and train commutes.',
+        'Ice-Ready Wide Mouth Top: Fits full-size ice cubes and standard brushes for effortless daily sink rinsing.',
+        'Carabiner Carry Clip Included: Attaches securely to daypacks, gym bags, or camping packs for hands-free carry.',
+      ],
+      description:
+        'Designed for daily commuters and trail travelers who want 32oz hydration capacity without rigid bulk.',
+      searchTerms: 'collapsible water bottle 32oz silicone travel canteen bpa free',
+    })
+
+    await suite.invoke('listing_brief_save', {
+      draftId,
+      designatedKeywords: {
+        title: 'Foldable Silicone Canteen',
+        highlights: 'Leakproof Dual Gasket',
+        bullets: ['Platinum Food-Grade Silicone', 'missing keyword phrase'],
+      },
+      sessionPreferences: ['Emphasize commuter backpack fit'],
+      missingDataPolicy: { customerInsightsProvided: false },
+    })
+
+    const rCheck = (await suite.invoke('compliance_rules_check', { draftId })).structured
+    expect(rCheck.findings.some((f) => f.ruleId === 'BRIEF_KEYWORD_BULLET_MISSING')).toBe(true)
+    expect(rCheck.keywordCoverage.some((k) => k.keyword === 'Foldable Silicone Canteen' && k.embedded)).toBe(
+      true,
+    )
+
+    const subj = (await suite.invoke('compliance_subjective_audit', { draftId })).structured
+    expect(subj.briefContextUsed.hasBrief).toBe(true)
+    expect(subj.briefContextUsed.sessionPreferencesCount).toBe(1)
+    expect(subj.findings.some((f) => f.checkLayer === 'subjective' && f.ruleOrigin === 'task_brief')).toBe(
+      true,
+    )
+    // Verify isolated sideCall actually received brief context
+    expect(JSON.stringify(side.calls[0].messages)).toContain('Emphasize commuter backpack fit')
+    expect(JSON.stringify(side.calls[0].messages)).toContain('Foldable Silicone Canteen')
+  })
+
+  it('Scenario 8: compliance_asin_duplicate_check prioritizes Main Image > Secondary Images > Text Attributes (warning only) + reserved IP seam', async () => {
+    const suite = await mountEcomSuite()
+    cleanups.push(() => suite.dispose())
+
+    // Case 1: Identical main image -> blocker (Priority 1), plus text overlap -> warning (Priority 3)
+    const dupMain = (
+      await suite.invoke('compliance_asin_duplicate_check', {
+        market: 'US',
+        targetAsin: {
+          asin: 'B0TARGET01',
+          title: 'TrailNova Collapsible Silicone Water Bottle 32oz Leakproof Camping',
+          bullets: ['Collapsible silicone bottle 32oz leakproof camping'],
+          mainImagePath: 'ecom/fixtures/images/main-white-1200.png',
+        },
+        referenceAsin: {
+          asin: 'B0REF00001',
+          title: 'TrailNova Collapsible Silicone Water Bottle 32oz Leakproof Camping',
+          bullets: ['Collapsible silicone bottle 32oz leakproof camping'],
+          mainImagePath: 'ecom/fixtures/images/main-white-1200.png',
+        },
+      })
+    ).structured
+    expect(dupMain.isDuplicateViolation).toBe(true)
+    expect(dupMain.findings[0].ruleId).toBe('ASIN_DUP_MAIN_IMAGE')
+    expect(dupMain.findings[0].severity).toBe('blocker')
+    expect(dupMain.findings.at(-1).ruleId).toBe('ASIN_DUP_TEXT_ATTRIBUTES')
+    expect(dupMain.findings.at(-1).severity).toBe('warning')
+    expect(dupMain.ipCompliance.status).toBe('not_implemented')
+
+    // Case 2: Different main & secondary images, high text similarity only -> warning only (NOT blocking)
+    const textOnly = (
+      await suite.invoke('compliance_asin_duplicate_check', {
+        market: 'US',
+        targetAsin: {
+          asin: 'B0TARGET02',
+          title: 'TrailNova Collapsible Silicone Water Bottle 32oz Leakproof',
+          model: 'TN-32',
+          mainImagePath: 'ecom/fixtures/images/main-white-1200.png',
+        },
+        referenceAsin: {
+          asin: 'B0REF00002',
+          title: 'TrailNova Collapsible Silicone Water Bottle 32oz Leakproof',
+          model: 'TN-32',
+          mainImagePath: 'ecom/fixtures/images/main-colored-1200.png',
+        },
+      })
+    ).structured
+    expect(textOnly.isDuplicateViolation).toBe(false)
+    expect(textOnly.blockingCount).toBe(0)
+    expect(textOnly.warningCount).toBeGreaterThan(0)
+    expect(textOnly.findings[0].ruleId).toBe('ASIN_DUP_TEXT_ATTRIBUTES')
+    expect(textOnly.findings[0].severity).toBe('warning')
+  })
 })

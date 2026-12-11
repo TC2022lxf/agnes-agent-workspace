@@ -1,0 +1,20 @@
+{
+  "gifs": [
+    {
+      "output": "D:\\agnes-agent-workspace\\ecom\\samples\\canvas-live-verification-20261209\\large-image-repro.gif",
+      "maxWidth": 1280,
+      "frames": [
+        {
+          "durationMs": 1700,
+          "path": "D:\\agnes-agent-workspace\\ecom\\samples\\canvas-live-verification-20261209\\frames\\images-01.png",
+          "caption": "Real Agnes workbench - Canvas Studio"
+        },
+        {
+          "durationMs": 3600,
+          "path": "D:\\agnes-agent-workspace\\ecom\\samples\\canvas-live-verification-20261209\\frames\\failure.png",
+          "caption": "After import - 1.24 MiB image preview remains loading"
+        }
+      ]
+    }
+  ]
+}

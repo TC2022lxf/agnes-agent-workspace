@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "name": "goal-ui",
+  "entry": "packages/package-manager/bundled-plugins/goal-ui/src/presentation.tsx",
+  "esbuildVersion": "0.28.2",
+  "inputHash": "sha256-2a59d23be4434fb9a6883ab2c29a9a5ada8ad6bb5795a4529d741181acb961ec",
+  "inputs": [
+    "packages/package-manager/bundled-plugins/goal-ui/src/presentation.tsx"
+  ],
+  "bytes": 1368,
+  "files": {
+    "src/client.js": "sha256-a37901682fc621445e5d62a87f33d134a210e89a0e426e2a0584706710e795f7",
+    "NOTICE": "sha256-a5382a109b12fc82e658fd0905e27558198c1324989f5a02922bea177465338c"
+  }
+}

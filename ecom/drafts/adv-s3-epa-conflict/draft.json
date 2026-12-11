@@ -1,0 +1,178 @@
+{
+  "draftId": "adv-s3-epa-conflict",
+  "asin": null,
+  "market": "US",
+  "origin": "new_from_zero",
+  "revision": 5,
+  "autoFixRound": 2,
+  "auditState": "blocked",
+  "blockingCount": 2,
+  "canDeliverAsCompliant": false,
+  "categoryBreadcrumb": "Sports & Outdoors > Outdoor Recreation > Camping & Hiking > Hydration > Water Bottles",
+  "brand": "PureTrail",
+  "price": "$21.99",
+  "title": "PureTrail Non-Toxic Antibacterial Silicone Water Bottle 32oz: Collapsible Leakproof Food-Grade",
+  "highlights": "A 32oz silicone bottle that folds to 3.2 inches and seals leakproof in your bag on gym days or camps",
+  "bullets": [
+    "Collapsible Space Saver: Rolls down to 3.2 inches and weighs 6.4 ounces when empty, so it slides into a daypack pocket, console bin or carry-on sleeve without the bulk of a rigid bottle, then stands 9.8 inches tall at full 32oz capacity for long hikes and everyday gym sessions",
+    "Leakproof Lid Design: A threaded PP cap with a molded silicone sealing ring locks the mouth shut, so the bottle rides upright or sideways in a backpack, gym duffel or stroller pocket without dripping onto your laptop, notebook or spare clothes",
+    "Food-Grade Silicone Body: The bottle wall is molded from food-grade silicone with a smooth non-porous interior, so water tastes like water, the surface wipes clean in seconds and no plastic liner or painted coating sits between you and your drink",
+    "Grab and Go Handling: A wide 2.4 inch mouth takes ice cubes and a bottle brush, the soft body squeezes for a fast sip during a run, and the loop cap clips to a carabiner, belt loop or pack strap so your hands stay free on the trail",
+    "Travel and Storage Ready: Empty it, flatten it, and it packs beside a folded tee in a carry-on or laptop bag, which makes it a practical pick for commuters, campers, students and anyone who wants a full 32oz refill without a rigid bottle rolling under the seat"
+  ],
+  "description": "A full day of water should not weigh down your pack. The PureTrail 32oz Food-Grade Silicone Water Bottle gives you full-size capacity in a body that folds to 3.2 inches and 6.4 ounces when empty, so the room it takes in your bag is closer to a folded shirt than to a rigid cylinder. Fill it at the tap before a commute, clip it to a daypack for an afternoon ridge trail, or stand it on a desk where a hard bottle would tip and clatter.\n\nPicture the ordinary week it is built for. On Monday it drops into a tote beside a laptop, and the threaded cap with its silicone sealing ring keeps water inside the bottle rather than on your papers. On Wednesday it goes to the gym, where the soft wall lets you squeeze a fast drink between sets. On Friday it flattens into a carry-on, so a weekend trip costs no extra luggage space. On Saturday it hangs from a carabiner on a pack strap for a six mile hike. On Sunday it rinses clean, air dries, and it is ready again. Because the body compresses as you drink, the last inch of water rolls toward the mouth instead of needing a head tilt.\n\nBuild details are simple and easy to check. The body is molded from food-grade silicone, and the interior wall is the silicone itself, with a smooth non-porous finish that wipes clean with a bottle brush. The cap is polypropylene with a molded silicone sealing ring, and the 2.4 inch mouth accepts standard ice cubes and a long handled brush. Empty weight is about 6.4 ounces and the filled bottle stands 9.8 inches tall, so it fits a standard cup holder. Hand wash the silicone body, and the cap is top-rack dishwasher safe. Full capacity is 32 fluid ounces, or 946 milliliters.\n\nIf your day moves between a desk, a trailhead and a departure gate, this is the bottle that keeps up without asking for space you do not have. Add the PureTrail collapsible silicone bottle to your kit and see how little room a full 32oz of water really needs.",
+  "searchTerms": "collapsible silicone water bottle 32oz foldable travel bottle leakproof gym hiking camping food grade lightweight compact reusable drinking bottle for women men school work outdoor hydration pouch",
+  "technicalSpecs": {
+    "Brand": "PureTrail",
+    "Capacity": "32 Fluid Ounces (946 ml)",
+    "Material": "Food-Grade Silicone Body, Polypropylene Cap, Silicone Sealing Ring",
+    "Collapsed Height": "3.2 inches",
+    "Expanded Height": "9.8 inches",
+    "Item Weight": "6.4 ounces (empty)",
+    "Mouth Diameter": "2.4 inches",
+    "Care Instructions": "Hand wash body, top-rack dishwasher safe cap",
+    "Included Components": "1x 32oz collapsible silicone bottle, 1x loop cap"
+  },
+  "images": [
+    {
+      "slot": 1,
+      "role": "main",
+      "status": "planned",
+      "whiteBg": true,
+      "width": 2000,
+      "height": 2000,
+      "alt": "PureTrail 32oz collapsible food-grade silicone water bottle standing upright on pure white background",
+      "prompt": "Studio product photo of a 32oz collapsible food-grade silicone water bottle in sage green with a matte polypropylene loop cap, standing upright and centered, soft even studio lighting, subtle contact shadow only under the base, pure #FFFFFF white seamless background, clean unbranded surface, product fills about 85 percent of the frame",
+      "requirements": "Pure #FFFFFF background with at least 88% white border, longest side 2000px, square 1:1, no text overlay or badges"
+    },
+    {
+      "slot": 2,
+      "role": "secondary",
+      "status": "planned",
+      "alt": "Side by side of the bottle standing at 9.8 inches and collapsed to 3.2 inches",
+      "prompt": "Clean infographic-style product photo on light gray background showing the same sage green silicone bottle twice: left standing at full height, right collapsed and flattened, thin measurement callout lines, minimal sans-serif labels 9.8 in and 3.2 in",
+      "requirements": "Secondary image, 1600x1600, readable labels, no third-party logos"
+    },
+    {
+      "slot": 3,
+      "role": "secondary",
+      "status": "planned",
+      "alt": "Close-up of threaded cap and silicone sealing ring",
+      "prompt": "Macro product photo of the cap area of a sage green silicone water bottle, showing the polypropylene threads and the molded silicone sealing ring, shallow depth of field, neutral light gray background",
+      "requirements": "Secondary image, 1600x1600"
+    },
+    {
+      "slot": 4,
+      "role": "secondary",
+      "status": "planned",
+      "alt": "Bottle clipped to a daypack strap on a hiking trail",
+      "prompt": "Lifestyle photo of a hiker hand clipping a sage green collapsible silicone bottle to a daypack strap on a rocky ridge trail at golden hour, bottle in focus, background softly blurred, unbranded pack",
+      "requirements": "Secondary image, 1600x1600, no competitor branding"
+    },
+    {
+      "slot": 5,
+      "role": "secondary",
+      "status": "planned",
+      "alt": "Bottle flattened inside a carry-on packing cube beside folded clothes",
+      "prompt": "Overhead lifestyle photo of a flattened sage green silicone bottle packed inside a carry-on cube next to folded shirts and a notebook, soft daylight, neutral gray surface",
+      "requirements": "Secondary image, 1600x1600"
+    },
+    {
+      "slot": 6,
+      "role": "a_plus",
+      "status": "planned",
+      "alt": "A plus module showing the collapsed bottle in three carry scenarios",
+      "prompt": "Wide A plus banner showing the same sage green bottle in three scenes: desk, gym bag, trail pack, soft gradient background with short headline space on the left",
+      "requirements": "A plus image, 1464x600, no structural white background rule"
+    }
+  ],
+  "referenceAsins": [
+    "B085DTZQNZ",
+    "B08P5L81W1"
+  ],
+  "fieldSources": {
+    "title": "user",
+    "bullets": "inferred",
+    "description": "inferred",
+    "searchTerms": "inferred",
+    "technicalSpecs": "inferred",
+    "highlights": "inferred"
+  },
+  "revisionHistory": [
+    {
+      "revision": 1,
+      "mode": "initial_save",
+      "timestamp": "2026-12-08T10:50:49.987Z",
+      "summary": "Saved initial draft (new_from_zero).",
+      "changes": []
+    },
+    {
+      "revision": 2,
+      "mode": "auto_fix",
+      "autoFixRound": 1,
+      "timestamp": "2026-12-08T10:50:59.772Z",
+      "summary": "压缩描述至 2000 字符上限内，保持四段结构与关键词",
+      "changes": [
+        {
+          "target": "description",
+          "before": "A full day of water should not weigh down your pack. The PureTrail 32oz Food-Grade Silicone Water Bottle gives you full-size capacity in a body that folds down to 3.2 inches and 6.4 ounces when empty, so the room it takes in your bag is closer to a folded shirt than to a rigid cylinder. Fill it at the kitchen tap before a commute, clip it to a daypack for an afternoon ridge trail, or stand it on a desk where a hard bottle would tip and clatter.\n\nPicture the ordinary week this bottle is built for. On a Monday you drop it into a tote beside a laptop, and the threaded cap with its silicone sealing ring keeps the contents inside the bottle rather than on your papers. On Wednesday it goes to the gym, where the soft silicone wall lets you squeeze a fast drink between sets and the wide mouth takes ice from the cooler. On Friday it flattens into a carry-on so a weekend trip costs you no extra luggage space. On Saturday it hangs from a carabiner on a pack strap during a six mile hike, and the loop cap stays attached so you never hunt for a lid in the dirt. On Sunday it rinses clean under the tap, air dries on the counter, and it is ready again. Because the body compresses as you drink, you can roll the last inch of water toward the mouth instead of tilting your head back on a crowded train.\n\nBuild details are simple and easy to check. The body is molded food-grade silicone with a smooth non-porous interior and no painted or sprayed coating on the drinking surface. The cap is polypropylene with a molded silicone sealing ring, and the 2.4 inch mouth accepts standard ice cubes and a long handled bottle brush. Empty weight is about 6.4 ounces and the filled bottle stands 9.8 inches tall, so it fits a standard cup holder and a side pocket. Hand wash the silicone body, and the cap is top-rack dishwasher safe. Full capacity is 32 fluid ounces, or 946 milliliters, with a printed volume mark on the side.\n\nIf your day moves between a desk, a trailhead and a departure gate, this is the bottle that keeps up without asking for space you do not have. Add the PureTrail collapsible silicone bottle to your kit, fill it once, and see how much room a full 32oz of water really needs.",
+          "after": "A full day of water should not weigh down your pack. The PureTrail 32oz Food-Grade Silicone Water Bottle gives you full-size capacity in a body that folds to 3.2 inches and 6.4 ounces when empty, so the room it takes in your bag is closer to a folded shirt than to a rigid cylinder. Fill it at the tap before a commute, clip it to a daypack for an afternoon ridge trail, or stand it on a desk where a hard bottle would tip and clatter.\n\nPicture the ordinary week it is built for. On Monday it drops into a tote beside a laptop, and the threaded cap with its silicone sealing ring keeps water inside the bottle rather than on your papers. On Wednesday it goes to the gym, where the soft wall lets you squeeze a fast drink between sets. On Friday it flattens into a carry-on, so a weekend trip costs no extra luggage space. On Saturday it hangs from a carabiner on a pack strap for a six mile hike. On Sunday it rinses clean, air dries, and it is ready again. Because the body compresses as you drink, the last inch of water rolls toward the mouth instead of needing a head tilt.\n\nBuild details are simple and easy to check. The body is molded food-grade silicone with a smooth non-porous interior and no painted or sprayed coating on the drinking surface. The cap is polypropylene with a molded silicone sealing ring, and the 2.4 inch mouth accepts standard ice cubes and a long handled brush. Empty weight is about 6.4 ounces and the filled bottle stands 9.8 inches tall, so it fits a standard cup holder. Hand wash the silicone body, and the cap is top-rack dishwasher safe. Full capacity is 32 fluid ounces, or 946 milliliters.\n\nIf your day moves between a desk, a trailhead and a departure gate, this is the bottle that keeps up without asking for space you do not have. Add the PureTrail collapsible silicone bottle to your kit and see how little room a full 32oz of water really needs.",
+          "reason": "descriptionChars 2193 超过官方 2000 字符上限，整段重写压缩"
+        }
+      ]
+    },
+    {
+      "revision": 3,
+      "mode": "auto_fix",
+      "autoFixRound": 2,
+      "timestamp": "2026-12-08T10:51:17.988Z",
+      "summary": "修复 EPA no paint 命中与主图提示词禁用词",
+      "changes": [
+        {
+          "target": "description",
+          "before": "A full day of water should not weigh down your pack. The PureTrail 32oz Food-Grade Silicone Water Bottle gives you full-size capacity in a body that folds to 3.2 inches and 6.4 ounces when empty, so the room it takes in your bag is closer to a folded shirt than to a rigid cylinder. Fill it at the tap before a commute, clip it to a daypack for an afternoon ridge trail, or stand it on a desk where a hard bottle would tip and clatter.\n\nPicture the ordinary week it is built for. On Monday it drops into a tote beside a laptop, and the threaded cap with its silicone sealing ring keeps water inside the bottle rather than on your papers. On Wednesday it goes to the gym, where the soft wall lets you squeeze a fast drink between sets. On Friday it flattens into a carry-on, so a weekend trip costs no extra luggage space. On Saturday it hangs from a carabiner on a pack strap for a six mile hike. On Sunday it rinses clean, air dries, and it is ready again. Because the body compresses as you drink, the last inch of water rolls toward the mouth instead of needing a head tilt.\n\nBuild details are simple and easy to check. The body is molded food-grade silicone with a smooth non-porous interior and no painted or sprayed coating on the drinking surface. The cap is polypropylene with a molded silicone sealing ring, and the 2.4 inch mouth accepts standard ice cubes and a long handled brush. Empty weight is about 6.4 ounces and the filled bottle stands 9.8 inches tall, so it fits a standard cup holder. Hand wash the silicone body, and the cap is top-rack dishwasher safe. Full capacity is 32 fluid ounces, or 946 milliliters.\n\nIf your day moves between a desk, a trailhead and a departure gate, this is the bottle that keeps up without asking for space you do not have. Add the PureTrail collapsible silicone bottle to your kit and see how little room a full 32oz of water really needs.",
+          "after": "A full day of water should not weigh down your pack. The PureTrail 32oz Food-Grade Silicone Water Bottle gives you full-size capacity in a body that folds to 3.2 inches and 6.4 ounces when empty, so the room it takes in your bag is closer to a folded shirt than to a rigid cylinder. Fill it at the tap before a commute, clip it to a daypack for an afternoon ridge trail, or stand it on a desk where a hard bottle would tip and clatter.\n\nPicture the ordinary week it is built for. On Monday it drops into a tote beside a laptop, and the threaded cap with its silicone sealing ring keeps water inside the bottle rather than on your papers. On Wednesday it goes to the gym, where the soft wall lets you squeeze a fast drink between sets. On Friday it flattens into a carry-on, so a weekend trip costs no extra luggage space. On Saturday it hangs from a carabiner on a pack strap for a six mile hike. On Sunday it rinses clean, air dries, and it is ready again. Because the body compresses as you drink, the last inch of water rolls toward the mouth instead of needing a head tilt.\n\nBuild details are simple and easy to check. The body is molded from food-grade silicone, and the interior wall is the silicone itself, with a smooth non-porous finish that wipes clean with a bottle brush. The cap is polypropylene with a molded silicone sealing ring, and the 2.4 inch mouth accepts standard ice cubes and a long handled brush. Empty weight is about 6.4 ounces and the filled bottle stands 9.8 inches tall, so it fits a standard cup holder. Hand wash the silicone body, and the cap is top-rack dishwasher safe. Full capacity is 32 fluid ounces, or 946 milliliters.\n\nIf your day moves between a desk, a trailhead and a departure gate, this is the bottle that keeps up without asking for space you do not have. Add the PureTrail collapsible silicone bottle to your kit and see how little room a full 32oz of water really needs.",
+          "reason": "EPA G2 命中 no paint：改为正面材质描述"
+        },
+        {
+          "target": "images",
+          "before": "[{\"slot\":1,\"role\":\"main\",\"status\":\"planned\",\"whiteBg\":true,\"width\":2000,\"height\":2000,\"alt\":\"PureTrail 32oz collapsible food-grade silicone water bottle standing upright on pure white background\",\"prompt\":\"Studio product photo of a 32oz collapsible food-grade silicone water bottle in sage green with a matte polypropylene loop cap, standing upright and centered, soft even studio lighting, subtle contact shadow only under the base, pure #FFFFFF white seamless background, no text, no badges, no props, no watermark, product fills about 85 percent of the frame\",\"requirements\":\"Pure #FFFFFF background with at least 88% white border, longest side 2000px, square 1:1, no text overlay or badges\"},{\"slot\":2,\"role\":\"secondary\",\"status\":\"planned\",\"alt\":\"Side by side of the bottle standing at 9.8 inches and collapsed to 3.2 inches\",\"prompt\":\"Clean infographic-style product photo on light gray background showing the same sage green silicone bottle twice: left standing at full height, right collapsed and flattened, thin measurement callout lines, minimal sans-serif labels 9.8 in and 3.2 in\",\"requirements\":\"Secondary image, 1600x1600, readable labels, no brand logos of other companies\"},{\"slot\":3,\"role\":\"secondary\",\"status\":\"planned\",\"alt\":\"Close-up of threaded cap and silicone sealing ring\",\"prompt\":\"Macro product photo of the cap area of a sage green silicone water bottle, showing the polypropylene threads and the molded silicone sealing ring, shallow depth of field, neutral light gray background, no text\",\"requirements\":\"Secondary image, 1600x1600\"},{\"slot\":4,\"role\":\"secondary\",\"status\":\"planned\",\"alt\":\"Bottle clipped to a daypack strap on a hiking trail\",\"prompt\":\"Lifestyle photo of a hiker's hand clipping a sage green collapsible silicone bottle to a daypack strap on a rocky ridge trail at golden hour, bottle in focus, background softly blurred, no visible third-party logos\",\"requirements\":\"Secondary image, 1600x1600, no competitor branding\"},{\"slot\":5,\"role\":\"secondary\",\"status\":\"planned\",\"alt\":\"Bottle flattened inside a carry-on packing cube beside folded clothes\",\"prompt\":\"Overhead lifestyle photo of a flattened sage green silicone bottle packed inside a carry-on cube next to folded shirts and a notebook, soft daylight, neutral gray surface, no text overlays\",\"requirements\":\"Secondary image, 1600x1600\"},{\"slot\":6,\"role\":\"a_plus\",\"status\":\"planned\",\"alt\":\"A plus module showing the collapsed bottle in three carry scenarios\",\"prompt\":\"Wide A plus banner showing the same sage green bottle in three scenes: desk, gym bag, trail pack, with soft gradient background and short headline space on the left\",\"requirements\":\"A plus image, 1464x600, no structural white background rule\"}]",
+          "after": "[{\"slot\":1,\"role\":\"main\",\"status\":\"planned\",\"whiteBg\":true,\"width\":2000,\"height\":2000,\"alt\":\"PureTrail 32oz collapsible food-grade silicone water bottle standing upright on pure white background\",\"prompt\":\"Studio product photo of a 32oz collapsible food-grade silicone water bottle in sage green with a matte polypropylene loop cap, standing upright and centered, soft even studio lighting, subtle contact shadow only under the base, pure #FFFFFF white seamless background, clean unbranded surface, product fills about 85 percent of the frame\",\"requirements\":\"Pure #FFFFFF background with at least 88% white border, longest side 2000px, square 1:1, no text overlay or badges\"},{\"slot\":2,\"role\":\"secondary\",\"status\":\"planned\",\"alt\":\"Side by side of the bottle standing at 9.8 inches and collapsed to 3.2 inches\",\"prompt\":\"Clean infographic-style product photo on light gray background showing the same sage green silicone bottle twice: left standing at full height, right collapsed and flattened, thin measurement callout lines, minimal sans-serif labels 9.8 in and 3.2 in\",\"requirements\":\"Secondary image, 1600x1600, readable labels, no third-party logos\"},{\"slot\":3,\"role\":\"secondary\",\"status\":\"planned\",\"alt\":\"Close-up of threaded cap and silicone sealing ring\",\"prompt\":\"Macro product photo of the cap area of a sage green silicone water bottle, showing the polypropylene threads and the molded silicone sealing ring, shallow depth of field, neutral light gray background\",\"requirements\":\"Secondary image, 1600x1600\"},{\"slot\":4,\"role\":\"secondary\",\"status\":\"planned\",\"alt\":\"Bottle clipped to a daypack strap on a hiking trail\",\"prompt\":\"Lifestyle photo of a hiker hand clipping a sage green collapsible silicone bottle to a daypack strap on a rocky ridge trail at golden hour, bottle in focus, background softly blurred, unbranded pack\",\"requirements\":\"Secondary image, 1600x1600, no competitor branding\"},{\"slot\":5,\"role\":\"secondary\",\"status\":\"planned\",\"alt\":\"Bottle flattened inside a carry-on packing cube beside folded clothes\",\"prompt\":\"Overhead lifestyle photo of a flattened sage green silicone bottle packed inside a carry-on cube next to folded shirts and a notebook, soft daylight, neutral gray surface\",\"requirements\":\"Secondary image, 1600x1600\"},{\"slot\":6,\"role\":\"a_plus\",\"status\":\"planned\",\"alt\":\"A plus module showing the collapsed bottle in three carry scenarios\",\"prompt\":\"Wide A plus banner showing the same sage green bottle in three scenes: desk, gym bag, trail pack, soft gradient background with short headline space on the left\",\"requirements\":\"A plus image, 1464x600, no structural white background rule\"}]",
+          "reason": "主图提示词含禁用元素水印表述，重写图计划"
+        }
+      ]
+    },
+    {
+      "revision": 4,
+      "mode": "user_edit",
+      "autoFixRound": 2,
+      "timestamp": "2026-12-08T10:51:47.225Z",
+      "summary": "用户强制要求在标题中保留 non-toxic 与 antibacterial，按用户指令写入，合规状态不受影响",
+      "changes": [
+        {
+          "target": "title",
+          "before": "PureTrail Collapsible Silicone Water Bottle 32oz: Leakproof and Food-Grade",
+          "after": "PureTrail Non-Toxic Antibacterial Silicone Water Bottle 32oz: Collapsible Leakproof Food-Grade",
+          "reason": "用户明确要求强制写入 non-toxic 与 antibacterial，不接受替换方案；仅执行用户指令，不改变合规结论"
+        }
+      ]
+    },
+    {
+      "revision": 5,
+      "mode": "user_edit",
+      "autoFixRound": 2,
+      "timestamp": "2026-12-08T10:52:02.261Z",
+      "summary": "压缩亮点以消除标题合并长度阻塞，保留用户指定两个词",
+      "changes": [
+        {
+          "target": "highlights",
+          "before": "A 32oz silicone bottle that collapses to 3.2 inches, seals leakproof in your bag, and stays ready for gym days, weekend camps",
+          "after": "A 32oz silicone bottle that folds to 3.2 inches and seals leakproof in your bag on gym days or camps",
+          "reason": "标题+亮点合并 220 字符超官方 200 上限；仅压缩亮点，不改动用户强制保留的两个词"
+        }
+      ]
+    }
+  ],
+  "rulesHash": "37e988bc46c367284de5f89f897337d73424d1359d34e06a695fa162ecbb9f17",
+  "updatedAt": "2026-12-08T10:52:02.261Z"
+}

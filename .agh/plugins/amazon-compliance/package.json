@@ -15,8 +15,16 @@
         "apiRange": "^5.0.0",
         "id": "ext:local-ecom/amazon-compliance/main",
         "runtime": "in-process",
-        "inject": ["tools", "sideCall", "self"],
-        "optionalInject": ["self"],
+        "inject": [
+          "tools",
+          "sideCall",
+          "skills",
+          "self"
+        ],
+        "optionalInject": [
+          "skills",
+          "self"
+        ],
         "capabilities": {
           "tools": {
             "prefix": "compliance_",
@@ -25,12 +33,22 @@
               "compliance_similarity_check",
               "compliance_ip_check",
               "compliance_image_audit",
+              "compliance_subjective_audit",
+              "compliance_asin_duplicate_check",
               "compliance_audit_summary"
             ]
           },
+          "resources": [
+            "skill"
+          ],
           "filesystem": {
-            "read": ["ecom/**", "generated-images/**"],
-            "write": ["ecom/**"]
+            "read": [
+              "ecom/**",
+              "generated-images/**"
+            ],
+            "write": [
+              "ecom/**"
+            ]
           },
           "model": true,
           "artifacts": true
@@ -55,6 +73,9 @@
       "@sinclair/typebox": "0.34.33",
       "@agnes/protocol": "0.0.0"
     },
-    "provides": ["tool"]
+    "provides": [
+      "tool",
+      "skills"
+    ]
   }
 }

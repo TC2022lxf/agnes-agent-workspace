@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "name": "design-view",
+  "entry": "packages/package-manager/bundled-plugins/design-view/src/index.tsx",
+  "esbuildVersion": "0.28.2",
+  "inputHash": "sha256-9c21fec4f9be7dc383ba88d2a5564de97af1c36067307064c7d1572f44633e98",
+  "inputs": [
+    "packages/package-manager/bundled-plugins/design-view/src/canvas-stage.tsx",
+    "packages/package-manager/bundled-plugins/design-view/src/composer.tsx",
+    "packages/package-manager/bundled-plugins/design-view/src/index.tsx",
+    "packages/package-manager/bundled-plugins/design-view/src/locales.ts",
+    "packages/package-manager/bundled-plugins/design-view/src/prompt-compiler.ts"
+  ],
+  "bytes": 26113,
+  "files": {
+    "src/client.js": "sha256-49fa54750601644da6750d524c763f7374d7df76be3cefbfcd4a5007699d2d2b",
+    "NOTICE": "sha256-a5382a109b12fc82e658fd0905e27558198c1324989f5a02922bea177465338c"
+  }
+}

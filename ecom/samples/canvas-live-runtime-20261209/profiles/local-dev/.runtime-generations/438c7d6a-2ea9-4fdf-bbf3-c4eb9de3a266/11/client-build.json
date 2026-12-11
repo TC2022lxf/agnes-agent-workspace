@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "name": "superagent",
+  "entry": "packages/superagent-ui/src/index.tsx",
+  "esbuildVersion": "0.28.2",
+  "inputHash": "sha256-96872d3c2be05670559568b1e890ebb8ef039e905ce114149c787bc80de1fa27",
+  "inputs": [
+    "packages/superagent-ui/src/api.ts",
+    "packages/superagent-ui/src/app.tsx",
+    "packages/superagent-ui/src/controls.tsx",
+    "packages/superagent-ui/src/deployment.tsx",
+    "packages/superagent-ui/src/draft.tsx",
+    "packages/superagent-ui/src/eval.tsx",
+    "packages/superagent-ui/src/execution.tsx",
+    "packages/superagent-ui/src/index.tsx",
+    "packages/superagent-ui/src/locales-settings.ts",
+    "packages/superagent-ui/src/locales.ts",
+    "packages/superagent-ui/src/markdown.ts",
+    "packages/superagent-ui/src/marks.ts",
+    "packages/superagent-ui/src/overview.tsx",
+    "packages/superagent-ui/src/prompt-config.ts",
+    "packages/superagent-ui/src/prompts.tsx",
+    "packages/superagent-ui/src/provider.tsx",
+    "packages/superagent-ui/src/route.ts",
+    "packages/superagent-ui/src/rows.tsx",
+    "packages/superagent-ui/src/settings-kit.tsx",
+    "packages/superagent-ui/src/settings.tsx",
+    "packages/superagent-ui/src/shared.ts",
+    "packages/superagent-ui/src/source.tsx",
+    "packages/superagent-ui/src/text.ts",
+    "packages/superagent-ui/src/thread.tsx",
+    "packages/superagent-ui/src/ticket.tsx",
+    "packages/superagent-ui/src/trigger.tsx",
+    "packages/superagent-ui/src/widgets.tsx"
+  ],
+  "bytes": 206646,
+  "files": {
+    "src/client.js": "sha256-c550411fc76d76a8c692b45ba691b1ae92e99957c4c61a3417c0583dccf9e72f",
+    "NOTICE": "sha256-e8115e119dc1440cec0adf6678da6810007cf8da857cdd9e95f2e0cabef820cd"
+  }
+}

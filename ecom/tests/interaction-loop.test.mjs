@@ -9,20 +9,32 @@ afterEach(async () => {
 })
 
 describe('Main Agent Loop Choreography & Skill Registration', () => {
-  it('registers amazon-listing-ops SKILL.md with mandatory US, conservative image, and 2-round escalation rules', async () => {
+  it('registers amazon-listing-ops, amazon-listing-compliance, and amazon-asin-audit skills with SOP contracts', async () => {
     const suite = await mountEcomSuite()
     cleanups.push(() => suite.dispose())
 
-    expect(suite.registeredSkills).toHaveLength(1)
-    const skill = suite.registeredSkills[0]
-    expect(skill.name).toBe('amazon-listing-ops')
-    expect(skill.body).toContain('listing_rules_get')
-    expect(skill.body).toContain('Do NOT call `image_generate` by default')
-    expect(skill.body).toContain('status: "planned"')
-    expect(skill.body).toContain('2 rounds maximum')
-    expect(skill.body).toContain('ESCALATE_TO_USER')
-    expect(skill.body).toContain('listing-preview.md')
-    expect(skill.body).toContain('amazon-preview.html')
+    expect(suite.registeredSkills).toHaveLength(3)
+    const ops = suite.registeredSkills.find((s) => s.name === 'amazon-listing-ops')
+    const comp = suite.registeredSkills.find((s) => s.name === 'amazon-listing-compliance')
+    const asin = suite.registeredSkills.find((s) => s.name === 'amazon-asin-audit')
+
+    expect(ops).toBeTruthy()
+    expect(ops.body).toContain('listing_rules_get')
+    expect(ops.body).toContain('Do NOT call `image_generate` by default')
+    expect(ops.body).toContain('status: "planned"')
+    expect(ops.body).toContain('2 rounds maximum')
+    expect(ops.body).toContain('ESCALATE_TO_USER')
+    expect(ops.body).toContain('listing-preview.md')
+    expect(ops.body).toContain('amazon-preview.html')
+    expect(ops.body).toContain('listing_brief_save')
+
+    expect(comp).toBeTruthy()
+    expect(comp.body).toContain('compliance_subjective_audit')
+    expect(comp.body).toContain('brief.json')
+
+    expect(asin).toBeTruthy()
+    expect(asin.body).toContain('compliance_asin_duplicate_check')
+    expect(asin.body).toContain('Main Image')
   })
 
   it('executes full multi-turn loop: rules+collect -> draft save -> parallel 4-way compliance -> auto_fix round 1 -> re-audit pass -> deliverables', async () => {

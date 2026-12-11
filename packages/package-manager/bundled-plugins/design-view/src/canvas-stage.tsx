@@ -123,6 +123,7 @@ export function CanvasStage({
         <canvas
           ref={canvasRef}
           data-testid="design-view-canvas"
+          data-mode={mode}
           className="agnes-dv-canvas"
           aria-label={hint}
           onPointerDown={(event) => {
@@ -168,7 +169,6 @@ export function CanvasStage({
           onPointerCancel={() => setDraftBox(null)}
         />
       </div>
-      <p className="agnes-dv-hint">{hint}</p>
     </div>
   )
 }

@@ -21,7 +21,10 @@ function safeImageSrc(rawPath, draftId) {
 }
 
 function stripTags(html) {
-  return String(html ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+  return String(html ?? '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
 }
 
 function auditBadgeText(draft, complianceReport) {
@@ -47,8 +50,12 @@ export function renderAmazonMarkdown(draft, metrics, complianceReport = null) {
 
   lines.push(`# Amazon US Listing Preview — ${asinLabel}`)
   lines.push('')
-  lines.push(`- **Draft ID**: \`${draft.draftId}\` | **Revision**: \`rev ${draft.revision}\` | **Auto-Fix Round**: \`${draft.autoFixRound ?? 0}/2\``)
-  lines.push(`- **Marketplace**: \`${draft.market ?? 'US'}\` | **Origin**: \`${draft.origin ?? 'new_from_zero'}\` | **Status**: **${statusLabel}**`)
+  lines.push(
+    `- **Draft ID**: \`${draft.draftId}\` | **Revision**: \`rev ${draft.revision}\` | **Auto-Fix Round**: \`${draft.autoFixRound ?? 0}/2\``,
+  )
+  lines.push(
+    `- **Marketplace**: \`${draft.market ?? 'US'}\` | **Origin**: \`${draft.origin ?? 'new_from_zero'}\` | **Status**: **${statusLabel}**`,
+  )
   lines.push(`- **Category Breadcrumb**: ${draft.categoryBreadcrumb || 'Uncategorized'}`)
   lines.push('')
 
@@ -56,14 +63,28 @@ export function renderAmazonMarkdown(draft, metrics, complianceReport = null) {
   lines.push('')
   lines.push(`> ${draft.title || '(empty)'}`)
   lines.push('')
-  lines.push(`- **Length**: \`${metrics.titleChars} / ${metrics.titleMaxChars} chars\` (${metrics.titleOverLimit ? 'OVER LIMIT' : 'within limit'})`)
+  if (draft.highlights) {
+    lines.push('### Product Highlights (SOP Split)')
+    lines.push('')
+    lines.push(`> ${draft.highlights}`)
+    lines.push('')
+    lines.push(
+      `- **Title Length**: \`${metrics.titleChars} chars\` | **Highlights**: \`${metrics.highlightsChars ?? draft.highlights.length} chars\` | **Combined**: \`${metrics.combinedTitleChars ?? metrics.titleChars} / ${metrics.titleMaxChars} chars\` (${metrics.titleOverLimit ? 'OVER LIMIT' : 'within limit'})`,
+    )
+  } else {
+    lines.push(
+      `- **Length**: \`${metrics.titleChars} / ${metrics.titleMaxChars} chars\` (${metrics.titleOverLimit ? 'OVER LIMIT' : 'within limit'})`,
+    )
+  }
   lines.push('')
 
   lines.push('## 2. Brand, Offer & Reference Context')
   lines.push('')
   lines.push(`- **Brand**: ${draft.brand || 'Generic / Unbranded'}`)
   lines.push(`- **Target Price**: ${draft.price || 'TBD'}`)
-  lines.push(`- **Reference ASINs**: ${Array.isArray(draft.referenceAsins) && draft.referenceAsins.length ? draft.referenceAsins.join(', ') : 'None'}`)
+  lines.push(
+    `- **Reference ASINs**: ${Array.isArray(draft.referenceAsins) && draft.referenceAsins.length ? draft.referenceAsins.join(', ') : 'None'}`,
+  )
   lines.push('')
 
   lines.push('## 3. Product Images & Media Gallery (Ordered Slots)')
@@ -123,7 +144,9 @@ export function renderAmazonMarkdown(draft, metrics, complianceReport = null) {
   lines.push('```text')
   lines.push(draft.searchTerms || '')
   lines.push('```')
-  lines.push(`- **UTF-8 Size**: \`${metrics.searchTermsBytesUtf8} / ${metrics.searchTermsMaxBytesUtf8} bytes\` (${metrics.searchTermsOverBytes ? 'OVER LIMIT' : 'within limit'})`)
+  lines.push(
+    `- **UTF-8 Size**: \`${metrics.searchTermsBytesUtf8} / ${metrics.searchTermsMaxBytesUtf8} bytes\` (${metrics.searchTermsOverBytes ? 'OVER LIMIT' : 'within limit'})`,
+  )
   lines.push('')
 
   lines.push('## 8. Field Provenance (`user` / `scraped` / `inferred`)')
@@ -144,10 +167,14 @@ export function renderAmazonMarkdown(draft, metrics, complianceReport = null) {
     lines.push('- `rev 1`: Initial structured draft saved.')
   } else {
     for (const entry of history) {
-      lines.push(`- \`rev ${entry.revision}\` (${entry.mode ?? 'save'} · ${entry.timestamp ?? ''}): ${entry.summary ?? ''}`)
+      lines.push(
+        `- \`rev ${entry.revision}\` (${entry.mode ?? 'save'} · ${entry.timestamp ?? ''}): ${entry.summary ?? ''}`,
+      )
       if (Array.isArray(entry.changes)) {
         for (const ch of entry.changes) {
-          lines.push(`  - \`${ch.target}\`: \`${String(ch.before ?? '').slice(0, 80)}\` → \`${String(ch.after ?? '').slice(0, 80)}\` (${ch.reason ?? ''})`)
+          lines.push(
+            `  - \`${ch.target}\`: \`${String(ch.before ?? '').slice(0, 80)}\` → \`${String(ch.after ?? '').slice(0, 80)}\` (${ch.reason ?? ''})`,
+          )
         }
       }
     }
@@ -160,7 +187,15 @@ export function renderAmazonMarkdown(draft, metrics, complianceReport = null) {
     lines.push('- _No compliance report attached yet. Run `amazon-compliance` tools before delivery._')
   } else {
     lines.push(`- **Can Deliver As Compliant**: \`${Boolean(complianceReport.canDeliverAsCompliant)}\``)
-    lines.push(`- **Blockers**: \`${complianceReport.blockingCount ?? 0}\` | **Warnings**: \`${complianceReport.warningCount ?? 0}\``)
+    lines.push(
+      `- **Blockers**: \`${complianceReport.blockingCount ?? 0}\` | **Warnings**: \`${complianceReport.warningCount ?? 0}\``,
+    )
+    if (complianceReport.tierSummary) {
+      const ts = complianceReport.tierSummary
+      lines.push(
+        `- **官方规则 (Official)**: \`${ts.official?.blockingCount ?? 0} blocker / ${ts.official?.warningCount ?? 0} warn\` | **个人偏好 (Personal)**: \`${ts.personal?.blockingCount ?? 0} blocker / ${ts.personal?.warningCount ?? 0} warn\` | **任务契约 (Task Brief)**: \`${ts.taskBrief?.blockingCount ?? 0} blocker / ${ts.taskBrief?.warningCount ?? 0} warn\``,
+      )
+    }
     if (complianceReport.nextRequiredAction) {
       lines.push(`- **Next Required Action**: \`${complianceReport.nextRequiredAction}\``)
     }
@@ -169,7 +204,9 @@ export function renderAmazonMarkdown(draft, metrics, complianceReport = null) {
       lines.push('- No policy, similarity, IP, or image violations detected.')
     } else {
       for (const f of findings) {
-        lines.push(`- **[${String(f.severity).toUpperCase()}]** \`${f.target}\` (${f.ruleId ?? f.category}): ${f.message}`)
+        lines.push(
+          `- **[${String(f.severity).toUpperCase()}]** \`${f.target}\` (${f.ruleId ?? f.category}): ${f.message}`,
+        )
       }
     }
     if (Array.isArray(complianceReport.escalationChoices) && complianceReport.escalationChoices.length > 0) {
@@ -231,9 +268,10 @@ export function renderAmazonHtmlPreview(draft, metrics, complianceReport = null)
     .map((img, idx) => {
       const slot = img.slot ?? idx + 1
       const role = img.role ?? (slot === 1 ? 'main' : 'secondary')
+      const roleLabel = role === 'a_plus' ? 'A+' : role
       return `<div class="thumb-item ${idx === 0 ? 'active' : ''}">
         <span class="thumb-slot">#${escapeHtml(slot)}</span>
-        <span class="thumb-role">${escapeHtml(role)}</span>
+        <span class="thumb-role">${escapeHtml(roleLabel)}</span>
         <span class="thumb-status">${escapeHtml(img.status ?? 'planned')}</span>
       </div>`
     })
@@ -425,8 +463,8 @@ export function renderAmazonHtmlPreview(draft, metrics, complianceReport = null)
       <aside class="thumb-rail" aria-label="Gallery slots">${thumbsHtml}</aside>
       <div class="stage-box">${mainImageHtml}</div>
       <div>
-        <h1 class="pdp-title">${escapeHtml(draft.title || '(empty title)')}
-          <span class="metric-chip ${metrics.titleOverLimit ? 'metric-over' : ''}">${escapeHtml(metrics.titleChars)} / ${escapeHtml(metrics.titleMaxChars)} chars</span>
+        <h1 class="pdp-title">${escapeHtml(draft.highlights ? `${draft.title || ''} ${draft.highlights}`.trim() : draft.title || '(empty title)')}
+          <span class="metric-chip ${metrics.titleOverLimit ? 'metric-over' : ''}">${escapeHtml(metrics.combinedTitleChars ?? metrics.titleChars)} / ${escapeHtml(metrics.titleMaxChars)} chars</span>
         </h1>
         <span class="store-link">Brand: ${escapeHtml(draft.brand || 'Generic / Unbranded')}</span>
         <div class="rating-row">

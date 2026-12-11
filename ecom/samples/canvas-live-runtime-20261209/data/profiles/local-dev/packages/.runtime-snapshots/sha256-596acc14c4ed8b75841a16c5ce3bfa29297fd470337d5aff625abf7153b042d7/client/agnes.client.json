@@ -1,0 +1,34 @@
+{
+  "client": {
+    "id": "canvas-studio",
+    "entry": "./client.js",
+    "styles": ["./styles.css"],
+    "assets": [],
+    "slots": [],
+    "services": [
+      "canvas.list",
+      "canvas.read",
+      "canvas.create",
+      "canvas.save",
+      "canvas.delete",
+      "canvas.import",
+      "canvas.asset"
+    ],
+    "projections": [],
+    "lifetime": "profile",
+    "homeEntries": [
+      {
+        "id": "canvas-studio",
+        "placement": "primary",
+        "navigation": {
+          "title": "Canvas Studio",
+          "titles": {
+            "zh-CN": "创意画布"
+          },
+          "icon": "layers",
+          "order": 40
+        }
+      }
+    ]
+  }
+}

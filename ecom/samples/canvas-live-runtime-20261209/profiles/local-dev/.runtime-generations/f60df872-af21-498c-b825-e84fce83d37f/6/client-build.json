@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "name": "interaction-ui",
+  "entry": "packages/package-manager/bundled-plugins/interaction-ui/src/presentation.ts",
+  "esbuildVersion": "0.28.2",
+  "inputHash": "sha256-19d4058076d47e54c78a87abe9f7f1fb8a0990185ec0ae05d0312f63aeb6a934",
+  "inputs": [
+    "packages/package-manager/bundled-plugins/interaction-ui/src/presentation.ts"
+  ],
+  "bytes": 757,
+  "files": {
+    "src/client.js": "sha256-755f7a2ab78d631edeb8d1bf4d3762f3b8d6597e33e012eec2db1ece67549f1e",
+    "NOTICE": "sha256-a5382a109b12fc82e658fd0905e27558198c1324989f5a02922bea177465338c"
+  }
+}

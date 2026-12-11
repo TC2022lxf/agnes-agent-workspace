@@ -234,4 +234,109 @@ describe('Single-source-of-truth rules & objective boundaries', () => {
     expect(plannedBadPrompt.findings.some((f) => f.ruleId === 'US_IMAGE_PROMPT_BANNED_ELEMENT')).toBe(true)
     expect(plannedBadPrompt.findings.some((f) => f.ruleId === 'US_MAIN_IMAGE_PROMPT_WHITE_BG')).toBe(true)
   })
+
+  it('enforces Tier-1 EPA G2 blockers + care exemptions and skips structural rules for A+ images', async () => {
+    const suite = await mountEcomSuite()
+    cleanups.push(() => suite.dispose())
+
+    const epaHit = (
+      await suite.invoke('compliance_rules_check', {
+        listing: validBaseListing({
+          title: 'AlpinePeak Non-Toxic Antibacterial Eco-Friendly Silicone Bottle 32oz',
+          bullets: [
+            'Chemical-Free Material: Zero chemicals and coating-free construction for daily hydration.',
+            'Safe for Kids & Allergen-Free: Hypoallergenic bottle body designed for daily school trips.',
+            'Mold-Proof Seal: Resists mildew inside hiking backpacks and travel luggage.',
+            'Dishwasher Safe Cap: Easy-rinse wide mouth fits ice cubes and standard brushes.',
+            'Carabiner Carry Clip Included: Attaches securely to daypacks for hands-free carry.',
+          ],
+        }),
+      })
+    ).structured
+    expect(epaHit.blockingCount).toBeGreaterThanOrEqual(3)
+    const epaFindings = epaHit.findings.filter((f) => f.ruleId === 'US_EPA_PROHIBITED_CLAIM')
+    expect(epaFindings.length).toBeGreaterThanOrEqual(3)
+    expect(epaFindings.every((f) => f.ruleOrigin === 'official' && f.ruleTier === 1)).toBe(true)
+    expect(epaFindings[0].replacementGuidance).toBeTruthy()
+    expect(epaFindings[0].suggestedPatch).toBeUndefined()
+
+    // Care-phrase exemption: "Dishwasher Safe" must NOT trigger US_EPA_CONTEXTUAL_CLAIM
+    const careOnly = (
+      await suite.invoke('compliance_rules_check', {
+        listing: validBaseListing({
+          bullets: [
+            'Compact Folding Space Saver: Collapses to 4.8 inches when empty so hikers save backpack space.',
+            'Platinum Food-Grade Silicone: Shatterproof BPA-free bottle body handles cold and warm drinks.',
+            'Leakproof Threaded Lid Seal: Dual silicone gasket design keeps luggage dry on bumpy trails.',
+            'Dishwasher Safe Wide Mouth: Top-rack dishwasher-safe cap and wide opening simplify cleaning.',
+            'Carabiner Carry Clip Included: Attaches securely to daypacks for hands-free carry.',
+          ],
+        }),
+      })
+    ).structured
+    expect(careOnly.findings.some((f) => f.ruleId === 'US_EPA_CONTEXTUAL_CLAIM')).toBe(false)
+
+    // A+ image skips white-bg and low-res structural blockers
+    const aPlusAudit = (
+      await suite.invoke('compliance_image_audit', {
+        images: [
+          { slot: 1, role: 'a_plus', status: 'generated', path: 'ecom/fixtures/images/lowres-500.png' },
+        ],
+      })
+    ).structured
+    expect(aPlusAudit.blockingCount).toBe(0)
+    expect(aPlusAudit.inspectedImages[0].structureCheckSkipped).toBe(true)
+  })
+
+  it('propagates Tier-2 personal-preferences.json edits, fails closed on corrupt JSON, and supports listing_preferences_update', async () => {
+    const suite = await mountEcomSuite()
+    cleanups.push(() => suite.dispose())
+
+    const r1 = (await suite.invoke('listing_rules_get', { market: 'US' })).structured
+    expect(r1.personalPreferences).toBeTruthy()
+    expect(r1.officialRulesHash).toBeTruthy()
+    expect(r1.personalRulesHash).toBeTruthy()
+
+    const updatedPref = (
+      await suite.invoke('listing_preferences_update', {
+        addBannedWords: ['ultra-luxury'],
+        sectionPatches: {
+          title: { strict: true },
+        },
+      })
+    ).structured
+    expect(updatedPref.personalPreferences.prohibitedTerms.personalBannedWords).toContain('ultra-luxury')
+    expect(updatedPref.rulesHash).not.toBe(r1.rulesHash)
+
+    const checkPersonal = (
+      await suite.invoke('compliance_rules_check', {
+        listing: validBaseListing({
+          title: 'AlpinePeak Ultra-Luxury Foldable Silicone Bottle 32oz Hiking Canteen for Travel',
+        }),
+      })
+    ).structured
+    expect(checkPersonal.rulesHash).toBe(updatedPref.rulesHash)
+    expect(
+      checkPersonal.findings.some(
+        (f) => f.ruleId === 'PERSONAL_PROHIBITED_TERM' && f.ruleOrigin === 'personal',
+      ),
+    ).toBe(true)
+    expect(
+      checkPersonal.findings.some(
+        (f) => f.ruleId === 'PERSONAL_TITLE_CHAR_RANGE' && f.severity === 'blocker',
+      ),
+    ).toBe(true)
+
+    // Corrupt personal-preferences.json fails closed
+    const wsCorrupt = await createIsolatedEcomWorkspace()
+    await wsCorrupt.fs.write('ecom/rules/personal-preferences.json', '{ corrupt preferences !!!')
+    const corruptSuite = await mountEcomSuite({ workspace: wsCorrupt })
+    cleanups.push(async () => {
+      await corruptSuite.dispose()
+      await wsCorrupt.cleanup()
+    })
+    await expect(corruptSuite.invoke('listing_rules_get', { market: 'US' })).rejects.toThrow(
+      /CORRUPT_PREFERENCES_FILE/,
+    )
+  })
 })

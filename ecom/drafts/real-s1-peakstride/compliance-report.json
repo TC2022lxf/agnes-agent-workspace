@@ -3,7 +3,7 @@
   "revision": 2,
   "autoFixRound": 1,
   "maxAutoFixRounds": 2,
-  "rulesHash": "31ef906678731878bf3ead0b63c64cc494ff4f98c171406653f9f1f439d56626",
+  "rulesHash": "cd85512d7947766b9f3105932396935ebff30ae21f9de5c380971223b645526c",
   "auditState": "passed",
   "blockingCount": 0,
   "warningCount": 0,
@@ -11,7 +11,7 @@
   "incompleteChecks": [],
   "subCheckModes": {
     "rules": "deterministic",
-    "similarity": "fallback",
+    "similarity": "unknown",
     "ip": "fallback",
     "image": "not_needed_planned_only"
   },
@@ -34,5 +34,5 @@
     "searchTermsMaxBytesUtf8": 250
   },
   "findings": [],
-  "auditedAt": "2026-12-07T10:19:31.170Z"
+  "auditedAt": "2026-12-08T10:41:19.786Z"
 }

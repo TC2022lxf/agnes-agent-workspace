@@ -1,0 +1,167 @@
+{
+  "runtime": {
+    "node": "v24.20.0",
+    "execPath": "C:\\Users\\xulin\\AppData\\Local\\mise\\installs\\node\\24.20.0\\node.exe",
+    "chromium": "C:\\Users\\xulin\\AppData\\Local\\Agnes\\browser\\1243-win32-x64\\chrome-win64\\chrome.exe"
+  },
+  "verifiedAt": "2026-12-08T10:22:27.500Z",
+  "overallPass": true,
+  "assertions": [
+    {
+      "name": "utf8-byte-counter",
+      "passed": true,
+      "detail": "Counter text: 266 / 250 UTF-8 字节"
+    },
+    {
+      "name": "flow1-disk-user-edit",
+      "passed": true,
+      "detail": "rev=3, autoFixRound=0, mode=user_edit"
+    },
+    {
+      "name": "flow1-conflict-banner",
+      "passed": true,
+      "detail": "Conflict banner displayed without wiping unsaved local edits"
+    },
+    {
+      "name": "flow2-one-click-fix",
+      "passed": true,
+      "detail": "rev=4, autoFixRound=2"
+    },
+    {
+      "name": "flow2-locked-anchor",
+      "passed": true,
+      "detail": "锁定锚点：escalation-2rounds-demo · bullets[2] · rev 4"
+    },
+    {
+      "name": "flow2-structured-prompt",
+      "passed": true,
+      "detail": "Structured prompt sent to session"
+    },
+    {
+      "name": "flow2b-compliance-tab",
+      "passed": true,
+      "detail": "Compliance tab rendered, quick check & L2 subjective trigger verified, axe severe=0"
+    },
+    {
+      "name": "flow3-rollback",
+      "passed": true,
+      "detail": "Rolled back to rev=6"
+    },
+    {
+      "name": "flow4-outbound-handoff",
+      "passed": true,
+      "detail": "Outbound v1 payload received by Visual Workbench"
+    },
+    {
+      "name": "flow4-colored-pixel-blocker",
+      "passed": true,
+      "detail": "Colored status: 像素快检阻塞（1 项问题）"
+    },
+    {
+      "name": "flow4-white-pixel-pass",
+      "passed": true,
+      "detail": "White status: 像素快检通过（1200×1200px，白底占比 100%）"
+    },
+    {
+      "name": "flow4-bound-to-disk",
+      "passed": true,
+      "detail": "ecom/fixtures/images/main-white-1200.png"
+    },
+    {
+      "name": "axe-a11y",
+      "passed": true,
+      "detail": "violations=0 ()"
+    },
+    {
+      "name": "flow4-l0-fallback",
+      "passed": true,
+      "detail": "L0 fallback notice rendered when Visual Workbench is absent"
+    },
+    {
+      "name": "zero-console-errors",
+      "passed": true,
+      "detail": "consoleErrors=[]"
+    },
+    {
+      "name": "zero-page-errors",
+      "passed": true,
+      "detail": "pageErrors=[]"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "01-desktop-light-zh-editor.png",
+      "path": "ecom/samples/workbench-verification/screenshots/01-desktop-light-zh-editor.png"
+    },
+    {
+      "name": "02-compliance-blocker-anchored.png",
+      "path": "ecom/samples/workbench-verification/screenshots/02-compliance-blocker-anchored.png"
+    },
+    {
+      "name": "03-agent-directive-inline-diff.png",
+      "path": "ecom/samples/workbench-verification/screenshots/03-agent-directive-inline-diff.png"
+    },
+    {
+      "name": "02b-compliance-tab.png",
+      "path": "ecom/samples/workbench-verification/screenshots/02b-compliance-tab.png"
+    },
+    {
+      "name": "04-pdp-preview-mobile.png",
+      "path": "ecom/samples/workbench-verification/screenshots/04-pdp-preview-mobile.png"
+    },
+    {
+      "name": "05-revision-history-timeline.png",
+      "path": "ecom/samples/workbench-verification/screenshots/05-revision-history-timeline.png"
+    },
+    {
+      "name": "06-visual-workbench-handoff.png",
+      "path": "ecom/samples/workbench-verification/screenshots/06-visual-workbench-handoff.png"
+    },
+    {
+      "name": "07-handoff-return-colored-blocked.png",
+      "path": "ecom/samples/workbench-verification/screenshots/07-handoff-return-colored-blocked.png"
+    },
+    {
+      "name": "08-handoff-bound-white-pass.png",
+      "path": "ecom/samples/workbench-verification/screenshots/08-handoff-bound-white-pass.png"
+    },
+    {
+      "name": "09-desktop-dark-zh.png",
+      "path": "ecom/samples/workbench-verification/screenshots/09-desktop-dark-zh.png"
+    },
+    {
+      "name": "10-desktop-light-en.png",
+      "path": "ecom/samples/workbench-verification/screenshots/10-desktop-light-en.png"
+    },
+    {
+      "name": "11-mobile-390-zh.png",
+      "path": "ecom/samples/workbench-verification/screenshots/11-mobile-390-zh.png"
+    },
+    {
+      "name": "12-l0-fallback-notice.png",
+      "path": "ecom/samples/workbench-verification/screenshots/12-l0-fallback-notice.png"
+    }
+  ],
+  "gifs": [
+    {
+      "path": "ecom/samples/workbench-verification/flow1-direct-edit-and-rules.gif",
+      "frameCount": 5,
+      "bytes": 401891
+    },
+    {
+      "path": "ecom/samples/workbench-verification/flow2-compliance-and-agent-assign.gif",
+      "frameCount": 5,
+      "bytes": 410040
+    },
+    {
+      "path": "ecom/samples/workbench-verification/flow3-pdp-preview-and-rollback.gif",
+      "frameCount": 4,
+      "bytes": 407620
+    },
+    {
+      "path": "ecom/samples/workbench-verification/flow4-visual-workbench-handoff.gif",
+      "frameCount": 6,
+      "bytes": 540897
+    }
+  ]
+}

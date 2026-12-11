@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "name": "deliverables-ui",
+  "entry": "packages/package-manager/bundled-plugins/deliverables-ui/src/client-entry.mjs",
+  "esbuildVersion": "0.28.2",
+  "inputHash": "sha256-d16bf19495ef7f09aede131b6254fc88956c6b6a46d3d4baf74310a136913361",
+  "inputs": [
+    "packages/package-manager/bundled-plugins/deliverables-ui/src/client-entry.mjs"
+  ],
+  "bytes": 11586,
+  "files": {
+    "src/client.js": "sha256-0b55733daf8d2e067ca2013a66313ee673d303a52abe4961b82f642eb06fa255",
+    "NOTICE": "sha256-a5382a109b12fc82e658fd0905e27558198c1324989f5a02922bea177465338c"
+  }
+}

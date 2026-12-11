@@ -1,0 +1,377 @@
+{
+  "name": "@local/canvas-studio",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.10"
+  },
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "lib",
+    "client",
+    "skills",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build:client": "node ./scripts/build-client.mjs"
+  },
+  "devDependencies": {
+    "@xyflow/react": "^12.6.0"
+  },
+  "agnes": {
+    "provides": [
+      "tool",
+      "skills",
+      "service",
+      "ui"
+    ],
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "id": "ext:local/canvas-studio/main",
+        "runtime": "in-process",
+        "inject": [
+          "tools",
+          "skills",
+          "services",
+          "self"
+        ],
+        "optionalInject": [
+          "skills",
+          "services",
+          "self"
+        ],
+        "services": [
+          "canvas.list",
+          "canvas.read",
+          "canvas.create",
+          "canvas.save",
+          "canvas.delete",
+          "canvas.import",
+          "canvas.asset"
+        ],
+        "capabilities": {
+          "tools": {
+            "prefix": "canvas_",
+            "names": [
+              "canvas_list",
+              "canvas_get",
+              "canvas_upsert_items",
+              "canvas_remove_items",
+              "canvas_import_workspace"
+            ]
+          },
+          "resources": [
+            "skill"
+          ],
+          "ui": true,
+          "filesystem": {
+            "read": [
+              ".agh/canvases/**",
+              "ecom/**",
+              "generated-images/**"
+            ],
+            "write": [
+              ".agh/canvases/**"
+            ]
+          },
+          "services": [
+            {
+              "name": "canvas.list",
+              "kind": "query",
+              "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              "outputSchema": {},
+              "timeoutMs": 10000,
+              "maxResultBytes": 524288
+            },
+            {
+              "name": "canvas.read",
+              "kind": "query",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "canvasId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                },
+                "required": [
+                  "canvasId"
+                ],
+                "additionalProperties": false
+              },
+              "outputSchema": {},
+              "timeoutMs": 15000,
+              "maxResultBytes": 1048576
+            },
+            {
+              "name": "canvas.create",
+              "kind": "effect",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "canvasId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "importDraftId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "importGeneratedImages": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "outputSchema": {},
+              "timeoutMs": 15000,
+              "maxResultBytes": 1048576,
+              "effectPolicy": {
+                "isDestructive": false,
+                "isOpenWorld": false,
+                "replay": "idempotent",
+                "requiresApproval": "never",
+                "approvalScopes": []
+              }
+            },
+            {
+              "name": "canvas.save",
+              "kind": "effect",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "canvasId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "viewport": {
+                    "type": "object",
+                    "properties": {
+                      "x": { "type": "number" },
+                      "y": { "type": "number" },
+                      "zoom": { "type": "number" }
+                    },
+                    "additionalProperties": false
+                  },
+                  "items": {
+                    "type": "array",
+                    "maxItems": 200,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "edges": {
+                    "type": "array",
+                    "maxItems": 400,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                },
+                "required": [
+                  "canvasId"
+                ],
+                "additionalProperties": false
+              },
+              "outputSchema": {},
+              "timeoutMs": 15000,
+              "maxResultBytes": 1048576,
+              "effectPolicy": {
+                "isDestructive": false,
+                "isOpenWorld": false,
+                "replay": "idempotent",
+                "requiresApproval": "never",
+                "approvalScopes": []
+              }
+            },
+            {
+              "name": "canvas.delete",
+              "kind": "effect",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "canvasId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                },
+                "required": [
+                  "canvasId"
+                ],
+                "additionalProperties": false
+              },
+              "outputSchema": {},
+              "timeoutMs": 10000,
+              "maxResultBytes": 65536,
+              "effectPolicy": {
+                "isDestructive": true,
+                "isOpenWorld": false,
+                "replay": "idempotent",
+                "requiresApproval": "destructive",
+                "approvalScopes": []
+              }
+            },
+            {
+              "name": "canvas.import",
+              "kind": "effect",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "canvasId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "draftId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "paths": {
+                    "type": "array",
+                    "maxItems": 24,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512
+                    }
+                  },
+                  "upload": {
+                    "type": "object",
+                    "properties": {
+                      "fileName": { "type": "string", "minLength": 1, "maxLength": 160 },
+                      "mimeType": { "type": "string", "minLength": 1, "maxLength": 64 },
+                      "base64": { "type": "string", "minLength": 1, "maxLength": 8388608 },
+                      "x": { "type": "number" },
+                      "y": { "type": "number" }
+                    },
+                    "required": ["fileName", "mimeType", "base64"],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "canvasId"
+                ],
+                "additionalProperties": false
+              },
+              "outputSchema": {},
+              "timeoutMs": 15000,
+              "maxResultBytes": 1048576,
+              "effectPolicy": {
+                "isDestructive": false,
+                "isOpenWorld": false,
+                "replay": "idempotent",
+                "requiresApproval": "never",
+                "approvalScopes": []
+              }
+            },
+            {
+              "name": "canvas.asset",
+              "kind": "query",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "chunkBytes": {
+                    "type": "integer",
+                    "minimum": 16384,
+                    "maximum": 552960
+                  }
+                },
+                "required": [
+                  "path"
+                ],
+                "additionalProperties": false
+              },
+              "outputSchema": {},
+              "timeoutMs": 15000,
+              "maxResultBytes": 1048576
+            }
+          ]
+        },
+        "metadata": {
+          "displayName": "Canvas Studio",
+          "summary": "Stitch-style infinite artboard workspace powered by React Flow for visual assets, HTML previews, Listing cards, and AI image iterations.",
+          "description": "Independent pluggable infinite canvas workspace: arrange images, sandboxed HTML previews (e.g. Amazon PDP), notes, and groups spatially; track image-to-image lineage; select artboards to prompt the Agent directly.",
+          "locales": {
+            "zh-CN": {
+              "displayName": "创意画布",
+              "summary": "基于 React Flow 的 Stitch 风格无限画板空间，统一编排图片、HTML 预览、文案卡片与 AI 生图迭代。",
+              "description": "可插拔的独立无限画布空间：支持图片、HTML 预览（如亚马逊 PDP）、笔记卡片与分组框自由排版，记录图生图衍生关系，框选画板即可直接对话驱动 Agent 生成与改版。"
+            }
+          }
+        }
+      }
+    ],
+    "clientDescriptors": [
+      {
+        "rowId": "ext:local/canvas-studio/main",
+        "path": "./client/agnes.client.json"
+      }
+    ],
+    "hostProvidedExternals": {
+      "@agnes/plugin-runtime": "0.0.0",
+      "@agnes/extension-api": "^5.0.0",
+      "@sinclair/typebox": "0.34.33",
+      "@agnes/protocol": "0.0.0"
+    },
+    "application": {
+      "id": "canvas-studio-app",
+      "brand": {
+        "name": {
+          "en": "Agnes Studio",
+          "zh-CN": "Agnes 创意工作台"
+        },
+        "title": {
+          "en": "Agnes Canvas Studio",
+          "zh-CN": "Agnes 创意画布"
+        }
+      },
+      "presentation": {
+        "navigation": {
+          "entries": [
+            "@local/canvas-studio#canvas-studio"
+          ]
+        }
+      }
+    }
+  }
+}

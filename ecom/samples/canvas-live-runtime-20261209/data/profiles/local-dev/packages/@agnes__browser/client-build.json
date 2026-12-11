@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "name": "browser",
+  "entry": "packages/package-manager/bundled-plugins/browser/src/browser.tsx",
+  "esbuildVersion": "0.28.2",
+  "inputHash": "sha256-140edaf06b1413230a43cc6bbf0c01a5b44ee72927c083b294611a09b143006e",
+  "inputs": [
+    "packages/package-manager/bundled-plugins/browser/src/browser-address.ts",
+    "packages/package-manager/bundled-plugins/browser/src/browser-audio.ts",
+    "packages/package-manager/bundled-plugins/browser/src/browser-client.ts",
+    "packages/package-manager/bundled-plugins/browser/src/browser-interaction.ts",
+    "packages/package-manager/bundled-plugins/browser/src/browser-locales.ts",
+    "packages/package-manager/bundled-plugins/browser/src/browser-screen.tsx",
+    "packages/package-manager/bundled-plugins/browser/src/browser.tsx",
+    "packages/package-manager/bundled-plugins/browser/src/file-types.json"
+  ],
+  "bytes": 41046,
+  "files": {
+    "src/client.js": "sha256-8cdf2a729fc75175cad9ce34547886faf3075c56efdc1fa200bc4ac2e170e26b",
+    "NOTICE": "sha256-a5382a109b12fc82e658fd0905e27558198c1324989f5a02922bea177465338c"
+  }
+}

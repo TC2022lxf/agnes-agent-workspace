@@ -1,0 +1,25 @@
+{
+  "node": "v24.20.0",
+  "execPath": "C:\\Users\\xulin\\AppData\\Local\\mise\\installs\\node\\24.20.0\\node.exe",
+  "machine": {
+    "systemPowerShell": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "passwordStorePwshAlias": "C:\\Users\\xulin\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe"
+  },
+  "legs": [
+    {
+      "label": "AGNES_POWERSHELL=5.1",
+      "ready": true,
+      "elapsedMs": 31323,
+      "exitCode": null,
+      "diagnostics": []
+    },
+    {
+      "label": "AGNES_POWERSHELL unset",
+      "ready": true,
+      "elapsedMs": 44537,
+      "exitCode": null,
+      "diagnostics": []
+    }
+  ],
+  "conclusion": "本机自动探测可用；无需设置 AGNES_POWERSHELL。"
+}

@@ -5,10 +5,12 @@ import { fileURLToPath } from 'node:url'
 import { createPluginTestHost } from '@agnes/host/author-testkit'
 import { main as complianceMain } from '../../.agh/plugins/amazon-compliance/index.mjs'
 import { main as listingMain } from '../../.agh/plugins/amazon-listing/index.mjs'
+import { main as collectorMain } from '../../.agh/plugins/ecom-collector/index.mjs'
 import { main as intelMain } from '../../.agh/plugins/ecom-intel/index.mjs'
 
 export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 export const INTEL_DIR = join(REPO_ROOT, '.agh/plugins/ecom-intel')
+export const COLLECTOR_DIR = join(REPO_ROOT, '.agh/plugins/ecom-collector')
 export const LISTING_DIR = join(REPO_ROOT, '.agh/plugins/amazon-listing')
 export const COMPLIANCE_DIR = join(REPO_ROOT, '.agh/plugins/amazon-compliance')
 
@@ -143,6 +145,11 @@ export async function mountEcomSuite(options = {}) {
     packageDir: INTEL_DIR,
     context,
   })
+  const collectorHost = await createPluginTestHost(collectorMain, {
+    packageDir: COLLECTOR_DIR,
+    services: { skills: skillService },
+    context,
+  })
   const listingHost = await createPluginTestHost(listingMain, {
     packageDir: LISTING_DIR,
     services: { skills: skillService },
@@ -150,11 +157,13 @@ export async function mountEcomSuite(options = {}) {
   })
   const complianceHost = await createPluginTestHost(complianceMain, {
     packageDir: COMPLIANCE_DIR,
+    services: { skills: skillService },
     context,
   })
 
   async function invoke(name, args, signal) {
     if (intelHost.tools.has(name)) return intelHost.invoke(name, args, signal)
+    if (collectorHost.tools.has(name)) return collectorHost.invoke(name, args, signal)
     if (listingHost.tools.has(name)) return listingHost.invoke(name, args, signal)
     if (complianceHost.tools.has(name)) return complianceHost.invoke(name, args, signal)
     throw new Error(`Unknown tool: ${name}`)
@@ -165,11 +174,17 @@ export async function mountEcomSuite(options = {}) {
     fs: ws.fs,
     registeredSkills,
     intelHost,
+    collectorHost,
     listingHost,
     complianceHost,
     invoke,
     async dispose() {
-      await Promise.all([intelHost.dispose(), listingHost.dispose(), complianceHost.dispose()])
+      await Promise.all([
+        intelHost.dispose(),
+        collectorHost.dispose(),
+        listingHost.dispose(),
+        complianceHost.dispose(),
+      ])
       if (!options.workspace && !options.keepWorkspace) {
         await ws.cleanup()
       }

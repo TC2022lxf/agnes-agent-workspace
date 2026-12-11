@@ -1,0 +1,71 @@
+{
+  "gifs": [
+    {
+      "output": "D:\\agnes-agent-workspace\\ecom\\samples\\old-instance-verification-20261210\\images-host-workflow.gif",
+      "maxWidth": 1120,
+      "frames": [
+        {
+          "path": "D:\\agnes-agent-workspace\\ecom\\samples\\old-instance-verification-20261210\\frames\\images-01.png",
+          "caption": "Session A - Canvas Studio in the Agnes workbench",
+          "durationMs": 1200
+        },
+        {
+          "path": "D:\\agnes-agent-workspace\\ecom\\samples\\old-instance-verification-20261210\\frames\\images-02.png",
+          "caption": "Two real product images with loaded thumbnails",
+          "durationMs": 1200
+        },
+        {
+          "path": "D:\\agnes-agent-workspace\\ecom\\samples\\old-instance-verification-20261210\\frames\\images-03.png",
+          "caption": "Inspect selected image and its original dimensions",
+          "durationMs": 1200
+        },
+        {
+          "path": "D:\\agnes-agent-workspace\\ecom\\samples\\old-instance-verification-20261210\\frames\\images-04.png",
+          "caption": "Immersive canvas fills the real workbench",
+          "durationMs": 1200
+        },
+        {
+          "path": "D:\\agnes-agent-workspace\\ecom\\samples\\old-instance-verification-20261210\\frames\\images-05.png",
+          "caption": "Open full-resolution original",
+          "durationMs": 1800
+        },
+        {
+          "path": "D:\\agnes-agent-workspace\\ecom\\samples\\old-instance-verification-20261210\\frames\\images-06.png",
+          "caption": "Original download verified byte for byte",
+          "durationMs": 1200
+        }
+      ]
+    },
+    {
+      "output": "D:\\agnes-agent-workspace\\ecom\\samples\\old-instance-verification-20261210\\listing-host-workflow.gif",
+      "maxWidth": 1120,
+      "frames": [
+        {
+          "path": "D:\\agnes-agent-workspace\\ecom\\samples\\old-instance-verification-20261210\\frames\\listing-01.png",
+          "caption": "Session B - select the real PeakStride Listing draft",
+          "durationMs": 1200
+        },
+        {
+          "path": "D:\\agnes-agent-workspace\\ecom\\samples\\old-instance-verification-20261210\\frames\\listing-02.png",
+          "caption": "Imported Listing HTML preview and copy cards",
+          "durationMs": 1200
+        },
+        {
+          "path": "D:\\agnes-agent-workspace\\ecom\\samples\\old-instance-verification-20261210\\frames\\listing-03.png",
+          "caption": "Import the real Markdown draft as an editable note",
+          "durationMs": 1200
+        },
+        {
+          "path": "D:\\agnes-agent-workspace\\ecom\\samples\\old-instance-verification-20261210\\frames\\listing-04.png",
+          "caption": "Listing HTML, Markdown and an image on one canvas",
+          "durationMs": 1200
+        },
+        {
+          "path": "D:\\agnes-agent-workspace\\ecom\\samples\\old-instance-verification-20261210\\frames\\listing-05.png",
+          "caption": "Reload confirms the Listing assets were saved",
+          "durationMs": 1800
+        }
+      ]
+    }
+  ]
+}

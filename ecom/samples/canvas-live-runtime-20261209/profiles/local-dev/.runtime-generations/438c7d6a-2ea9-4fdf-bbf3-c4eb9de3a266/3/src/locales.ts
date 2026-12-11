@@ -1,0 +1,61 @@
+const messages: Record<string, [string, string]> = {
+  title: ['Design View', '设计视图'],
+  noSession: ['Open a conversation first.', '请先打开或进入会话。'],
+  emptyTitle: ['Design View', '设计视图'],
+  emptyDescription: [
+    'Generate or receive an image in the conversation, or click "Edit" on an image to start annotating.',
+    '在对话中生成或上传图片，或点击图片右上角「编辑」即可在此标注并修改。',
+  ],
+  modeLabel: ['Annotation tool', '标注方式'],
+  modePin: ['Pin marker', '落点标记'],
+  modeBox: ['Box region', '框选区域'],
+  undo: ['Undo last mark', '撤销上个标记'],
+  clear: ['Clear all marks', '清空全部标记'],
+  compare: ['Compare versions', '版本对比'],
+  compareActive: ['Back to canvas', '返回画布'],
+  compareBefore: ['Compare target', '对比图'],
+  compareCurrent: ['Editing target', '当前编辑图'],
+  stageHintPin: [
+    'Click on the image to place a numbered pin (1, 2).',
+    '点击图片任意位置放置编号图钉（1、2）。',
+  ],
+  stageHintBox: ['Drag on the image to draw a rectangular region box.', '在图片上拖拽以框选需要修改的区域。'],
+  hintPinShort: ['Click canvas to place pin', '点击画面落点标记'],
+  hintBoxShort: ['Drag canvas to select region', '拖拽画面框选区域'],
+  hintCompareShort: ['Comparing · pick thumbnail above', '对比模式 · 点上方缩略图切换'],
+  marksHeading: ['Annotations', '标注指令'],
+  markNotePlaceholder: ['Describe the change for this spot…', '描述此处的修改要求…'],
+  overallLabel: ['Additional notes (optional)', '整体补充说明（可选）'],
+  overallPlaceholder: [
+    'Overall style, lighting, or details to adjust…',
+    '补充整体风格、光线或无需定位的改动说明…',
+  ],
+  composerPlaceholder: [
+    'Describe your edit, or click the image to mark…',
+    '描述想要的修改，或直接点击画面标点…',
+  ],
+  addReference: ['Add reference image', '添加参考图'],
+  referencesHeading: ['Reference images (optional)', '参考图（可选）'],
+  addUpload: ['Upload image', '上传参考图'],
+  addFromSession: ['From session', '从会话选用'],
+  removeMark: ['Remove mark', '删除标记'],
+  removeReference: ['Remove reference', '移除参考图'],
+  dismiss: ['Dismiss', '关闭'],
+  send: ['Send edit', '发送修改'],
+  sending: ['Sending…', '发送中…'],
+  sentNotice: [
+    'Edit request sent to the main agent. Watch the conversation for the updated image.',
+    '已将标注修改请求发送给主 Agent，请在对话流中查看新版本结果。',
+  ],
+  sessionStrip: ['Session images', '当前会话图片'],
+  loadingImage: ['Loading image preview…', '正在加载图片预览…'],
+  needInstruction: [
+    'Add at least one annotation note, overall note, or reference image before sending.',
+    '请至少填写一条标注说明、整体补充说明，或附加一张参考图后再发送。',
+  ],
+}
+
+export const designViewCatalog = {
+  en: Object.fromEntries(Object.entries(messages).map(([k, [en]]) => [`design-view.${k}`, en])),
+  'zh-CN': Object.fromEntries(Object.entries(messages).map(([k, [, zh]]) => [`design-view.${k}`, zh])),
+}

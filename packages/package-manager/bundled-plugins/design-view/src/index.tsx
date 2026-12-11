@@ -1,16 +1,8 @@
 import { type ClientContext, type DeliverableRecord, DeliverablesStore } from '@agnes/web-client'
-import {
-  Button,
-  EmptyState,
-  Icon,
-  IconButton,
-  Segmented,
-  SettingsInput,
-  SettingsTextArea,
-  StatusMessage,
-} from '@agnes/web-ui'
+import { Button, EmptyState, Icon, IconButton } from '@agnes/web-ui'
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { CanvasStage } from './canvas-stage.js'
+import { DesignComposer, useSessionImagePreview } from './composer.js'
 import { designViewCatalog } from './locales.js'
 import {
   compileDesignEditPrompt,
@@ -19,6 +11,7 @@ import {
   type DesignImageItem,
   type DesignReferenceImage,
   encodeUploadedImage,
+  extractMarkCropBlobUrl,
   readCanvasThemeColors,
 } from './prompt-compiler.js'
 
@@ -52,45 +45,6 @@ function toDesignImages(files: readonly DeliverableRecord[]): DesignImageItem[] 
   return out
 }
 
-function useSessionImagePreview(
-  ctx: ClientContext,
-  item: { readonly laneId: string; readonly artifact: DesignImageItem['artifact'] } | undefined,
-): { readonly url: string | undefined; readonly error: string | undefined } {
-  const [url, setUrl] = useState<string | undefined>()
-  const [error, setError] = useState<string | undefined>()
-  const sha = item?.artifact.sha256
-  const size = item?.artifact.size
-  const mime = item?.artifact.mime
-  const laneId = item?.laneId
-
-  useEffect(() => {
-    let active = true
-    let releaseFn: (() => void) | undefined
-    setUrl(undefined)
-    setError(undefined)
-    if (!sha || size === undefined || !mime) return undefined
-    void ctx.resources.images
-      .load({ laneId: laneId || 'main', artifact: { sha256: sha, size, mime } })
-      .then((res) => {
-        if (!active) {
-          res.release()
-          return
-        }
-        releaseFn = res.release
-        setUrl(res.url)
-      })
-      .catch((err: unknown) => {
-        if (active) setError(err instanceof Error ? err.message : String(err))
-      })
-    return () => {
-      active = false
-      releaseFn?.()
-    }
-  }, [ctx.resources.images, sha, size, mime, laneId])
-
-  return { url, error }
-}
-
 function SessionThumb({
   ctx,
   item,
@@ -106,7 +60,7 @@ function SessionThumb({
   return (
     <Button
       size="small"
-      type={selected ? 'primary' : 'default'}
+      appearance="ghost"
       className="agnes-dv-thumb-btn"
       data-selected={selected ? 'true' : 'false'}
       data-testid="design-view-thumb"
@@ -120,6 +74,37 @@ function SessionThumb({
         <span className="agnes-dv-thumb-fallback">{item.name}</span>
       )}
     </Button>
+  )
+}
+
+function ReferenceTile({
+  ctx,
+  refItem,
+  sessionItem,
+  badgeLabel,
+  removeLabel,
+  onRemove,
+}: {
+  readonly ctx: ClientContext
+  readonly refItem: DesignReferenceImage
+  readonly sessionItem?: DesignImageItem | undefined
+  readonly badgeLabel: string
+  readonly removeLabel: string
+  readonly onRemove: () => void
+}) {
+  const { url: sessionUrl } = useSessionImagePreview(ctx, refItem.previewUrl ? undefined : sessionItem)
+  const previewSrc = refItem.previewUrl || sessionUrl
+
+  return (
+    <div className="agnes-dv-ref-tile" data-testid="design-view-ref-chip" title={refItem.name}>
+      {previewSrc ? (
+        <img src={previewSrc} alt={refItem.name} className="agnes-dv-ref-tile-img" />
+      ) : (
+        <span className="agnes-dv-ref-tile-fallback">{refItem.name}</span>
+      )}
+      <span className="agnes-dv-ref-tile-badge">{badgeLabel}</span>
+      <IconButton name="x" label={removeLabel} className="agnes-dv-ref-tile-remove" onClick={onRemove} />
+    </div>
   )
 }
 
@@ -161,7 +146,6 @@ export function apply(ctx: ClientContext) {
     const [activeMarkId, setActiveMarkId] = useState<number | undefined>()
     const [overallNote, setOverallNote] = useState('')
     const [references, setReferences] = useState<readonly DesignReferenceImage[]>([])
-    const [showSessionPicker, setShowSessionPicker] = useState(false)
     const [compareMode, setCompareMode] = useState(false)
     const [compareSha, setCompareSha] = useState<string | undefined>()
     const [sending, setSending] = useState(false)
@@ -170,6 +154,27 @@ export function apply(ctx: ClientContext) {
     const stageImageRef = useRef<HTMLImageElement | null>(null)
     const fileInputRef = useRef<HTMLInputElement | null>(null)
     const lastSelectionTs = useRef<number | undefined>()
+    const ownedBlobUrlsRef = useRef<Set<string>>(new Set())
+
+    const trackBlobUrl = useCallback((url?: string): string | undefined => {
+      if (url?.startsWith('blob:')) ownedBlobUrlsRef.current.add(url)
+      return url
+    }, [])
+
+    const revokeBlobUrl = useCallback((url?: string): void => {
+      if (url && ownedBlobUrlsRef.current.has(url)) {
+        URL.revokeObjectURL(url)
+        ownedBlobUrlsRef.current.delete(url)
+      }
+    }, [])
+
+    useEffect(() => {
+      const urls = ownedBlobUrlsRef.current
+      return () => {
+        for (const u of urls) URL.revokeObjectURL(u)
+        urls.clear()
+      }
+    }, [])
 
     // Honor incoming navigation selection from chat's "Edit" button.
     useEffect(() => {
@@ -238,7 +243,15 @@ export function apply(ctx: ClientContext) {
 
     const addPin = (x: number, y: number) => {
       const id = nextMarkId
-      setAnnotations((prev) => [...prev, { id, kind: 'pin', x, y, note: '' }])
+      const cropUrl = trackBlobUrl(
+        stageImageRef.current
+          ? extractMarkCropBlobUrl(stageImageRef.current, { kind: 'pin', x, y })
+          : undefined,
+      )
+      setAnnotations((prev) => [
+        ...prev,
+        { id, kind: 'pin', x, y, note: '', ...(cropUrl ? { cropUrl } : {}) },
+      ])
       setActiveMarkId(id)
       setNotice(undefined)
       setError(undefined)
@@ -246,7 +259,15 @@ export function apply(ctx: ClientContext) {
 
     const addBox = (x: number, y: number, w: number, h: number) => {
       const id = nextMarkId
-      setAnnotations((prev) => [...prev, { id, kind: 'box', x, y, w, h, note: '' }])
+      const cropUrl = trackBlobUrl(
+        stageImageRef.current
+          ? extractMarkCropBlobUrl(stageImageRef.current, { kind: 'box', x, y, w, h })
+          : undefined,
+      )
+      setAnnotations((prev) => [
+        ...prev,
+        { id, kind: 'box', x, y, w, h, note: '', ...(cropUrl ? { cropUrl } : {}) },
+      ])
       setActiveMarkId(id)
       setNotice(undefined)
       setError(undefined)
@@ -258,6 +279,7 @@ export function apply(ctx: ClientContext) {
       if (!file) return
       try {
         const encoded = await encodeUploadedImage(file)
+        const previewUrl = trackBlobUrl(encoded.previewUrl)
         setReferences((prev) => [
           ...prev,
           {
@@ -266,7 +288,7 @@ export function apply(ctx: ClientContext) {
             name: file.name,
             mimeType: encoded.mimeType,
             base64: encoded.base64,
-            previewUrl: encoded.previewUrl,
+            ...(previewUrl ? { previewUrl } : {}),
           },
         ])
         setError(undefined)
@@ -275,13 +297,34 @@ export function apply(ctx: ClientContext) {
       }
     }
 
+    const addSessionReference = (item: DesignImageItem) => {
+      setReferences((prev) =>
+        prev.some((r) => r.artifactSha256 === item.artifact.sha256)
+          ? prev
+          : [
+              ...prev,
+              {
+                id: `sess:${item.artifact.sha256}`,
+                source: 'session',
+                name: item.name,
+                ...(item.savedPath ? { savedPath: item.savedPath } : {}),
+                mimeType: item.artifact.mime,
+                artifactSha256: item.artifact.sha256,
+              },
+            ],
+      )
+      setNotice(undefined)
+      setError(undefined)
+    }
+
+    const canSend =
+      annotations.some((item) => item.note.trim().length > 0) ||
+      overallNote.trim().length > 0 ||
+      references.length > 0
+
     const handleSend = async () => {
       if (!activeImage || sending) return
-      const hasNotes =
-        annotations.some((item) => item.note.trim().length > 0) ||
-        overallNote.trim().length > 0 ||
-        references.length > 0
-      if (!hasNotes) {
+      if (!canSend) {
         setError(t('needInstruction'))
         return
       }
@@ -303,6 +346,8 @@ export function apply(ctx: ClientContext) {
           locale,
         })
         await ctx.session.commands.prompt(blocks)
+        for (const mark of annotations) revokeBlobUrl(mark.cropUrl)
+        for (const ref of references) revokeBlobUrl(ref.previewUrl)
         setAnnotations([])
         setActiveMarkId(undefined)
         setOverallNote('')
@@ -327,56 +372,70 @@ export function apply(ctx: ClientContext) {
       )
     }
 
+    const statusMessage = error || previewError || notice
+    const statusTone = error || previewError ? 'error' : 'notice'
+    const shortHint = compareMode
+      ? t('hintCompareShort')
+      : mode === 'pin'
+        ? t('hintPinShort')
+        : t('hintBoxShort')
+
     return (
       <section className="agnes-dv-panel" data-testid="design-view-panel" aria-label={t('title')}>
-        <header className="agnes-dv-toolbar">
-          <Segmented
-            label={t('modeLabel')}
-            value={mode}
-            onChange={(value) => setMode(value)}
-            options={[
-              { value: 'pin', label: t('modePin'), testId: 'design-view-mode-pin' },
-              { value: 'box', label: t('modeBox'), testId: 'design-view-mode-box' },
-            ]}
-          />
-          <div className="agnes-dv-toolbar-actions">
-            <Button
-              size="small"
-              disabled={annotations.length === 0 || sending}
-              data-testid="design-view-undo"
-              onClick={() => setAnnotations((prev) => prev.slice(0, -1))}
-            >
-              {t('undo')}
-            </Button>
-            <Button
-              size="small"
-              disabled={annotations.length === 0 || sending}
-              data-testid="design-view-clear"
-              onClick={() => {
-                setAnnotations([])
-                setActiveMarkId(undefined)
-              }}
-            >
-              {t('clear')}
-            </Button>
-            {otherImages.length > 0 ? (
-              <Button
-                size="small"
-                type={compareMode ? 'primary' : 'default'}
-                data-testid="design-view-compare"
-                onClick={() => setCompareMode((prev) => !prev)}
-              >
-                {compareMode ? t('compareActive') : t('compare')}
-              </Button>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          hidden
+          onChange={(event) => void handleUploadRef(event)}
+        />
+
+        {images.length > 1 || statusMessage ? (
+          <div className="agnes-dv-top-overlay">
+            {images.length > 1 ? (
+              <nav className="agnes-dv-strip-dock" aria-label={t('sessionStrip')}>
+                {images.map((item) => (
+                  <SessionThumb
+                    key={item.artifact.sha256}
+                    ctx={ctx}
+                    item={item}
+                    selected={item.artifact.sha256 === activeImage.artifact.sha256}
+                    onSelect={() => {
+                      if (compareMode && item.artifact.sha256 !== activeImage.artifact.sha256) {
+                        setCompareSha(item.artifact.sha256)
+                      } else {
+                        for (const mark of annotations) revokeBlobUrl(mark.cropUrl)
+                        setActiveSha(item.artifact.sha256)
+                        setAnnotations([])
+                        setActiveMarkId(undefined)
+                        setNotice(undefined)
+                      }
+                    }}
+                  />
+                ))}
+              </nav>
+            ) : null}
+
+            {statusMessage ? (
+              <div className="agnes-dv-toast" data-tone={statusTone} role="status">
+                <span className="agnes-dv-toast-text">{statusMessage}</span>
+                {error || notice ? (
+                  <IconButton
+                    name="x"
+                    label={t('dismiss')}
+                    className="agnes-dv-toast-close"
+                    onClick={() => {
+                      setError(undefined)
+                      setNotice(undefined)
+                    }}
+                  />
+                ) : null}
+              </div>
             ) : null}
           </div>
-        </header>
+        ) : null}
 
-        <div className="agnes-dv-scroll">
-          {error ? <StatusMessage kind="error">{error}</StatusMessage> : null}
-          {previewError ? <StatusMessage kind="error">{previewError}</StatusMessage> : null}
-          {notice ? <StatusMessage kind="notice">{notice}</StatusMessage> : null}
-
+        <div className="agnes-dv-stage-area">
           {compareMode && compareImage ? (
             <div className="agnes-dv-compare" data-testid="design-view-compare-pane">
               <div className="agnes-dv-compare-col">
@@ -419,166 +478,127 @@ export function apply(ctx: ClientContext) {
             <p className="agnes-dv-hint">{t('loadingImage')}</p>
           )}
 
-          {annotations.length > 0 ? (
-            <div className="agnes-dv-section">
-              <h4 className="agnes-dv-heading">{t('marksHeading')}</h4>
-              <ul className="agnes-dv-marks-list">
-                {annotations.map((mark) => (
-                  <li
-                    key={mark.id}
-                    className="agnes-dv-mark-row"
-                    data-active={activeMarkId === mark.id ? 'true' : 'false'}
-                    data-testid="design-view-mark-row"
-                  >
-                    <span className="agnes-dv-mark-badge">{`#${mark.id}`}</span>
-                    <SettingsInput
-                      value={mark.note}
-                      placeholder={t('markNotePlaceholder')}
-                      data-testid={`design-view-mark-input-${mark.id}`}
-                      onFocus={() => setActiveMarkId(mark.id)}
-                      onChange={(event) => {
-                        const value = event.target.value
-                        setAnnotations((prev) =>
-                          prev.map((item) => (item.id === mark.id ? { ...item, note: value } : item)),
-                        )
-                      }}
-                    />
-                    <IconButton
-                      name="x"
-                      label={t('removeMark')}
-                      onClick={() => setAnnotations((prev) => prev.filter((item) => item.id !== mark.id))}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-
-          <div className="agnes-dv-section">
-            <h4 className="agnes-dv-heading">{t('overallLabel')}</h4>
-            <SettingsTextArea
-              rows={2}
-              value={overallNote}
-              placeholder={t('overallPlaceholder')}
-              data-testid="design-view-overall-note"
-              onChange={(event) => setOverallNote(event.target.value)}
-            />
-          </div>
-
-          <div className="agnes-dv-section">
-            <div className="agnes-dv-ref-head">
-              <h4 className="agnes-dv-heading">{t('referencesHeading')}</h4>
-              <div className="agnes-dv-ref-actions">
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/png,image/jpeg,image/webp"
-                  hidden
-                  onChange={(event) => void handleUploadRef(event)}
-                />
-                <Button
-                  size="small"
-                  disabled={sending}
-                  data-testid="design-view-ref-upload"
-                  onClick={() => fileInputRef.current?.click()}
-                >
-                  {t('addUpload')}
-                </Button>
-                {otherImages.length > 0 ? (
-                  <Button
-                    size="small"
-                    disabled={sending}
-                    data-testid="design-view-ref-session"
-                    onClick={() => setShowSessionPicker((prev) => !prev)}
-                  >
-                    {t('addFromSession')}
-                  </Button>
-                ) : null}
-              </div>
-            </div>
-            {showSessionPicker && otherImages.length > 0 ? (
-              <div className="agnes-dv-ref-picker">
-                {otherImages.map((item) => (
-                  <Button
-                    key={item.artifact.sha256}
-                    size="small"
-                    onClick={() => {
-                      setReferences((prev) =>
-                        prev.some((r) => r.artifactSha256 === item.artifact.sha256)
-                          ? prev
-                          : [
-                              ...prev,
-                              {
-                                id: `sess:${item.artifact.sha256}`,
-                                source: 'session',
-                                name: item.name,
-                                ...(item.savedPath ? { savedPath: item.savedPath } : {}),
-                                mimeType: item.artifact.mime,
-                                artifactSha256: item.artifact.sha256,
-                              },
-                            ],
-                      )
-                      setShowSessionPicker(false)
-                    }}
-                  >
-                    {item.name}
-                  </Button>
-                ))}
-              </div>
-            ) : null}
-            {references.length > 0 ? (
-              <div className="agnes-dv-ref-chips">
-                {references.map((ref) => (
-                  <div key={ref.id} className="agnes-dv-ref-chip" data-testid="design-view-ref-chip">
-                    {ref.previewUrl ? (
-                      <img src={ref.previewUrl} alt={ref.name} className="agnes-dv-ref-chip-img" />
-                    ) : null}
-                    <span className="agnes-dv-ref-chip-name">{ref.name}</span>
-                    <IconButton
-                      name="x"
-                      label={t('removeReference')}
-                      onClick={() => setReferences((prev) => prev.filter((item) => item.id !== ref.id))}
-                    />
-                  </div>
-                ))}
-              </div>
-            ) : null}
-          </div>
-        </div>
-
-        <footer className="agnes-dv-footer">
-          {images.length > 1 ? (
-            <section className="agnes-dv-strip" aria-label={t('sessionStrip')}>
-              {images.map((item) => (
-                <SessionThumb
-                  key={item.artifact.sha256}
+          {references.length > 0 ? (
+            <section className="agnes-dv-canvas-refs" aria-label={t('referencesHeading')}>
+              {references.map((ref, idx) => (
+                <ReferenceTile
+                  key={ref.id}
                   ctx={ctx}
-                  item={item}
-                  selected={item.artifact.sha256 === activeImage.artifact.sha256}
-                  onSelect={() => {
-                    if (compareMode && item.artifact.sha256 !== activeImage.artifact.sha256) {
-                      setCompareSha(item.artifact.sha256)
-                    } else {
-                      setActiveSha(item.artifact.sha256)
-                      setAnnotations([])
-                      setActiveMarkId(undefined)
-                      setNotice(undefined)
-                    }
+                  refItem={ref}
+                  sessionItem={
+                    ref.artifactSha256
+                      ? images.find((img) => img.artifact.sha256 === ref.artifactSha256)
+                      : undefined
+                  }
+                  badgeLabel={`R${idx + 1}`}
+                  removeLabel={t('removeReference')}
+                  onRemove={() => {
+                    revokeBlobUrl(ref.previewUrl)
+                    setReferences((prev) => prev.filter((item) => item.id !== ref.id))
                   }}
                 />
               ))}
             </section>
           ) : null}
-          <Button
-            type="primary"
+        </div>
+
+        <aside className="agnes-dv-rail" aria-label={t('modeLabel')}>
+          <IconButton
+            name="pin"
+            label={t('modePin')}
+            data-testid="design-view-mode-pin"
+            data-active={!compareMode && mode === 'pin' ? 'true' : 'false'}
+            className="agnes-dv-rail-btn"
+            onClick={() => {
+              setCompareMode(false)
+              setMode('pin')
+            }}
+          />
+          <IconButton
+            name="square"
+            label={t('modeBox')}
+            data-testid="design-view-mode-box"
+            data-active={!compareMode && mode === 'box' ? 'true' : 'false'}
+            className="agnes-dv-rail-btn"
+            onClick={() => {
+              setCompareMode(false)
+              setMode('box')
+            }}
+          />
+          <span className="agnes-dv-rail-sep" aria-hidden="true" />
+          <IconButton
+            name="upload"
+            label={t('addUpload')}
+            data-testid="design-view-rail-upload"
+            className="agnes-dv-rail-btn"
             disabled={sending}
-            loading={sending}
-            data-testid="design-view-submit"
-            onClick={() => void handleSend()}
-          >
-            {sending ? t('sending') : t('send')}
-          </Button>
-        </footer>
+            onClick={() => fileInputRef.current?.click()}
+          />
+          {otherImages.length > 0 ? (
+            <IconButton
+              name="git-compare-arrows"
+              label={compareMode ? t('compareActive') : t('compare')}
+              data-testid="design-view-compare"
+              data-active={compareMode ? 'true' : 'false'}
+              className="agnes-dv-rail-btn"
+              onClick={() => setCompareMode((prev) => !prev)}
+            />
+          ) : null}
+          {annotations.length > 0 ? (
+            <>
+              <span className="agnes-dv-rail-sep" aria-hidden="true" />
+              <IconButton
+                name="arrow-left"
+                label={t('undo')}
+                data-testid="design-view-undo"
+                className="agnes-dv-rail-btn"
+                disabled={sending}
+                onClick={() => {
+                  const last = annotations.at(-1)
+                  revokeBlobUrl(last?.cropUrl)
+                  setAnnotations((prev) => prev.slice(0, -1))
+                }}
+              />
+              <IconButton
+                name="trash-2"
+                label={t('clear')}
+                data-testid="design-view-clear"
+                className="agnes-dv-rail-btn"
+                disabled={sending}
+                onClick={() => {
+                  for (const mark of annotations) revokeBlobUrl(mark.cropUrl)
+                  setAnnotations([])
+                  setActiveMarkId(undefined)
+                }}
+              />
+            </>
+          ) : null}
+        </aside>
+
+        <DesignComposer
+          ctx={ctx}
+          t={t}
+          annotations={annotations}
+          activeMarkId={activeMarkId}
+          overallNote={overallNote}
+          canSend={canSend}
+          sending={sending}
+          hint={shortHint}
+          otherImages={otherImages}
+          onSelectMark={setActiveMarkId}
+          onUpdateMarkNote={(id, note) =>
+            setAnnotations((prev) => prev.map((item) => (item.id === id ? { ...item, note } : item)))
+          }
+          onRemoveMark={(id) => {
+            const victim = annotations.find((item) => item.id === id)
+            revokeBlobUrl(victim?.cropUrl)
+            setAnnotations((prev) => prev.filter((item) => item.id !== id))
+          }}
+          onChangeOverallNote={setOverallNote}
+          onTriggerUpload={() => fileInputRef.current?.click()}
+          onAddSessionReference={addSessionReference}
+          onSend={() => void handleSend()}
+        />
       </section>
     )
   }

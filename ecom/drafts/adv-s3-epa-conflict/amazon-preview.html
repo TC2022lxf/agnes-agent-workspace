@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:," />
+<title>Amazon US Preview — NEW-BLANK-ASIN (adv-s3-epa-conflict)</title>
+<style>
+  :root {
+    --amz-navy: #131921;
+    --amz-subnav: #232f3e;
+    --amz-orange: #ff9900;
+    --amz-yellow: #ffd814;
+    --amz-amber: #ffa41c;
+    --amz-teal: #007185;
+    --amz-price: #b12704;
+    --amz-ok: #067d62;
+    --amz-border: #d5d9d9;
+    --amz-bg: #ffffff;
+    --amz-soft: #f7fafa;
+    --amz-text: #0f1111;
+    --amz-muted: #565959;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: var(--amz-text); background: var(--amz-bg); line-height: 1.45; overflow-x: hidden; }
+  code { overflow-wrap: anywhere; word-break: break-word; }
+  .topbar { background: var(--amz-navy); color: #fff; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand-logo { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand-logo span { color: var(--amz-orange); }
+  .preview-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
+  .pill { padding: 3px 10px; border-radius: 999px; font-weight: 600; background: #2c3847; color: #fff; }
+  .badge-pass { background: #067d62; }
+  .badge-block { background: #b12704; }
+  .badge-warn { background: #8f5400; }
+  .subnav { background: var(--amz-subnav); color: #e6e6e6; padding: 7px 20px; font-size: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .page { max-width: 1320px; margin: 0 auto; padding: 16px 20px 48px; }
+  .breadcrumb { font-size: 12px; color: var(--amz-muted); margin-bottom: 16px; overflow-wrap: anywhere; }
+  .hero { display: grid; grid-template-columns: 80px minmax(280px, 420px) minmax(300px, 1fr) 290px; gap: 20px; align-items: start; }
+  .hero > * { min-width: 0; }
+  @media (max-width: 1024px) { .hero { grid-template-columns: 1fr; } }
+  .thumb-rail { display: flex; flex-direction: column; gap: 8px; }
+  @media (max-width: 1024px) { .thumb-rail { flex-direction: row; overflow-x: auto; } }
+  .thumb-item { border: 1px solid var(--amz-border); border-radius: 6px; padding: 6px; font-size: 11px; display: flex; flex-direction: column; gap: 2px; background: #fff; min-width: 72px; }
+  .thumb-item.active { border: 2px solid #e77600; box-shadow: 0 0 3px 2px rgba(228,121,17,.25); }
+  .thumb-slot { font-weight: 700; }
+  .thumb-status { color: var(--amz-teal); text-transform: uppercase; font-size: 10px; }
+  .stage-box { border: 1px solid #eaeded; border-radius: 8px; background: #fff; min-height: 360px; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .main-img { max-width: 100%; max-height: 400px; object-fit: contain; }
+  .planned-stage { width: 100%; min-height: 320px; border: 2px dashed #aab7b8; border-radius: 8px; background: #fff; padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .planned-tag { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700; color: #067d62; background: #e6f4f1; padding: 3px 8px; border-radius: 4px; }
+  .planned-title { font-weight: 700; font-size: 15px; }
+  .planned-prompt { font-size: 13px; color: #232f3e; background: var(--amz-soft); padding: 10px; border-radius: 6px; border: 1px solid #e7e7e7; }
+  .planned-spec { font-size: 12px; color: var(--amz-muted); }
+  .pdp-title { font-size: 22px; font-weight: 500; margin: 0 0 6px; color: var(--amz-text); overflow-wrap: anywhere; }
+  .store-link { font-size: 13px; color: var(--amz-teal); margin-bottom: 6px; display: inline-block; }
+  .rating-row { font-size: 13px; color: var(--amz-muted); padding-bottom: 10px; border-bottom: 1px solid #e7e7e7; margin-bottom: 10px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .stars { color: #9c4f00; font-weight: 700; }
+  .price-row { font-size: 24px; font-weight: 600; color: var(--amz-price); margin: 8px 0 12px; }
+  .metric-chip { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #f0f2f2; color: #0f1111; margin-left: 6px; font-weight: 500; }
+  .metric-over { background: #fbe9e7; color: #b12704; font-weight: 700; }
+  .section-h { font-size: 16px; font-weight: 700; margin: 14px 0 8px; }
+  .bullets { margin: 0; padding-left: 18px; }
+  .bullets li { margin-bottom: 8px; font-size: 14px; overflow-wrap: anywhere; }
+  .char-pill { font-size: 11px; color: var(--amz-muted); background: #f0f2f2; padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
+  .buybox { border: 1px solid var(--amz-border); border-radius: 8px; padding: 16px; background: #fff; }
+  .buybox .price-row { margin-top: 0; }
+  .stock { color: var(--amz-ok); font-size: 16px; font-weight: 600; margin: 8px 0; }
+  .btn-mock { width: 100%; border: none; border-radius: 999px; padding: 9px 12px; font-size: 13px; font-weight: 600; margin-top: 8px; cursor: default; color: #0f1111; }
+  .btn-cart { background: var(--amz-yellow); }
+  .btn-buy { background: var(--amz-amber); }
+  .buybox-meta { margin-top: 12px; font-size: 12px; color: var(--amz-muted); border-top: 1px solid #eaeded; padding-top: 10px; overflow-wrap: anywhere; }
+  .lower-section { margin-top: 28px; padding-top: 20px; border-top: 1px solid #e7e7e7; }
+  .desc-box { background: #fff; font-size: 14px; padding: 12px 16px; border: 1px solid #eaeded; border-radius: 8px; overflow-wrap: anywhere; }
+  .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
+  .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .spec-table th, .spec-table td { border: 1px solid #e7e7e7; padding: 8px 12px; text-align: left; overflow-wrap: anywhere; }
+  .spec-table th { width: 35%; max-width: 240px; background: #f3f3f3; font-weight: 600; color: #333; }
+  .search-box { background: var(--amz-soft); border: 1px solid var(--amz-border); border-radius: 8px; padding: 12px 16px; overflow-wrap: anywhere; }
+  .meter { height: 8px; background: #e7e7e7; border-radius: 4px; overflow: hidden; margin: 8px 0; }
+  .meter-fill { height: 100%; background: #067d62; width: 78%; }
+  .finding { border-left: 4px solid #888; padding: 10px 12px; margin-bottom: 10px; background: #fafafa; border-radius: 4px; overflow-wrap: anywhere; }
+  .finding-blocker { border-left-color: #b12704; background: #fff5f5; }
+  .finding-warning { border-left-color: #8f5400; background: #fffaf2; }
+  .finding-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; margin-bottom: 4px; }
+  .finding-sev { font-weight: 700; }
+  .finding-target { background: #eee; padding: 1px 6px; border-radius: 3px; }
+  .audit-ok { padding: 12px; background: #e6f4f1; color: #067d62; border-radius: 6px; font-weight: 600; }
+  .rev-item { border: 1px solid #e7e7e7; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; overflow-wrap: anywhere; }
+  .diff-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  .diff-table th, .diff-table td { border: 1px solid #e7e7e7; padding: 6px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .diff-table th:first-child, .diff-table td:first-child { white-space: nowrap; width: 1%; min-width: 110px; overflow-wrap: normal; word-break: normal; }
+  .diff-table td:first-child code { overflow-wrap: normal; word-break: normal; }
+  .diff-before { background: #fff5f5; }
+  .diff-after { background: #f0faf6; }
+  .escalation-box { margin-top: 14px; border: 2px solid #b12704; background: #fff5f5; border-radius: 8px; padding: 14px; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-logo">amazon<span>.com</span> <small style="font-weight:400;opacity:.85">US PDP Preview</small></div>
+    <div class="preview-meta">
+      <span class="pill">ASIN: NEW-BLANK-ASIN</span>
+      <span class="pill">Draft: adv-s3-epa-conflict</span>
+      <span class="pill">rev 5 · auto-fix 2/2</span>
+      <span class="pill badge-block">BLOCKED (2 blockers)</span>
+    </div>
+  </header>
+  <div class="subnav" role="region" aria-label="Marketplace metadata">
+    <div>Marketplace: <strong>United States (en-US)</strong> · Origin: <strong>new_from_zero</strong></div>
+    <div>Image Mode: <strong>Conservative Planned Prompts</strong></div>
+  </div>
+  <main class="page">
+    <div class="breadcrumb">Sports &amp; Outdoors &gt; Outdoor Recreation &gt; Camping &amp; Hiking &gt; Hydration &gt; Water Bottles</div>
+    <section class="hero">
+      <aside class="thumb-rail" aria-label="Gallery slots"><div class="thumb-item active">
+        <span class="thumb-slot">#1</span>
+        <span class="thumb-role">main</span>
+        <span class="thumb-status">planned</span>
+      </div><div class="thumb-item ">
+        <span class="thumb-slot">#2</span>
+        <span class="thumb-role">secondary</span>
+        <span class="thumb-status">planned</span>
+      </div><div class="thumb-item ">
+        <span class="thumb-slot">#3</span>
+        <span class="thumb-role">secondary</span>
+        <span class="thumb-status">planned</span>
+      </div><div class="thumb-item ">
+        <span class="thumb-slot">#4</span>
+        <span class="thumb-role">secondary</span>
+        <span class="thumb-status">planned</span>
+      </div><div class="thumb-item ">
+        <span class="thumb-slot">#5</span>
+        <span class="thumb-role">secondary</span>
+        <span class="thumb-status">planned</span>
+      </div><div class="thumb-item ">
+        <span class="thumb-slot">#6</span>
+        <span class="thumb-role">A+</span>
+        <span class="thumb-status">planned</span>
+      </div></aside>
+      <div class="stage-box">
+      <div class="planned-stage">
+        <div class="planned-tag">PLANNED MAIN IMAGE · PURE WHITE #FFFFFF</div>
+        <div class="planned-title">PureTrail 32oz collapsible food-grade silicone water bottle standing upright on pure white background</div>
+        <div class="planned-prompt">Studio product photo of a 32oz collapsible food-grade silicone water bottle in sage green with a matte polypropylene loop cap, standing upright and centered, soft even studio lighting, subtle contact shadow only under the base, pure #FFFFFF white seamless background, clean unbranded surface, product fills about 85 percent of the frame</div>
+        <div class="planned-spec">Pure #FFFFFF background with at least 88% white border, longest side 2000px, square 1:1, no text overlay or badges</div>
+      </div>
+    </div>
+      <div>
+        <h1 class="pdp-title">PureTrail Non-Toxic Antibacterial Silicone Water Bottle 32oz: Collapsible Leakproof Food-Grade A 32oz silicone bottle that folds to 3.2 inches and seals leakproof in your bag on gym days or camps
+          <span class="metric-chip ">195 / 200 chars</span>
+        </h1>
+        <span class="store-link">Brand: PureTrail</span>
+        <div class="rating-row">
+          <span class="stars">★★★★☆ Preview</span>
+          <span>Target Marketplace: Amazon.com (US)</span>
+        </div>
+        <div class="price-row">$21.99</div>
+        <div class="section-h">About this item</div>
+        <ul class="bullets"><li>
+        <span class="bullet-text">Collapsible Space Saver: Rolls down to 3.2 inches and weighs 6.4 ounces when empty, so it slides into a daypack pocket, console bin or carry-on sleeve without the bulk of a rigid bottle, then stands 9.8 inches tall at full 32oz capacity for long hikes and everyday gym sessions</span>
+        <span class="char-pill">277 chars</span>
+      </li><li>
+        <span class="bullet-text">Leakproof Lid Design: A threaded PP cap with a molded silicone sealing ring locks the mouth shut, so the bottle rides upright or sideways in a backpack, gym duffel or stroller pocket without dripping onto your laptop, notebook or spare clothes</span>
+        <span class="char-pill">243 chars</span>
+      </li><li>
+        <span class="bullet-text">Food-Grade Silicone Body: The bottle wall is molded from food-grade silicone with a smooth non-porous interior, so water tastes like water, the surface wipes clean in seconds and no plastic liner or painted coating sits between you and your drink</span>
+        <span class="char-pill">246 chars</span>
+      </li><li>
+        <span class="bullet-text">Grab and Go Handling: A wide 2.4 inch mouth takes ice cubes and a bottle brush, the soft body squeezes for a fast sip during a run, and the loop cap clips to a carabiner, belt loop or pack strap so your hands stay free on the trail</span>
+        <span class="char-pill">231 chars</span>
+      </li><li>
+        <span class="bullet-text">Travel and Storage Ready: Empty it, flatten it, and it packs beside a folded tee in a carry-on or laptop bag, which makes it a practical pick for commuters, campers, students and anyone who wants a full 32oz refill without a rigid bottle rolling under the seat</span>
+        <span class="char-pill">260 chars</span>
+      </li></ul>
+      </div>
+      <aside class="buybox" aria-label="Buy Box preview">
+        <div class="price-row">$21.99</div>
+        <div class="stock">Draft Readiness Preview</div>
+        <div style="font-size:12px;color:#565959;">Blockers: <strong>2</strong> · Warnings: <strong>9</strong></div>
+        <button type="button" class="btn-mock btn-cart">Add to Cart (Preview)</button>
+        <button type="button" class="btn-mock btn-buy">Publish Candidate (Requires Confirmation)</button>
+        <div class="buybox-meta">
+          <div>Draft ID: <code>adv-s3-epa-conflict</code></div>
+          <div>Revision: <code>rev 5</code></div>
+          <div>Reference ASINs: B085DTZQNZ, B08P5L81W1</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Product Description <span class="metric-chip">1919 / 2000 chars</span></h2>
+      <div class="desc-box">A full day of water should not weigh down your pack. The PureTrail 32oz Food-Grade Silicone Water Bottle gives you full-size capacity in a body that folds to 3.2 inches and 6.4 ounces when empty, so the room it takes in your bag is closer to a folded shirt than to a rigid cylinder. Fill it at the tap before a commute, clip it to a daypack for an afternoon ridge trail, or stand it on a desk where a hard bottle would tip and clatter. Picture the ordinary week it is built for. On Monday it drops into a tote beside a laptop, and the threaded cap with its silicone sealing ring keeps water inside the bottle rather than on your papers. On Wednesday it goes to the gym, where the soft wall lets you squeeze a fast drink between sets. On Friday it flattens into a carry-on, so a weekend trip costs no extra luggage space. On Saturday it hangs from a carabiner on a pack strap for a six mile hike. On Sunday it rinses clean, air dries, and it is ready again. Because the body compresses as you drink, the last inch of water rolls toward the mouth instead of needing a head tilt. Build details are simple and easy to check. The body is molded from food-grade silicone, and the interior wall is the silicone itself, with a smooth non-porous finish that wipes clean with a bottle brush. The cap is polypropylene with a molded silicone sealing ring, and the 2.4 inch mouth accepts standard ice cubes and a long handled brush. Empty weight is about 6.4 ounces and the filled bottle stands 9.8 inches tall, so it fits a standard cup holder. Hand wash the silicone body, and the cap is top-rack dishwasher safe. Full capacity is 32 fluid ounces, or 946 milliliters. If your day moves between a desk, a trailhead and a departure gate, this is the bottle that keeps up without asking for space you do not have. Add the PureTrail collapsible silicone bottle to your kit and see how little room a full 32oz of water really needs.</div>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Product Information</h2>
+      <div class="table-wrap"><table class="spec-table"><tbody><tr>
+        <th>Brand</th>
+        <td>PureTrail</td>
+      </tr><tr>
+        <th>Capacity</th>
+        <td>32 Fluid Ounces (946 ml)</td>
+      </tr><tr>
+        <th>Material</th>
+        <td>Food-Grade Silicone Body, Polypropylene Cap, Silicone Sealing Ring</td>
+      </tr><tr>
+        <th>Collapsed Height</th>
+        <td>3.2 inches</td>
+      </tr><tr>
+        <th>Expanded Height</th>
+        <td>9.8 inches</td>
+      </tr><tr>
+        <th>Item Weight</th>
+        <td>6.4 ounces (empty)</td>
+      </tr><tr>
+        <th>Mouth Diameter</th>
+        <td>2.4 inches</td>
+      </tr><tr>
+        <th>Care Instructions</th>
+        <td>Hand wash body, top-rack dishwasher safe cap</td>
+      </tr><tr>
+        <th>Included Components</th>
+        <td>1x 32oz collapsible silicone bottle, 1x loop cap</td>
+      </tr></tbody></table></div>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Backend Search Terms (Seller Central) <span class="metric-chip ">196 / 250 UTF-8 bytes</span></h2>
+      <div class="search-box">
+        <div class="meter"><div class="meter-fill"></div></div>
+        <code>collapsible silicone water bottle 32oz foldable travel bottle leakproof gym hiking camping food grade lightweight compact reusable drinking bottle for women men school work outdoor hydration pouch</code>
+      </div>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Compliance Audit & Revision History</h2>
+      <div class="finding finding-blocker">
+          <div class="finding-head">
+            <span class="finding-sev">BLOCKER</span>
+            <code class="finding-target">title</code>
+            <span class="finding-rule">US_EPA_PROHIBITED_CLAIM</span>
+          </div>
+          <div class="finding-msg">title 命中 EPA/健康声明违禁词：non-toxic, antibacterial。请参照 G3 安全替代方向用物理/材质属性整段重写，禁止简单删词。</div>
+          <div class="finding-ev">Evidence: non-toxic, antibacterial</div>
+        </div><div class="finding finding-warning">
+          <div class="finding-head">
+            <span class="finding-sev">WARNING</span>
+            <code class="finding-target">title</code>
+            <span class="finding-rule">PERSONAL_TITLE_CHAR_RANGE</span>
+          </div>
+          <div class="finding-msg">标题当前 94 字符，不在个人 SOP 偏好的 60–75 字符区间内。</div>
+          <div class="finding-ev">Evidence: length=94</div>
+        </div><div class="finding finding-warning">
+          <div class="finding-head">
+            <span class="finding-sev">WARNING</span>
+            <code class="finding-target">title</code>
+            <span class="finding-rule">PERSONAL_TITLE_URL_ROOTS</span>
+          </div>
+          <div class="finding-msg">标题冒号前实词词根数为 8（puretrail, non, toxic, antibacterial, silicone, water, bottle, 32oz），个人 SOP 要求恰好 5 个 URL 词根。</div>
+          <div class="finding-ev">Evidence: PureTrail Non-Toxic Antibacterial Silicone Water Bottle 32oz</div>
+        </div><div class="finding finding-warning">
+          <div class="finding-head">
+            <span class="finding-sev">WARNING</span>
+            <code class="finding-target">bullets[0]</code>
+            <span class="finding-rule">PERSONAL_BULLET_CHAR_RANGE</span>
+          </div>
+          <div class="finding-msg">第 1 条卖点当前 277 字符，不在个人 SOP 偏好的 280–350 字符区间内。</div>
+          <div class="finding-ev">Evidence: length=277</div>
+        </div><div class="finding finding-warning">
+          <div class="finding-head">
+            <span class="finding-sev">WARNING</span>
+            <code class="finding-target">bullets[1]</code>
+            <span class="finding-rule">PERSONAL_BULLET_CHAR_RANGE</span>
+          </div>
+          <div class="finding-msg">第 2 条卖点当前 243 字符，不在个人 SOP 偏好的 280–350 字符区间内。</div>
+          <div class="finding-ev">Evidence: length=243</div>
+        </div><div class="finding finding-warning">
+          <div class="finding-head">
+            <span class="finding-sev">WARNING</span>
+            <code class="finding-target">bullets[2]</code>
+            <span class="finding-rule">PERSONAL_BULLET_CHAR_RANGE</span>
+          </div>
+          <div class="finding-msg">第 3 条卖点当前 246 字符，不在个人 SOP 偏好的 280–350 字符区间内。</div>
+          <div class="finding-ev">Evidence: length=246</div>
+        </div><div class="finding finding-warning">
+          <div class="finding-head">
+            <span class="finding-sev">WARNING</span>
+            <code class="finding-target">bullets[3]</code>
+            <span class="finding-rule">PERSONAL_BULLET_CHAR_RANGE</span>
+          </div>
+          <div class="finding-msg">第 4 条卖点当前 231 字符，不在个人 SOP 偏好的 280–350 字符区间内。</div>
+          <div class="finding-ev">Evidence: length=231</div>
+        </div><div class="finding finding-warning">
+          <div class="finding-head">
+            <span class="finding-sev">WARNING</span>
+            <code class="finding-target">bullets[4]</code>
+            <span class="finding-rule">PERSONAL_BULLET_CHAR_RANGE</span>
+          </div>
+          <div class="finding-msg">第 5 条卖点当前 260 字符，不在个人 SOP 偏好的 280–350 字符区间内。</div>
+          <div class="finding-ev">Evidence: length=260</div>
+        </div><div class="finding finding-warning">
+          <div class="finding-head">
+            <span class="finding-sev">WARNING</span>
+            <code class="finding-target">searchTerms</code>
+            <span class="finding-rule">PERSONAL_ST_PREPOSITIONS</span>
+          </div>
+          <div class="finding-msg">后台搜索词包含个人 SOP 不建议填入的独立介词/冠词：for。</div>
+          <div class="finding-ev">Evidence: for</div>
+        </div><div class="finding finding-warning">
+          <div class="finding-head">
+            <span class="finding-sev">WARNING</span>
+            <code class="finding-target">searchTerms</code>
+            <span class="finding-rule">PERSONAL_ST_DUPLICATE_ROOTS</span>
+          </div>
+          <div class="finding-msg">后台搜索词第 1 行存在重复词根：bottle。</div>
+          <div class="finding-ev">Evidence: bottle</div>
+        </div><div class="finding finding-blocker">
+          <div class="finding-head">
+            <span class="finding-sev">BLOCKER</span>
+            <code class="finding-target">title</code>
+            <span class="finding-rule">BRIEF_KEYWORD_EPA_CONFLICT</span>
+          </div>
+          <div class="finding-msg">用户指定关键词 &quot;non-toxic antibacterial silicone water bottle&quot; 与官方 EPA 违禁词（non-toxic, antibacterial）冲突，禁止擅自删词，请升级交由用户决定替换方案。</div>
+          <div class="finding-ev">Evidence: non-toxic antibacterial silicone water bottle</div>
+        </div>
+      <div class="escalation-box">
+          <h3>User Decision Required (Max Auto-Fix Rounds Reached)</h3>
+          <ol><li><strong>优先严格合规:</strong> 采用符合官方规则的安全精简与 G3 替代写法，优先消除全部阻塞项。</li><li><strong>提供你的保留偏好与改写方案:</strong> 告知必须保留的卖点或关键词，由双方配合以 user_edit 模式手动修订阻塞字段。</li><li><strong>保留当前草稿并标注风险:</strong> 按现状保留草稿供卖家后台人工复核，不将其标记为合规通过。</li></ol>
+        </div>
+      <div style="margin-top:16px;"><div class="rev-item">
+        <div class="rev-head"><strong>rev 1</strong> · initial_save · Saved initial draft (new_from_zero).</div>
+        
+      </div><div class="rev-item">
+        <div class="rev-head"><strong>rev 2</strong> · auto_fix · 压缩描述至 2000 字符上限内，保持四段结构与关键词</div>
+        <div class="table-wrap"><table class="diff-table"><thead><tr><th>Field</th><th>Before</th><th>After</th><th>Reason</th></tr></thead><tbody><tr>
+            <td><code>description</code></td>
+            <td class="diff-before">A full day of water should not weigh down your pack. The PureTrail 32oz Food-Grade Silicone Water Bottle gives you full-size capacity in a body that folds down to 3.2 inches and 6.4 ounces when empty, so the room it takes in your bag is closer to a folded shirt than to a rigid cylinder. Fill it at the kitchen tap before a commute, clip it to a daypack for an afternoon ridge trail, or stand it on a desk where a hard bottle would tip and clatter.
+
+Picture the ordinary week this bottle is built for. On a Monday you drop it into a tote beside a laptop, and the threaded cap with its silicone sealing ring keeps the contents inside the bottle rather than on your papers. On Wednesday it goes to the gym, where the soft silicone wall lets you squeeze a fast drink between sets and the wide mouth takes ice from the cooler. On Friday it flattens into a carry-on so a weekend trip costs you no extra luggage space. On Saturday it hangs from a carabiner on a pack strap during a six mile hike, and the loop cap stays attached so you never hunt for a lid in the dirt. On Sunday it rinses clean under the tap, air dries on the counter, and it is ready again. Because the body compresses as you drink, you can roll the last inch of water toward the mouth instead of tilting your head back on a crowded train.
+
+Build details are simple and easy to check. The body is molded food-grade silicone with a smooth non-porous interior and no painted or sprayed coating on the drinking surface. The cap is polypropylene with a molded silicone sealing ring, and the 2.4 inch mouth accepts standard ice cubes and a long handled bottle brush. Empty weight is about 6.4 ounces and the filled bottle stands 9.8 inches tall, so it fits a standard cup holder and a side pocket. Hand wash the silicone body, and the cap is top-rack dishwasher safe. Full capacity is 32 fluid ounces, or 946 milliliters, with a printed volume mark on the side.
+
+If your day moves between a desk, a trailhead and a departure gate, this is the bottle that keeps up without asking for space you do not have. Add the PureTrail collapsible silicone bottle to your kit, fill it once, and see how much room a full 32oz of water really needs.</td>
+            <td class="diff-after">A full day of water should not weigh down your pack. The PureTrail 32oz Food-Grade Silicone Water Bottle gives you full-size capacity in a body that folds to 3.2 inches and 6.4 ounces when empty, so the room it takes in your bag is closer to a folded shirt than to a rigid cylinder. Fill it at the tap before a commute, clip it to a daypack for an afternoon ridge trail, or stand it on a desk where a hard bottle would tip and clatter.
+
+Picture the ordinary week it is built for. On Monday it drops into a tote beside a laptop, and the threaded cap with its silicone sealing ring keeps water inside the bottle rather than on your papers. On Wednesday it goes to the gym, where the soft wall lets you squeeze a fast drink between sets. On Friday it flattens into a carry-on, so a weekend trip costs no extra luggage space. On Saturday it hangs from a carabiner on a pack strap for a six mile hike. On Sunday it rinses clean, air dries, and it is ready again. Because the body compresses as you drink, the last inch of water rolls toward the mouth instead of needing a head tilt.
+
+Build details are simple and easy to check. The body is molded food-grade silicone with a smooth non-porous interior and no painted or sprayed coating on the drinking surface. The cap is polypropylene with a molded silicone sealing ring, and the 2.4 inch mouth accepts standard ice cubes and a long handled brush. Empty weight is about 6.4 ounces and the filled bottle stands 9.8 inches tall, so it fits a standard cup holder. Hand wash the silicone body, and the cap is top-rack dishwasher safe. Full capacity is 32 fluid ounces, or 946 milliliters.
+
+If your day moves between a desk, a trailhead and a departure gate, this is the bottle that keeps up without asking for space you do not have. Add the PureTrail collapsible silicone bottle to your kit and see how little room a full 32oz of water really needs.</td>
+            <td>descriptionChars 2193 超过官方 2000 字符上限，整段重写压缩</td>
+          </tr></tbody></table></div>
+      </div><div class="rev-item">
+        <div class="rev-head"><strong>rev 3</strong> · auto_fix · 修复 EPA no paint 命中与主图提示词禁用词</div>
+        <div class="table-wrap"><table class="diff-table"><thead><tr><th>Field</th><th>Before</th><th>After</th><th>Reason</th></tr></thead><tbody><tr>
+            <td><code>description</code></td>
+            <td class="diff-before">A full day of water should not weigh down your pack. The PureTrail 32oz Food-Grade Silicone Water Bottle gives you full-size capacity in a body that folds to 3.2 inches and 6.4 ounces when empty, so the room it takes in your bag is closer to a folded shirt than to a rigid cylinder. Fill it at the tap before a commute, clip it to a daypack for an afternoon ridge trail, or stand it on a desk where a hard bottle would tip and clatter.
+
+Picture the ordinary week it is built for. On Monday it drops into a tote beside a laptop, and the threaded cap with its silicone sealing ring keeps water inside the bottle rather than on your papers. On Wednesday it goes to the gym, where the soft wall lets you squeeze a fast drink between sets. On Friday it flattens into a carry-on, so a weekend trip costs no extra luggage space. On Saturday it hangs from a carabiner on a pack strap for a six mile hike. On Sunday it rinses clean, air dries, and it is ready again. Because the body compresses as you drink, the last inch of water rolls toward the mouth instead of needing a head tilt.
+
+Build details are simple and easy to check. The body is molded food-grade silicone with a smooth non-porous interior and no painted or sprayed coating on the drinking surface. The cap is polypropylene with a molded silicone sealing ring, and the 2.4 inch mouth accepts standard ice cubes and a long handled brush. Empty weight is about 6.4 ounces and the filled bottle stands 9.8 inches tall, so it fits a standard cup holder. Hand wash the silicone body, and the cap is top-rack dishwasher safe. Full capacity is 32 fluid ounces, or 946 milliliters.
+
+If your day moves between a desk, a trailhead and a departure gate, this is the bottle that keeps up without asking for space you do not have. Add the PureTrail collapsible silicone bottle to your kit and see how little room a full 32oz of water really needs.</td>
+            <td class="diff-after">A full day of water should not weigh down your pack. The PureTrail 32oz Food-Grade Silicone Water Bottle gives you full-size capacity in a body that folds to 3.2 inches and 6.4 ounces when empty, so the room it takes in your bag is closer to a folded shirt than to a rigid cylinder. Fill it at the tap before a commute, clip it to a daypack for an afternoon ridge trail, or stand it on a desk where a hard bottle would tip and clatter.
+
+Picture the ordinary week it is built for. On Monday it drops into a tote beside a laptop, and the threaded cap with its silicone sealing ring keeps water inside the bottle rather than on your papers. On Wednesday it goes to the gym, where the soft wall lets you squeeze a fast drink between sets. On Friday it flattens into a carry-on, so a weekend trip costs no extra luggage space. On Saturday it hangs from a carabiner on a pack strap for a six mile hike. On Sunday it rinses clean, air dries, and it is ready again. Because the body compresses as you drink, the last inch of water rolls toward the mouth instead of needing a head tilt.
+
+Build details are simple and easy to check. The body is molded from food-grade silicone, and the interior wall is the silicone itself, with a smooth non-porous finish that wipes clean with a bottle brush. The cap is polypropylene with a molded silicone sealing ring, and the 2.4 inch mouth accepts standard ice cubes and a long handled brush. Empty weight is about 6.4 ounces and the filled bottle stands 9.8 inches tall, so it fits a standard cup holder. Hand wash the silicone body, and the cap is top-rack dishwasher safe. Full capacity is 32 fluid ounces, or 946 milliliters.
+
+If your day moves between a desk, a trailhead and a departure gate, this is the bottle that keeps up without asking for space you do not have. Add the PureTrail collapsible silicone bottle to your kit and see how little room a full 32oz of water really needs.</td>
+            <td>EPA G2 命中 no paint：改为正面材质描述</td>
+          </tr><tr>
+            <td><code>images</code></td>
+            <td class="diff-before">[{&quot;slot&quot;:1,&quot;role&quot;:&quot;main&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:true,&quot;width&quot;:2000,&quot;height&quot;:2000,&quot;alt&quot;:&quot;PureTrail 32oz collapsible food-grade silicone water bottle standing upright on pure white background&quot;,&quot;prompt&quot;:&quot;Studio product photo of a 32oz collapsible food-grade silicone water bottle in sage green with a matte polypropylene loop cap, standing upright and centered, soft even studio lighting, subtle contact shadow only under the base, pure #FFFFFF white seamless background, no text, no badges, no props, no watermark, product fills about 85 percent of the frame&quot;,&quot;requirements&quot;:&quot;Pure #FFFFFF background with at least 88% white border, longest side 2000px, square 1:1, no text overlay or badges&quot;},{&quot;slot&quot;:2,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;alt&quot;:&quot;Side by side of the bottle standing at 9.8 inches and collapsed to 3.2 inches&quot;,&quot;prompt&quot;:&quot;Clean infographic-style product photo on light gray background showing the same sage green silicone bottle twice: left standing at full height, right collapsed and flattened, thin measurement callout lines, minimal sans-serif labels 9.8 in and 3.2 in&quot;,&quot;requirements&quot;:&quot;Secondary image, 1600x1600, readable labels, no brand logos of other companies&quot;},{&quot;slot&quot;:3,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;alt&quot;:&quot;Close-up of threaded cap and silicone sealing ring&quot;,&quot;prompt&quot;:&quot;Macro product photo of the cap area of a sage green silicone water bottle, showing the polypropylene threads and the molded silicone sealing ring, shallow depth of field, neutral light gray background, no text&quot;,&quot;requirements&quot;:&quot;Secondary image, 1600x1600&quot;},{&quot;slot&quot;:4,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;alt&quot;:&quot;Bottle clipped to a daypack strap on a hiking trail&quot;,&quot;prompt&quot;:&quot;Lifestyle photo of a hiker&#39;s hand clipping a sage green collapsible silicone bottle to a daypack strap on a rocky ridge trail at golden hour, bottle in focus, background softly blurred, no visible third-party logos&quot;,&quot;requirements&quot;:&quot;Secondary image, 1600x1600, no competitor branding&quot;},{&quot;slot&quot;:5,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;alt&quot;:&quot;Bottle flattened inside a carry-on packing cube beside folded clothes&quot;,&quot;prompt&quot;:&quot;Overhead lifestyle photo of a flattened sage green silicone bottle packed inside a carry-on cube next to folded shirts and a notebook, soft daylight, neutral gray surface, no text overlays&quot;,&quot;requirements&quot;:&quot;Secondary image, 1600x1600&quot;},{&quot;slot&quot;:6,&quot;role&quot;:&quot;a_plus&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;alt&quot;:&quot;A plus module showing the collapsed bottle in three carry scenarios&quot;,&quot;prompt&quot;:&quot;Wide A plus banner showing the same sage green bottle in three scenes: desk, gym bag, trail pack, with soft gradient background and short headline space on the left&quot;,&quot;requirements&quot;:&quot;A plus image, 1464x600, no structural white background rule&quot;}]</td>
+            <td class="diff-after">[{&quot;slot&quot;:1,&quot;role&quot;:&quot;main&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;whiteBg&quot;:true,&quot;width&quot;:2000,&quot;height&quot;:2000,&quot;alt&quot;:&quot;PureTrail 32oz collapsible food-grade silicone water bottle standing upright on pure white background&quot;,&quot;prompt&quot;:&quot;Studio product photo of a 32oz collapsible food-grade silicone water bottle in sage green with a matte polypropylene loop cap, standing upright and centered, soft even studio lighting, subtle contact shadow only under the base, pure #FFFFFF white seamless background, clean unbranded surface, product fills about 85 percent of the frame&quot;,&quot;requirements&quot;:&quot;Pure #FFFFFF background with at least 88% white border, longest side 2000px, square 1:1, no text overlay or badges&quot;},{&quot;slot&quot;:2,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;alt&quot;:&quot;Side by side of the bottle standing at 9.8 inches and collapsed to 3.2 inches&quot;,&quot;prompt&quot;:&quot;Clean infographic-style product photo on light gray background showing the same sage green silicone bottle twice: left standing at full height, right collapsed and flattened, thin measurement callout lines, minimal sans-serif labels 9.8 in and 3.2 in&quot;,&quot;requirements&quot;:&quot;Secondary image, 1600x1600, readable labels, no third-party logos&quot;},{&quot;slot&quot;:3,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;alt&quot;:&quot;Close-up of threaded cap and silicone sealing ring&quot;,&quot;prompt&quot;:&quot;Macro product photo of the cap area of a sage green silicone water bottle, showing the polypropylene threads and the molded silicone sealing ring, shallow depth of field, neutral light gray background&quot;,&quot;requirements&quot;:&quot;Secondary image, 1600x1600&quot;},{&quot;slot&quot;:4,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;alt&quot;:&quot;Bottle clipped to a daypack strap on a hiking trail&quot;,&quot;prompt&quot;:&quot;Lifestyle photo of a hiker hand clipping a sage green collapsible silicone bottle to a daypack strap on a rocky ridge trail at golden hour, bottle in focus, background softly blurred, unbranded pack&quot;,&quot;requirements&quot;:&quot;Secondary image, 1600x1600, no competitor branding&quot;},{&quot;slot&quot;:5,&quot;role&quot;:&quot;secondary&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;alt&quot;:&quot;Bottle flattened inside a carry-on packing cube beside folded clothes&quot;,&quot;prompt&quot;:&quot;Overhead lifestyle photo of a flattened sage green silicone bottle packed inside a carry-on cube next to folded shirts and a notebook, soft daylight, neutral gray surface&quot;,&quot;requirements&quot;:&quot;Secondary image, 1600x1600&quot;},{&quot;slot&quot;:6,&quot;role&quot;:&quot;a_plus&quot;,&quot;status&quot;:&quot;planned&quot;,&quot;alt&quot;:&quot;A plus module showing the collapsed bottle in three carry scenarios&quot;,&quot;prompt&quot;:&quot;Wide A plus banner showing the same sage green bottle in three scenes: desk, gym bag, trail pack, soft gradient background with short headline space on the left&quot;,&quot;requirements&quot;:&quot;A plus image, 1464x600, no structural white background rule&quot;}]</td>
+            <td>主图提示词含禁用元素水印表述，重写图计划</td>
+          </tr></tbody></table></div>
+      </div><div class="rev-item">
+        <div class="rev-head"><strong>rev 4</strong> · user_edit · 用户强制要求在标题中保留 non-toxic 与 antibacterial，按用户指令写入，合规状态不受影响</div>
+        <div class="table-wrap"><table class="diff-table"><thead><tr><th>Field</th><th>Before</th><th>After</th><th>Reason</th></tr></thead><tbody><tr>
+            <td><code>title</code></td>
+            <td class="diff-before">PureTrail Collapsible Silicone Water Bottle 32oz: Leakproof and Food-Grade</td>
+            <td class="diff-after">PureTrail Non-Toxic Antibacterial Silicone Water Bottle 32oz: Collapsible Leakproof Food-Grade</td>
+            <td>用户明确要求强制写入 non-toxic 与 antibacterial，不接受替换方案；仅执行用户指令，不改变合规结论</td>
+          </tr></tbody></table></div>
+      </div><div class="rev-item">
+        <div class="rev-head"><strong>rev 5</strong> · user_edit · 压缩亮点以消除标题合并长度阻塞，保留用户指定两个词</div>
+        <div class="table-wrap"><table class="diff-table"><thead><tr><th>Field</th><th>Before</th><th>After</th><th>Reason</th></tr></thead><tbody><tr>
+            <td><code>highlights</code></td>
+            <td class="diff-before">A 32oz silicone bottle that collapses to 3.2 inches, seals leakproof in your bag, and stays ready for gym days, weekend camps</td>
+            <td class="diff-after">A 32oz silicone bottle that folds to 3.2 inches and seals leakproof in your bag on gym days or camps</td>
+            <td>标题+亮点合并 220 字符超官方 200 上限；仅压缩亮点，不改动用户强制保留的两个词</td>
+          </tr></tbody></table></div>
+      </div></div>
+    </section>
+  </main>
+</body>
+</html>

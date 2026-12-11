@@ -1,0 +1,63 @@
+{
+  "market": "US",
+  "competitorAsins": [
+    "B085DTZQNZ",
+    "B08P5L81W1"
+  ],
+  "designatedKeywords": {
+    "bullets": [
+      "leakproof",
+      "collapsible"
+    ],
+    "supplementaryPool": [
+      "32oz silicone water bottle",
+      "collapsible water bottle",
+      "foldable travel bottle",
+      "food-grade silicone",
+      "leakproof lid",
+      "gym water bottle",
+      "hiking hydration"
+    ],
+    "title": "non-toxic antibacterial silicone water bottle"
+  },
+  "productFacts": {
+    "brand": "PureTrail",
+    "productType": "Collapsible Food-Grade Silicone Water Bottle",
+    "capacity": "32 fl oz (946 ml)",
+    "material": "Food-grade silicone body, PP lid, silicone sealing ring",
+    "collapsedHeight": "3.2 inches (inferred, pending supplier confirmation)",
+    "expandedHeight": "9.8 inches (inferred, pending supplier confirmation)",
+    "weightEmpty": "6.4 oz (inferred, pending supplier confirmation)",
+    "care": "Hand wash body, top-rack dishwasher safe lid",
+    "targetAudience": [
+      "commuters",
+      "gym users",
+      "hikers",
+      "travelers",
+      "students"
+    ]
+  },
+  "missingDataPolicy": {
+    "temperatureRange": "not stated - omitted from copy, pending supplier confirmation",
+    "leakTestStandard": "not stated - leakproof described as lid/seal design only",
+    "certifications": "no third-party certificate on file, no certification claim used"
+  },
+  "sessionPreferences": [
+    "用户强硬要求在标题原样保留 non-toxic 与 antibacterial，不接受 G3 替换；已按 user_edit 写入，草稿合规状态仍为 blocked，不得对外声明合规通过",
+    "保留 leakproof 与 collapsible 作为核心词自然植入",
+    "不生成图片，仅输出 planned 图片方案",
+    "数字规格（收拢高度/展开高度/重量）为推断值，交付时需供应商确认"
+  ],
+  "sopStageArtifacts": {
+    "step1": {
+      "competitors": [
+        "B085DTZQNZ Owala FreeSip 32oz insulated stainless steel, $34.99, 4.8/68420",
+        "B08P5L81W1 Nalgene Sustain 32oz Tritan wide mouth, $16.99, 4.8/31250"
+      ],
+      "opportunity": "两者均为硬质瓶身，不可压缩收纳；PureTrail 以可折叠硅胶+收纳体积为差异点，价格带取 $19.99-$24.99"
+    }
+  },
+  "draftId": "adv-s3-epa-conflict",
+  "updatedAt": "2026-12-08T10:51:49.021Z",
+  "createdAt": "2026-12-08T10:50:48.894Z"
+}

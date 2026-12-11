@@ -1,0 +1,241 @@
+{
+  "name": "@local-ecom/amazon-listing",
+  "version": "0.2.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.10"
+  },
+  "exports": "./index.mjs",
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "id": "ext:local-ecom/amazon-listing/main",
+        "runtime": "in-process",
+        "inject": [
+          "tools",
+          "skills",
+          "services",
+          "self"
+        ],
+        "optionalInject": [
+          "skills",
+          "services",
+          "self"
+        ],
+        "services": [
+          "listing.draft.list",
+          "listing.draft.read",
+          "listing.draft.check",
+          "listing.draft.patch"
+        ],
+        "capabilities": {
+          "tools": {
+            "prefix": "listing_",
+            "names": [
+              "listing_rules_get",
+              "listing_draft_save",
+              "listing_draft_get",
+              "listing_apply_patch",
+              "listing_brief_save",
+              "listing_preferences_update",
+              "listing_render_deliverables"
+            ]
+          },
+          "resources": [
+            "skill"
+          ],
+          "ui": true,
+          "filesystem": {
+            "read": [
+              "ecom/**"
+            ],
+            "write": [
+              "ecom/**"
+            ]
+          },
+          "services": [
+            {
+              "name": "listing.draft.list",
+              "kind": "query",
+              "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              "outputSchema": {},
+              "timeoutMs": 10000,
+              "maxResultBytes": 262144
+            },
+            {
+              "name": "listing.draft.read",
+              "kind": "query",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "draftId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                },
+                "required": [
+                  "draftId"
+                ],
+                "additionalProperties": false
+              },
+              "outputSchema": {},
+              "timeoutMs": 10000,
+              "maxResultBytes": 1048576
+            },
+            {
+              "name": "listing.draft.check",
+              "kind": "query",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "draftId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "listing": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "candidateImages": {
+                    "type": "array",
+                    "maxItems": 12,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
+              "outputSchema": {},
+              "timeoutMs": 10000,
+              "maxResultBytes": 262144
+            },
+            {
+              "name": "listing.draft.patch",
+              "kind": "effect",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "draftId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "summary": {
+                    "type": "string",
+                    "maxLength": 500
+                  },
+                  "patches": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "target": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "value": {},
+                        "reason": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "required": [
+                        "target",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "draftId",
+                  "patches"
+                ],
+                "additionalProperties": false
+              },
+              "outputSchema": {},
+              "timeoutMs": 10000,
+              "maxResultBytes": 524288,
+              "effectPolicy": {
+                "isDestructive": false,
+                "isOpenWorld": false,
+                "replay": "idempotent",
+                "requiresApproval": "never",
+                "approvalScopes": []
+              }
+            }
+          ]
+        },
+        "metadata": {
+          "displayName": "Amazon US Listing Studio & Product Workbench",
+          "summary": "Shared US rules reader, structured ListingDraft version store, hard-capped auto-fix patch engine, Product Workbench panel, and dual Amazon PDP deliverables.",
+          "description": "Manages structured Amazon US Listing drafts (title, 5 bullets, description, search terms, specs, and planned/generated images), provides an interactive Product Workbench panel with minimal Visual Workbench handoff, enforces shared rules and max 2 auto-fix rounds in code, and renders Amazon PDP previews.",
+          "locales": {
+            "zh-CN": {
+              "displayName": "亚马逊 Listing 创作与商品工作台",
+              "summary": "共享 US 规则源、结构化草稿版本中心、2 轮硬上限 Patch 引擎与交互式商品工作台。",
+              "description": "管理亚马逊美国站 Listing 结构化草稿与版本 Diff，提供文案精准编辑与指派模型改写的工作台面板及轻量视觉工作台交接协议，严格受控最大 2 轮自动修复上限。"
+            }
+          }
+        }
+      }
+    ],
+    "clientDescriptors": [
+      {
+        "rowId": "ext:local-ecom/amazon-listing/main",
+        "path": "./client/agnes.client.json"
+      }
+    ],
+    "hostProvidedExternals": {
+      "@agnes/plugin-runtime": "0.0.0",
+      "@agnes/extension-api": "^5.0.0",
+      "@sinclair/typebox": "0.34.33",
+      "@agnes/protocol": "0.0.0"
+    },
+    "provides": [
+      "tool",
+      "skills",
+      "service",
+      "ui"
+    ],
+    "application": {
+      "id": "amazon-listing-workbench",
+      "brand": {
+        "name": {
+          "en": "Agnes Ecom",
+          "zh-CN": "Agnes 电商工作台"
+        },
+        "title": {
+          "en": "Amazon Listing Workbench",
+          "zh-CN": "亚马逊商品工作台"
+        }
+      },
+      "presentation": {
+        "navigation": {
+          "entries": [
+            "@local-ecom/amazon-listing#listing-workbench"
+          ]
+        }
+      }
+    }
+  }
+}

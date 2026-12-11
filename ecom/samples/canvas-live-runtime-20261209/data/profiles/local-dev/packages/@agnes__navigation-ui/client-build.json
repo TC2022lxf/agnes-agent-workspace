@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "name": "navigation-ui",
+  "entry": "packages/package-manager/bundled-plugins/navigation-ui/src/presentation.ts",
+  "esbuildVersion": "0.28.2",
+  "inputHash": "sha256-a42a9eeb280187dae64939aca247233a8e697a6d8c9810c2be292c344277dd6f",
+  "inputs": [
+    "packages/package-manager/bundled-plugins/navigation-ui/src/presentation.ts"
+  ],
+  "bytes": 455,
+  "files": {
+    "src/client.js": "sha256-9aeef27c98afcac47f90faa298c10e22b8634072d97b7062b516ac45ca5684ec",
+    "NOTICE": "sha256-a5382a109b12fc82e658fd0905e27558198c1324989f5a02922bea177465338c"
+  }
+}

@@ -516,13 +516,17 @@ export function createClientModuleRegistry(options: ClientModuleRegistryOptions)
   if (options.changed) listeners.add(options.changed)
   const lastRevision = new Map<string, string>()
   const tails = new Map<string, Promise<void>>()
-  const assetPreparations = new Map<
+  // One prepared roster per profile, kept across asset reads. A page opens with a burst of
+  // concurrent document/style reads; re-deriving the roster for each of them re-hashed every
+  // installed tree and serialised the whole burst. The entry is bound to the exact inventory
+  // identity (and archive) it was built from; every read still verifies the snapshot manifest,
+  // the served bytes and the authority boundary, so a stale entry fails closed instead of serving.
+  const preparedRosters = new Map<
     string,
     {
       inventory: InstalledInventory
       archiveId: string | undefined
       directory: string
-      tail: Promise<void> | undefined
       promise: Promise<Reconciled>
     }
   >()
@@ -1226,10 +1230,10 @@ export function createClientModuleRegistry(options: ClientModuleRegistryOptions)
   }
 
   return {
-    list: async (input) => {
-      await pruneGenerationAssets(input)
-      inputs.set(input.profile, input)
-      return serialize(input.profile, async () => {
+    list: async (input) =>
+      serialize(input.profile, async () => {
+        await pruneGenerationAssets(input)
+        inputs.set(input.profile, input)
         const pin = input.sessionId
           ? new RuntimeGenerationSnapshotStore(input.profileDirectory).session(input.sessionId)
           : undefined
@@ -1270,13 +1274,14 @@ export function createClientModuleRegistry(options: ClientModuleRegistryOptions)
       }).catch((error: unknown) => {
         emitResourceFailure(input)
         throw error
-      })
-    },
+      }),
     refresh: (input, reason, packageId) =>
       serialize(input.profile, async () => {
         await pruneGenerationAssets(input)
         inputs.set(input.profile, input)
         const { roster: result } = await reconcile(input, false)
+        // A durable package transition invalidates any roster the page already holds.
+        preparedRosters.delete(input.profile)
         emit({
           profile: input.profile,
           revision: result.revision,
@@ -1301,13 +1306,12 @@ export function createClientModuleRegistry(options: ClientModuleRegistryOptions)
             purpose: input.purpose,
           })
         }
-        const prior = assetPreparations.get(input.profile)
+        const prior = preparedRosters.get(input.profile)
         let preparation: Promise<Reconciled>
         if (
           prior?.inventory === input.inventory &&
           prior.archiveId === input.archive?.id &&
-          prior.directory === input.profileDirectory &&
-          prior.tail === tails.get(input.profile)
+          prior.directory === input.profileDirectory
         )
           preparation = prior.promise
         else {
@@ -1320,17 +1324,20 @@ export function createClientModuleRegistry(options: ClientModuleRegistryOptions)
             inventory: input.inventory,
             archiveId: input.archive?.id,
             directory: input.profileDirectory,
-            tail: tails.get(input.profile),
             promise: preparation,
           }
-          assetPreparations.set(input.profile, pending)
+          preparedRosters.set(input.profile, pending)
+          // Concurrent reads in one burst share this preparation. Once it settles the entry is
+          // dropped, so a later read still re-reconciles and re-verifies the snapshots on disk.
           const clear = () => {
-            if (assetPreparations.get(input.profile) === pending) assetPreparations.delete(input.profile)
+            if (preparedRosters.get(input.profile) === pending) preparedRosters.delete(input.profile)
           }
           preparation.then(clear, clear)
         }
         const prepared = await preparation
-        return await serialize(input.profile, async (): Promise<ClientModuleReadResult> => {
+        // Concurrent reads share the prepared roster but never share the bytes: each one still
+        // verifies its manifest, its own file digest and the current authority boundary below.
+        const finish = async (): Promise<ClientModuleReadResult> => {
           const root = options.snapshotDirectory(input.profile, input.profileDirectory)
           const visible = options.composition?.(input.profile)
           const rows = new Set(
@@ -1375,7 +1382,8 @@ export function createClientModuleRegistry(options: ClientModuleRegistryOptions)
           if (selected.expiresAt !== undefined && clock().getTime() >= selected.expiresAt)
             return { found: false }
           return { found: true, base64: bytes.toString('base64') }
-        })
+        }
+        return await finish()
       } catch {
         return { found: false }
       }
@@ -1390,7 +1398,7 @@ export function createClientModuleRegistry(options: ClientModuleRegistryOptions)
       timers.clear()
       inputs.clear()
       resourceFailures.clear()
-      assetPreparations.clear()
+      preparedRosters.clear()
       listeners.clear()
     },
   }

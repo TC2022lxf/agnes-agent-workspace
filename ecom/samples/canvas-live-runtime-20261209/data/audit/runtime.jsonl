@@ -1,0 +1,12 @@
+{"at":"2026-12-09T14:14:38.390Z","kind":"daemon.started","detail":{"pid":23156}}
+{"at":"2026-12-09T14:17:11.320Z","kind":"worker.exited","detail":{"pid":27300,"exitCode":0}}
+{"at":"2026-12-09T14:17:11.374Z","kind":"daemon.stopped","detail":{"pid":23156}}
+{"at":"2026-12-09T14:17:33.530Z","kind":"daemon.started","detail":{"pid":12028}}
+{"at":"2026-12-09T14:37:40.536Z","kind":"worker.log","detail":{"level":"info"}}
+{"at":"2026-12-09T14:38:40.536Z","kind":"worker.log","detail":{"level":"info"}}
+{"at":"2026-12-09T14:42:01.904Z","kind":"worker.exited","detail":{"pid":10756,"exitCode":0}}
+{"at":"2026-12-09T14:42:01.943Z","kind":"daemon.stopped","detail":{"pid":12028}}
+{"at":"2026-12-09T14:42:26.955Z","kind":"daemon.started","detail":{"pid":40720}}
+{"at":"2026-12-09T14:51:20.496Z","kind":"worker.exited","detail":{"pid":40164,"exitCode":0}}
+{"at":"2026-12-09T14:51:20.559Z","kind":"daemon.stopped","detail":{"pid":40720}}
+{"at":"2026-12-10T03:26:17.065Z","kind":"daemon.started","detail":{"pid":41916}}

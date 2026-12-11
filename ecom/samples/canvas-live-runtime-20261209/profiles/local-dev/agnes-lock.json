@@ -1,0 +1,3121 @@
+{
+  "lockfileVersion": 1,
+  "profile": "local-dev",
+  "resolvedProfileHash": "sha256-07048c3ce7fe1acfa83e99d0febd4114ec61f8872c33dad576929b6b669ce63a",
+  "generatedAt": "2026-12-10T03:26:27.083Z",
+  "generatedBy": {
+    "agnesVersion": "0.0.0"
+  },
+  "packages": {
+    "@agnes/skill-helper": {
+      "version": "0.3.2",
+      "provenance": {
+        "source": {
+          "type": "file",
+          "ref": "file:./bundled-plugins/skill-helper"
+        },
+        "sourceKind": "local-folder",
+        "resolvedLocation": "D:\\agnes-agent-workspace\\packages\\cli\\dist\\local\\bundled-plugins\\skill-helper",
+        "version": "0.3.2",
+        "integrity": "sha256-8cc57810e7e505e5d301395d66ef61a0bab931fa1091318e4330eef460af8c6b",
+        "treeIntegrity": "sha256-8cc57810e7e505e5d301395d66ef61a0bab931fa1091318e4330eef460af8c6b",
+        "signatureVerified": false,
+        "verification": "unverified",
+        "installer": "user",
+        "installedAt": "2026-12-09T14:14:33.492Z",
+        "trustDecision": "confirmed"
+      },
+      "integrity": "sha256-8cc57810e7e505e5d301395d66ef61a0bab931fa1091318e4330eef460af8c6b",
+      "trust": "trusted",
+      "license": "MIT",
+      "state": {
+        "installed": "2026-12-09T14:14:33.492Z",
+        "trusted": "2026-12-09T14:14:33.527Z",
+        "enabled": true
+      },
+      "dependencies": {},
+      "previous": null,
+      "source": {
+        "type": "file",
+        "ref": "file:./bundled-plugins/skill-helper"
+      },
+      "contributions": [],
+      "declaredProvides": [
+        "tool"
+      ],
+      "metadata": {
+        "displayName": "Skills helper",
+        "summary": "Helps create and import reusable Skills through reviewed requests.",
+        "description": "Helps create and import reusable Skills through reviewed requests.",
+        "locales": {
+          "zh-CN": {
+            "displayName": "技能助手",
+            "summary": "通过审核后的请求帮助创建和导入可复用技能。",
+            "description": "通过审核后的请求帮助创建和导入可复用技能。"
+          }
+        }
+      },
+      "treeIntegrity": "sha256-8cc57810e7e505e5d301395d66ef61a0bab931fa1091318e4330eef460af8c6b",
+      "surfaces": [],
+      "trustDecision": {
+        "integrity": "sha256-8cc57810e7e505e5d301395d66ef61a0bab931fa1091318e4330eef460af8c6b",
+        "capabilityHash": "e3de4e5f2da4b8aa2650af5c4f822d397c2dadd7a6695e5071c0444d26a22b01",
+        "decidedAt": "2026-12-09T14:14:33.527Z"
+      }
+    },
+    "@agnes/mcp-helper": {
+      "version": "0.1.2",
+      "provenance": {
+        "source": {
+          "type": "file",
+          "ref": "file:./bundled-plugins/mcp-helper"
+        },
+        "sourceKind": "local-folder",
+        "resolvedLocation": "D:\\agnes-agent-workspace\\packages\\cli\\dist\\local\\bundled-plugins\\mcp-helper",
+        "version": "0.1.2",
+        "integrity": "sha256-c65780c809962e7ccf65579dd2c6a85eb50cecf23da62a6b182af9175bdf84bc",
+        "treeIntegrity": "sha256-c65780c809962e7ccf65579dd2c6a85eb50cecf23da62a6b182af9175bdf84bc",
+        "signatureVerified": false,
+        "verification": "unverified",
+        "installer": "user",
+        "installedAt": "2026-12-09T14:14:33.619Z",
+        "trustDecision": "confirmed"
+      },
+      "integrity": "sha256-c65780c809962e7ccf65579dd2c6a85eb50cecf23da62a6b182af9175bdf84bc",
+      "trust": "trusted",
+      "license": "Apache-2.0",
+      "state": {
+        "installed": "2026-12-09T14:14:33.619Z",
+        "trusted": "2026-12-09T14:14:33.646Z",
+        "enabled": true
+      },
+      "dependencies": {},
+      "previous": null,
+      "source": {
+        "type": "file",
+        "ref": "file:./bundled-plugins/mcp-helper"
+      },
+      "contributions": [],
+      "declaredProvides": [
+        "tool"
+      ],
+      "metadata": {
+        "displayName": "MCP connection helper",
+        "summary": "Helps connect MCP servers through reviewed requests.",
+        "description": "Helps connect MCP servers through reviewed requests.",
+        "locales": {
+          "zh-CN": {
+            "displayName": "MCP 连接助手",
+            "summary": "通过审核后的请求帮助连接 MCP 服务。",
+            "description": "通过审核后的请求帮助连接 MCP 服务。"
+          }
+        }
+      },
+      "treeIntegrity": "sha256-c65780c809962e7ccf65579dd2c6a85eb50cecf23da62a6b182af9175bdf84bc",
+      "surfaces": [],
+      "trustDecision": {
+        "integrity": "sha256-c65780c809962e7ccf65579dd2c6a85eb50cecf23da62a6b182af9175bdf84bc",
+        "capabilityHash": "e3de4e5f2da4b8aa2650af5c4f822d397c2dadd7a6695e5071c0444d26a22b01",
+        "decidedAt": "2026-12-09T14:14:33.646Z"
+      }
+    },
+    "@agnes/plugin-helper": {
+      "version": "0.2.45",
+      "provenance": {
+        "source": {
+          "type": "file",
+          "ref": "file:./bundled-plugins/plugin-helper"
+        },
+        "sourceKind": "local-folder",
+        "resolvedLocation": "D:\\agnes-agent-workspace\\packages\\cli\\dist\\local\\bundled-plugins\\plugin-helper",
+        "version": "0.2.45",
+        "integrity": "sha256-93549c47de71a8498ba9ff4256ac45f11367b3b3b564622b4a707eecde8fb890",
+        "treeIntegrity": "sha256-93549c47de71a8498ba9ff4256ac45f11367b3b3b564622b4a707eecde8fb890",
+        "signatureVerified": false,
+        "verification": "unverified",
+        "installer": "user",
+        "installedAt": "2026-12-09T14:14:33.772Z",
+        "trustDecision": "confirmed"
+      },
+      "integrity": "sha256-93549c47de71a8498ba9ff4256ac45f11367b3b3b564622b4a707eecde8fb890",
+      "trust": "trusted",
+      "license": "Apache-2.0",
+      "state": {
+        "installed": "2026-12-09T14:14:33.772Z",
+        "trusted": "2026-12-09T14:14:33.804Z",
+        "enabled": true
+      },
+      "dependencies": {},
+      "previous": null,
+      "source": {
+        "type": "file",
+        "ref": "file:./bundled-plugins/plugin-helper"
+      },
+      "contributions": [],
+      "declaredProvides": [
+        "tool"
+      ],
+      "metadata": {
+        "displayName": "Plugin helper",
+        "summary": "Helps draft, test and submit plugins for human review.",
+        "description": "Helps draft, test and submit plugins for human review.",
+        "locales": {
+          "zh-CN": {
+            "displayName": "插件助手",
+            "summary": "帮助编写、测试插件并提交人工审阅。",
+            "description": "帮助编写、测试插件并提交人工审阅。"
+          }
+        }
+      },
+      "treeIntegrity": "sha256-93549c47de71a8498ba9ff4256ac45f11367b3b3b564622b4a707eecde8fb890",
+      "surfaces": [],
+      "trustDecision": {
+        "integrity": "sha256-93549c47de71a8498ba9ff4256ac45f11367b3b3b564622b4a707eecde8fb890",
+        "capabilityHash": "e3de4e5f2da4b8aa2650af5c4f822d397c2dadd7a6695e5071c0444d26a22b01",
+        "decidedAt": "2026-12-09T14:14:33.804Z"
+      }
+    },
+    "@agnes/goal-ui": {
+      "version": "0.1.2",
+      "provenance": {
+        "source": {
+          "type": "file",
+          "ref": "file:./bundled-plugins/goal-ui"
+        },
+        "sourceKind": "local-folder",
+        "resolvedLocation": "D:\\agnes-agent-workspace\\packages\\cli\\dist\\local\\bundled-plugins\\goal-ui",
+        "version": "0.1.2",
+        "integrity": "sha256-ce8eea0e1a34814862755d00ab330ffb74bdc37d4f65f111d83db0d1d18cc743",
+        "treeIntegrity": "sha256-ce8eea0e1a34814862755d00ab330ffb74bdc37d4f65f111d83db0d1d18cc743",
+        "signatureVerified": false,
+        "verification": "unverified",
+        "installer": "user",
+        "installedAt": "2026-12-09T14:14:33.906Z",
+        "trustDecision": "confirmed"
+      },
+      "integrity": "sha256-ce8eea0e1a34814862755d00ab330ffb74bdc37d4f65f111d83db0d1d18cc743",
+      "trust": "trusted",
+      "license": "Apache-2.0",
+      "state": {
+        "installed": "2026-12-09T14:14:33.906Z",
+        "trusted": "2026-12-09T14:14:33.939Z",
+        "enabled": true
+      },
+      "dependencies": {},
+      "previous": null,
+      "source": {
+        "type": "file",
+        "ref": "file:./bundled-plugins/goal-ui"
+      },
+      "contributions": [
+        {
+          "kind": "client",
+          "id": "plugin/bea5ba28a851940c",
+          "rowId": "ext:goal-ui/main",
+          "path": "./src/agnes.client.json",
+          "client": {
+            "requiresBackendRows": [
+              "ext:agnes/goal"
+            ],
+            "lifetime": "profile",
+            "presentationRoles": [
+              "goal"
+            ],
+            "id": "goal-ui",
+            "entry": "client.js",
+            "styles": [],
+            "slots": [],
+            "slotCatalogVersion": "dsh-client-slots/v1",
+            "services": [],
+            "projections": []
+          }
+        }
+      ],
+      "declaredProvides": [
+        "ui"
+      ],
+      "metadata": {
+        "displayName": "Goals and progress",
+        "summary": "Set a task goal, follow progress and control the task.",
+        "description": "Set a task goal, follow progress and control the task.",
+        "locales": {
+          "zh-CN": {
+            "displayName": "目标与进度",
+            "summary": "设定任务目标、查看进度并控制任务。",
+            "description": "设定任务目标、查看进度并控制任务。"
+          }
+        }
+      },
+      "declaredCapabilities": {
+        "ui": true
+      },
+      "treeIntegrity": "sha256-ce8eea0e1a34814862755d00ab330ffb74bdc37d4f65f111d83db0d1d18cc743",
+      "surfaces": [],
+      "trustDecision": {
+        "integrity": "sha256-ce8eea0e1a34814862755d00ab330ffb74bdc37d4f65f111d83db0d1d18cc743",
+        "capabilityHash": "c3fbaa9d8fd12ca58edbb41d8f5df0458081cce5a7b24c9f41d75519d92a5e13",
+        "decidedAt": "2026-12-09T14:14:33.939Z"
+      }
+    },
+    "@agnes/interaction-ui": {
+      "version": "0.1.3",
+      "provenance": {
+        "source": {
+          "type": "file",
+          "ref": "file:./bundled-plugins/interaction-ui"
+        },
+        "sourceKind": "local-folder",
+        "resolvedLocation": "D:\\agnes-agent-workspace\\packages\\cli\\dist\\local\\bundled-plugins\\interaction-ui",
+        "version": "0.1.3",
+        "integrity": "sha256-e425d7260f536a2fb61edc7bc3d933cd47f8289016cf645fdbd531e32ac594d8",
+        "treeIntegrity": "sha256-e425d7260f536a2fb61edc7bc3d933cd47f8289016cf645fdbd531e32ac594d8",
+        "signatureVerified": false,
+        "verification": "unverified",
+        "installer": "user",
+        "installedAt": "2026-12-09T14:14:34.035Z",
+        "trustDecision": "confirmed"
+      },
+      "integrity": "sha256-e425d7260f536a2fb61edc7bc3d933cd47f8289016cf645fdbd531e32ac594d8",
+      "trust": "trusted",
+      "license": "Apache-2.0",
+      "state": {
+        "installed": "2026-12-09T14:14:34.035Z",
+        "trusted": "2026-12-09T14:14:34.069Z",
+        "enabled": true
+      },
+      "dependencies": {},
+      "previous": null,
+      "source": {
+        "type": "file",
+        "ref": "file:./bundled-plugins/interaction-ui"
+      },
+      "contributions": [
+        {
+          "kind": "client",
+          "id": "plugin/c71cd79c4ce794f1",
+          "rowId": "ext:interaction-ui/main",
+          "path": "./src/agnes.client.json",
+          "client": {
+            "requiresBackendRows": [
+              "ext:agnes/intelligent-ui"
+            ],
+            "lifetime": "profile",
+            "presentationRoles": [
+              "interaction"
+            ],
+            "id": "interaction-ui",
+            "entry": "client.js",
+            "styles": [],
+            "slots": [
+              "conversation.view"
+            ],
+            "slotCatalogVersion": "dsh-client-slots/v1",
+            "services": [],
+            "projections": []
+          }
+        }
+      ],
+      "declaredProvides": [
+        "ui"
+      ],
+      "metadata": {
+        "displayName": "Questions and confirmations",
+        "summary": "Answer questions, confirm actions and review interaction history.",
+        "description": "Answer questions, confirm actions and review interaction history.",
+        "locales": {
+          "zh-CN": {
+            "displayName": "交互与确认",
+            "summary": "在对话中回答问题、确认操作并查看交互记录。",
+            "description": "在对话中回答问题、确认操作并查看交互记录。"
+          }
+        }
+      },
+      "declaredCapabilities": {
+        "ui": true
+      },
+      "treeIntegrity": "sha256-e425d7260f536a2fb61edc7bc3d933cd47f8289016cf645fdbd531e32ac594d8",
+      "surfaces": [],
+      "trustDecision": {
+        "integrity": "sha256-e425d7260f536a2fb61edc7bc3d933cd47f8289016cf645fdbd531e32ac594d8",
+        "capabilityHash": "657bf873e9733598332ff9d1a44612ec3481438809dede892b401ee2c1ef27ab",
+        "decidedAt": "2026-12-09T14:14:34.069Z"
+      }
+    },
+    "@agnes/navigation-ui": {
+      "version": "0.1.1",
+      "provenance": {
+        "source": {
+          "type": "file",
+          "ref": "file:./bundled-plugins/navigation-ui"
+        },
+        "sourceKind": "local-folder",
+        "resolvedLocation": "D:\\agnes-agent-workspace\\packages\\cli\\dist\\local\\bundled-plugins\\navigation-ui",
+        "version": "0.1.1",
+        "integrity": "sha256-a12f3b21b0d482ec2c4e78edb12e85c1e6c3450f224db2bf0dc537fd002e1d87",
+        "treeIntegrity": "sha256-a12f3b21b0d482ec2c4e78edb12e85c1e6c3450f224db2bf0dc537fd002e1d87",
+        "signatureVerified": false,
+        "verification": "unverified",
+        "installer": "user",
+        "installedAt": "2026-12-09T14:14:34.167Z",
+        "trustDecision": "confirmed"
+      },
+      "integrity": "sha256-a12f3b21b0d482ec2c4e78edb12e85c1e6c3450f224db2bf0dc537fd002e1d87",
+      "trust": "trusted",
+      "license": "Apache-2.0",
+      "state": {
+        "installed": "2026-12-09T14:14:34.167Z",
+        "trusted": "2026-12-09T14:14:34.205Z",
+        "enabled": true
+      },
+      "dependencies": {},
+      "previous": null,
+      "source": {
+        "type": "file",
+        "ref": "file:./bundled-plugins/navigation-ui"
+      },
+      "contributions": [
+        {
+          "kind": "client",
+          "id": "plugin/90eb7ebc3a15b2c4",
+          "rowId": "ext:navigation-ui/main",
+          "path": "./src/agnes.client.json",
+          "client": {
+            "lifetime": "profile",
+            "presentationRoles": [
+              "navigation"
+            ],
+            "id": "navigation-ui",
+            "entry": "client.js",
+            "styles": [],
+            "slots": [
+              "sidebar",
+              "ui:sidebar"
+            ],
+            "slotCatalogVersion": "dsh-client-slots/v1",
+            "services": [],
+            "projections": []
+          }
+        }
+      ],
+      "declaredProvides": [
+        "ui"
+      ],
+      "metadata": {
+        "displayName": "Navigation presentation",
+        "summary": "Default history, workspace and navigation presentation.",
+        "description": "Default history, workspace and navigation presentation.",
+        "locales": {
+          "zh-CN": {
+            "displayName": "导航呈现",
+            "summary": "默认对话历史、工作区与导航呈现。",
+            "description": "默认对话历史、工作区与导航呈现。"
+          }
+        }
+      },
+      "declaredCapabilities": {
+        "ui": true
+      },
+      "treeIntegrity": "sha256-a12f3b21b0d482ec2c4e78edb12e85c1e6c3450f224db2bf0dc537fd002e1d87",
+      "surfaces": [],
+      "trustDecision": {
+        "integrity": "sha256-a12f3b21b0d482ec2c4e78edb12e85c1e6c3450f224db2bf0dc537fd002e1d87",
+        "capabilityHash": "597a8730fac4ad69b8e60a4291e81e864016acfa7a4d7165ef1af3d742e35e1f",
+        "decidedAt": "2026-12-09T14:14:34.205Z"
+      }
+    },
+    "@agnes/conversation-ui": {
+      "version": "0.1.1",
+      "provenance": {
+        "source": {
+          "type": "file",
+          "ref": "file:./bundled-plugins/conversation-ui"
+        },
+        "sourceKind": "local-folder",
+        "resolvedLocation": "D:\\agnes-agent-workspace\\packages\\cli\\dist\\local\\bundled-plugins\\conversation-ui",
+        "version": "0.1.1",
+        "integrity": "sha256-8fc13abaf86da70abbe4019cf51c870fec5d0055f5dfd1a77ce42ca67648fcfa",
+        "treeIntegrity": "sha256-8fc13abaf86da70abbe4019cf51c870fec5d0055f5dfd1a77ce42ca67648fcfa",
+        "signatureVerified": false,
+        "verification": "unverified",
+        "installer": "user",
+        "installedAt": "2026-12-09T14:14:34.316Z",
+        "trustDecision": "confirmed"
+      },
+      "integrity": "sha256-8fc13abaf86da70abbe4019cf51c870fec5d0055f5dfd1a77ce42ca67648fcfa",
+      "trust": "trusted",
+      "license": "Apache-2.0",
+      "state": {
+        "installed": "2026-12-09T14:14:34.316Z",
+        "trusted": "2026-12-09T14:14:34.352Z",
+        "enabled": true
+      },
+      "dependencies": {},
+      "previous": null,
+      "source": {
+        "type": "file",
+        "ref": "file:./bundled-plugins/conversation-ui"
+      },
+      "contributions": [
+        {
+          "kind": "client",
+          "id": "plugin/80485bfc1aca4461",
+          "rowId": "ext:conversation-ui/main",
+          "path": "./src/agnes.client.json",
+          "client": {
+            "lifetime": "profile",
+            "presentationRoles": [
+              "composer",
+              "conversation"
+            ],
+            "id": "conversation-ui",
+            "entry": "client.js",
+            "styles": [],
+            "slots": [
+              "conversation.chat.node",
+              "conversation.composer.bar",
+              "conversation.session",
+              "conversation.session.header",
+              "conversation.view",
+              "main.conversation",
+              "tool.call.toolview",
+              "ui:composer",
+              "ui:conversation",
+              "ui:transcript"
+            ],
+            "slotCatalogVersion": "dsh-client-slots/v1",
+            "services": [],
+            "projections": []
+          }
+        }
+      ],
+      "declaredProvides": [
+        "ui"
+      ],
+      "metadata": {
+        "displayName": "Conversation presentation",
+        "summary": "Default conversation frame, transcript and independently selected composer.",
+        "description": "Default conversation frame, transcript and independently selected composer.",
+        "locales": {
+          "zh-CN": {
+            "displayName": "对话呈现",
+            "summary": "默认对话框架、转录与可独立选择的输入框。",
+            "description": "默认对话框架、转录与可独立选择的输入框。"
+          }
+        }
+      },
+      "declaredCapabilities": {
+        "ui": true
+      },
+      "treeIntegrity": "sha256-8fc13abaf86da70abbe4019cf51c870fec5d0055f5dfd1a77ce42ca67648fcfa",
+      "surfaces": [],
+      "trustDecision": {
+        "integrity": "sha256-8fc13abaf86da70abbe4019cf51c870fec5d0055f5dfd1a77ce42ca67648fcfa",
+        "capabilityHash": "e0c46cd1c71b71b83b7dfdb88e2739647401bf61b4cc705999b3c7fd0727c6b8",
+        "decidedAt": "2026-12-09T14:14:34.352Z"
+      }
+    },
+    "@agnes/deliverables-ui": {
+      "version": "0.1.6",
+      "provenance": {
+        "source": {
+          "type": "file",
+          "ref": "file:./bundled-plugins/deliverables-ui"
+        },
+        "sourceKind": "local-folder",
+        "resolvedLocation": "D:\\agnes-agent-workspace\\packages\\cli\\dist\\local\\bundled-plugins\\deliverables-ui",
+        "version": "0.1.6",
+        "integrity": "sha256-f21e153056530250d2c19dadd15ada24c6d140b9f336ea3305dd50ca61c4c381",
+        "treeIntegrity": "sha256-f21e153056530250d2c19dadd15ada24c6d140b9f336ea3305dd50ca61c4c381",
+        "signatureVerified": false,
+        "verification": "unverified",
+        "installer": "user",
+        "installedAt": "2026-12-09T14:14:34.527Z",
+        "trustDecision": "confirmed"
+      },
+      "integrity": "sha256-f21e153056530250d2c19dadd15ada24c6d140b9f336ea3305dd50ca61c4c381",
+      "trust": "trusted",
+      "license": "Apache-2.0",
+      "state": {
+        "installed": "2026-12-09T14:14:34.527Z",
+        "trusted": "2026-12-09T14:14:34.580Z",
+        "enabled": true
+      },
+      "dependencies": {},
+      "previous": null,
+      "source": {
+        "type": "file",
+        "ref": "file:./bundled-plugins/deliverables-ui"
+      },
+      "contributions": [
+        {
+          "kind": "client",
+          "id": "plugin/ca4d0f84821961f1",
+          "rowId": "ext:deliverables-ui/main",
+          "path": "./src/agnes.client.json",
+          "client": {
+            "lifetime": "profile",
+            "presentationRoles": [
+              "deliverables"
+            ],
+            "id": "deliverables-ui",
+            "entry": "client.js",
+            "styles": [],
+            "slots": [
+              "conversation.chat.turnTail"
+            ],
+            "slotCatalogVersion": "dsh-client-slots/v1",
+            "services": [],
+            "projections": []
+          }
+        }
+      ],
+      "declaredProvides": [
+        "ui"
+      ],
+      "metadata": {
+        "displayName": "Files and deliverables",
+        "summary": "View generated files, their history and the deliverables panel.",
+        "description": "View generated files, their history and the deliverables panel.",
+        "locales": {
+          "zh-CN": {
+            "displayName": "交付物展示",
+            "summary": "查看生成的文件、文件历史和交付物面板。",
+            "description": "查看生成的文件、文件历史和交付物面板。"
+          }
+        }
+      },
+      "declaredCapabilities": {
+        "ui": true
+      },
+      "treeIntegrity": "sha256-f21e153056530250d2c19dadd15ada24c6d140b9f336ea3305dd50ca61c4c381",
+      "surfaces": [],
+      "trustDecision": {
+        "integrity": "sha256-f21e153056530250d2c19dadd15ada24c6d140b9f336ea3305dd50ca61c4c381",
+        "capabilityHash": "91965f1d4d3d8fe5dc93070ea619870056574127d6e59384d217e73c598a31ee",
+        "decidedAt": "2026-12-09T14:14:34.580Z"
+      }
+    },
+    "@agnes/design-view": {
+      "version": "0.1.0",
+      "provenance": {
+        "source": {
+          "type": "file",
+          "ref": "file:./bundled-plugins/design-view"
+        },
+        "sourceKind": "local-folder",
+        "resolvedLocation": "D:\\agnes-agent-workspace\\packages\\cli\\dist\\local\\bundled-plugins\\design-view",
+        "version": "0.1.0",
+        "integrity": "sha256-a13a604ce068250a058861f2f45285dd7aefb9a3727f243c5feeeb531a5df2b5",
+        "treeIntegrity": "sha256-a13a604ce068250a058861f2f45285dd7aefb9a3727f243c5feeeb531a5df2b5",
+        "signatureVerified": false,
+        "verification": "unverified",
+        "installer": "user",
+        "installedAt": "2026-12-09T14:14:34.767Z",
+        "trustDecision": "confirmed"
+      },
+      "integrity": "sha256-a13a604ce068250a058861f2f45285dd7aefb9a3727f243c5feeeb531a5df2b5",
+      "trust": "trusted",
+      "license": "Apache-2.0",
+      "state": {
+        "installed": "2026-12-09T14:14:34.767Z",
+        "trusted": "2026-12-09T14:14:34.819Z",
+        "enabled": true
+      },
+      "dependencies": {},
+      "previous": null,
+      "source": {
+        "type": "file",
+        "ref": "file:./bundled-plugins/design-view"
+      },
+      "contributions": [
+        {
+          "kind": "client",
+          "id": "plugin/fa630dd70738a773",
+          "rowId": "ext:design-view/main",
+          "path": "./src/agnes.client.json",
+          "client": {
+            "lifetime": "profile",
+            "id": "design-view",
+            "entry": "client.js",
+            "styles": [
+              "design-view.css"
+            ],
+            "slots": [],
+            "slotCatalogVersion": "dsh-client-slots/v1",
+            "services": [],
+            "projections": []
+          }
+        }
+      ],
+      "declaredProvides": [
+        "ui"
+      ],
+      "metadata": {
+        "displayName": "Design View",
+        "summary": "Annotate images with numbered pins or boxes and send structured edit instructions to the main agent.",
+        "description": "Generic visual annotation canvas for images in the workbench. Drop numbered pins or draw region boxes, attach reference images, compare versions, and send structured modification intents to the main agent.",
+        "locales": {
+          "zh-CN": {
+            "displayName": "设计视图",
+            "summary": "在图片上落点编号或框选区域、附加参考图，并一键将结构化修改意图发送给主 Agent。",
+            "description": "通用图片标注与修改意图工作台：支持落点编号、区域框选、附加参考图与版本对比，将清晰指令发送给主 Agent 调度生图工具完成编辑。"
+          }
+        }
+      },
+      "declaredCapabilities": {
+        "ui": true
+      },
+      "treeIntegrity": "sha256-a13a604ce068250a058861f2f45285dd7aefb9a3727f243c5feeeb531a5df2b5",
+      "surfaces": [],
+      "trustDecision": {
+        "integrity": "sha256-a13a604ce068250a058861f2f45285dd7aefb9a3727f243c5feeeb531a5df2b5",
+        "capabilityHash": "7d836bd853bffff283f690d22d5f7b8e21bc86119c4b280ee10de514210847d0",
+        "decidedAt": "2026-12-09T14:14:34.819Z"
+      }
+    },
+    "@agnes/document-reader": {
+      "version": "0.1.4",
+      "provenance": {
+        "source": {
+          "type": "file",
+          "ref": "file:./bundled-plugins/document-reader"
+        },
+        "sourceKind": "local-folder",
+        "resolvedLocation": "D:\\agnes-agent-workspace\\packages\\cli\\dist\\local\\bundled-plugins\\document-reader",
+        "version": "0.1.4",
+        "integrity": "sha256-a378c1911576fe318e702f757e4f6dbeaeeee2cbd2e3a62c670f033c94385d2b",
+        "treeIntegrity": "sha256-a378c1911576fe318e702f757e4f6dbeaeeee2cbd2e3a62c670f033c94385d2b",
+        "signatureVerified": false,
+        "verification": "unverified",
+        "installer": "user",
+        "installedAt": "2026-12-09T14:14:35.230Z",
+        "trustDecision": "confirmed"
+      },
+      "integrity": "sha256-a378c1911576fe318e702f757e4f6dbeaeeee2cbd2e3a62c670f033c94385d2b",
+      "trust": "trusted",
+      "license": "Apache-2.0",
+      "state": {
+        "installed": "2026-12-09T14:14:35.230Z",
+        "trusted": "2026-12-09T14:14:35.331Z",
+        "enabled": true
+      },
+      "dependencies": {},
+      "previous": null,
+      "source": {
+        "type": "file",
+        "ref": "file:./bundled-plugins/document-reader"
+      },
+      "contributions": [],
+      "declaredProvides": [
+        "tool"
+      ],
+      "metadata": {
+        "displayName": "Attachment reader",
+        "summary": "Reads PDF, Word, image text and ZIP attachments offline.",
+        "description": "Reads PDF, Word, image text and ZIP attachments offline.",
+        "locales": {
+          "zh-CN": {
+            "displayName": "附件读取",
+            "summary": "离线读取 PDF、Word、图片文字和 ZIP 附件。",
+            "description": "离线读取 PDF、Word、图片文字和 ZIP 附件。"
+          }
+        }
+      },
+      "treeIntegrity": "sha256-a378c1911576fe318e702f757e4f6dbeaeeee2cbd2e3a62c670f033c94385d2b",
+      "surfaces": [],
+      "trustDecision": {
+        "integrity": "sha256-a378c1911576fe318e702f757e4f6dbeaeeee2cbd2e3a62c670f033c94385d2b",
+        "capabilityHash": "e3de4e5f2da4b8aa2650af5c4f822d397c2dadd7a6695e5071c0444d26a22b01",
+        "decidedAt": "2026-12-09T14:14:35.331Z"
+      }
+    },
+    "@agnes/browser": {
+      "version": "0.1.24",
+      "provenance": {
+        "source": {
+          "type": "file",
+          "ref": "file:./bundled-plugins/browser"
+        },
+        "sourceKind": "local-folder",
+        "resolvedLocation": "D:\\agnes-agent-workspace\\packages\\cli\\dist\\local\\bundled-plugins\\browser",
+        "version": "0.1.24",
+        "integrity": "sha256-816724d48ea148e15f00003ec520a6d9c661514b92a815294de0c9564ebc3206",
+        "treeIntegrity": "sha256-816724d48ea148e15f00003ec520a6d9c661514b92a815294de0c9564ebc3206",
+        "signatureVerified": false,
+        "verification": "unverified",
+        "installer": "user",
+        "installedAt": "2026-12-09T14:14:37.245Z",
+        "trustDecision": "confirmed"
+      },
+      "integrity": "sha256-816724d48ea148e15f00003ec520a6d9c661514b92a815294de0c9564ebc3206",
+      "trust": "trusted",
+      "license": "Apache-2.0",
+      "state": {
+        "installed": "2026-12-09T14:14:37.245Z",
+        "trusted": "2026-12-09T14:14:37.430Z",
+        "enabled": true
+      },
+      "dependencies": {},
+      "previous": null,
+      "source": {
+        "type": "file",
+        "ref": "file:./bundled-plugins/browser"
+      },
+      "contributions": [
+        {
+          "kind": "client",
+          "id": "plugin/fe9696ad55727b1a",
+          "rowId": "ext:browser/main",
+          "path": "./src/agnes.client.json",
+          "client": {
+            "lifetime": "profile",
+            "streams": [
+              "browser.frames",
+              "browser.input",
+              "browser.interaction",
+              "browser.pages",
+              "browser.state"
+            ],
+            "id": "browser",
+            "entry": "client.js",
+            "styles": [
+              "browser.css"
+            ],
+            "slots": [],
+            "slotCatalogVersion": "dsh-client-slots/v1",
+            "services": [
+              "browser.close",
+              "browser.connect",
+              "browser.control",
+              "browser.events",
+              "browser.open",
+              "browser.pages",
+              "browser.status",
+              "browser.stream",
+              "browser.view"
+            ],
+            "projections": []
+          }
+        }
+      ],
+      "declaredProvides": [
+        "tool",
+        "ui"
+      ],
+      "metadata": {
+        "displayName": "Built-in browser",
+        "summary": "Shared browser pages for the workbench and AGH, with session isolation and human control.",
+        "description": "Managed Chromium and Playwright. Enabled by the plugin switch by default. Uses explicit session authorization.",
+        "locales": {
+          "zh-CN": {
+            "displayName": "内置浏览器",
+            "summary": "工作台与 AGH 操作同一网页，支持会话隔离和人工接管。",
+            "description": "由插件开关统一管理 Chromium 和 Playwright，默认启用，遵循会话权限。"
+          }
+        }
+      },
+      "declaredCapabilities": {
+        "ui": true,
+        "store": true,
+        "services": [
+          {
+            "name": "browser.control",
+            "kind": "effect",
+            "scope": "session",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "pageId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "mode": {
+                  "enum": [
+                    "human",
+                    "agent"
+                  ]
+                }
+              },
+              "required": [
+                "pageId",
+                "mode"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": false,
+              "replay": "never",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            },
+            "controlLeaseMs": 30000,
+            "controlSessionMs": 300000
+          },
+          {
+            "name": "browser.connect",
+            "kind": "effect",
+            "scope": "session",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": false,
+              "replay": "never",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            },
+            "controlLeaseMs": 30000,
+            "controlSessionMs": 300000
+          },
+          {
+            "name": "browser.view",
+            "kind": "effect",
+            "scope": "session",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "viewId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "pageId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "sequence": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "viewport": {
+                  "type": "object",
+                  "properties": {
+                    "width": {
+                      "type": "integer",
+                      "minimum": 240,
+                      "maximum": 2560
+                    },
+                    "height": {
+                      "type": "integer",
+                      "minimum": 160,
+                      "maximum": 1600
+                    }
+                  },
+                  "required": [
+                    "width",
+                    "height"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "viewId",
+                "pageId",
+                "sequence"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": false,
+              "replay": "never",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "browser.close",
+            "kind": "effect",
+            "scope": "session",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "pageId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                }
+              },
+              "required": [
+                "pageId"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": false,
+              "replay": "never",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "browser.open",
+            "kind": "effect",
+            "scope": "session",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "previewRoot": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": true,
+              "replay": "never",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "browserruntime.configure",
+            "scope": "profile",
+            "kind": "effect",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536,
+            "effectPolicy": {
+              "isDestructive": true,
+              "isOpenWorld": true,
+              "replay": "never",
+              "requiresApproval": "always",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "browserruntime.reconcile",
+            "scope": "profile",
+            "kind": "effect",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536,
+            "effectPolicy": {
+              "isDestructive": true,
+              "isOpenWorld": true,
+              "replay": "never",
+              "requiresApproval": "always",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "browserruntime.retry",
+            "scope": "profile",
+            "kind": "effect",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536,
+            "effectPolicy": {
+              "isDestructive": true,
+              "isOpenWorld": true,
+              "replay": "never",
+              "requiresApproval": "always",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "browser.events",
+            "kind": "query",
+            "scope": "session",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "pageId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "cursor": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "pageId"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536
+          },
+          {
+            "name": "browser.stream",
+            "kind": "query",
+            "scope": "session",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "pageId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "mode": {
+                  "enum": [
+                    "human",
+                    "agent"
+                  ]
+                },
+                "viewId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "displayVersion": {
+                  "type": "integer",
+                  "enum": [
+                    2
+                  ]
+                },
+                "viewport": {
+                  "type": "object",
+                  "properties": {
+                    "width": {
+                      "type": "integer",
+                      "minimum": 240,
+                      "maximum": 2560
+                    },
+                    "height": {
+                      "type": "integer",
+                      "minimum": 160,
+                      "maximum": 1600
+                    }
+                  },
+                  "required": [
+                    "width",
+                    "height"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "pageId"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536
+          },
+          {
+            "name": "browser.pages",
+            "kind": "query",
+            "scope": "session",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536
+          },
+          {
+            "name": "browser.status",
+            "kind": "query",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536
+          },
+          {
+            "name": "browserruntime.check",
+            "scope": "profile",
+            "kind": "query",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536
+          },
+          {
+            "name": "browserruntime.configuration",
+            "scope": "profile",
+            "kind": "query",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536
+          },
+          {
+            "name": "browserruntime.status",
+            "scope": "profile",
+            "kind": "query",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536
+          }
+        ],
+        "streams": [
+          {
+            "name": "browser.interaction",
+            "scope": "session",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "directions": [
+              "inbound",
+              "outbound"
+            ],
+            "lane": "control",
+            "maxFrameBytes": 4096,
+            "maxBufferedBytes": 32768,
+            "maxBytesPerSecond": 122880,
+            "controlService": "browser.connect",
+            "readService": "browser.pages"
+          },
+          {
+            "name": "browser.input",
+            "scope": "session",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "pageId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "mode": {
+                  "enum": [
+                    "human",
+                    "agent"
+                  ]
+                }
+              },
+              "required": [
+                "pageId",
+                "mode"
+              ],
+              "additionalProperties": false
+            },
+            "directions": [
+              "inbound",
+              "outbound"
+            ],
+            "lane": "control",
+            "maxFrameBytes": 4096,
+            "maxBufferedBytes": 32768,
+            "maxBytesPerSecond": 122880,
+            "controlService": "browser.control",
+            "readService": "browser.stream"
+          },
+          {
+            "name": "browser.frames",
+            "scope": "session",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "pageId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "mode": {
+                  "enum": [
+                    "human",
+                    "agent"
+                  ]
+                },
+                "viewId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "displayVersion": {
+                  "type": "integer",
+                  "enum": [
+                    2
+                  ]
+                },
+                "viewport": {
+                  "type": "object",
+                  "properties": {
+                    "width": {
+                      "type": "integer",
+                      "minimum": 240,
+                      "maximum": 2560
+                    },
+                    "height": {
+                      "type": "integer",
+                      "minimum": 160,
+                      "maximum": 1600
+                    }
+                  },
+                  "required": [
+                    "width",
+                    "height"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "pageId"
+              ],
+              "additionalProperties": false
+            },
+            "directions": [
+              "outbound"
+            ],
+            "lane": "media",
+            "maxFrameBytes": 1048000,
+            "maxBufferedBytes": 2097152,
+            "maxBytesPerSecond": 4194304,
+            "readService": "browser.stream"
+          },
+          {
+            "name": "browser.pages",
+            "scope": "session",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "directions": [
+              "outbound"
+            ],
+            "lane": "events",
+            "maxFrameBytes": 4096,
+            "maxBufferedBytes": 32768,
+            "maxBytesPerSecond": 65536,
+            "readService": "browser.pages"
+          },
+          {
+            "name": "browser.state",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "directions": [
+              "outbound"
+            ],
+            "lane": "events",
+            "maxFrameBytes": 4096,
+            "maxBufferedBytes": 32768,
+            "maxBytesPerSecond": 65536
+          }
+        ],
+        "managedServices": [
+          {
+            "id": "browserruntime",
+            "scope": "profile",
+            "artifact": {
+              "kind": "in-process"
+            },
+            "apiVersion": "1.0.0",
+            "healthPath": "/health",
+            "listeners": [],
+            "requires": [],
+            "startupTimeoutMs": 5000,
+            "shutdownTimeoutMs": 5000
+          }
+        ]
+      },
+      "treeIntegrity": "sha256-816724d48ea148e15f00003ec520a6d9c661514b92a815294de0c9564ebc3206",
+      "surfaces": [],
+      "trustDecision": {
+        "integrity": "sha256-816724d48ea148e15f00003ec520a6d9c661514b92a815294de0c9564ebc3206",
+        "capabilityHash": "3944108142e72b04509979f3a412c784d4ea9ca4bf65b6c0f39d0c771fbd0fcb",
+        "decidedAt": "2026-12-09T14:14:37.430Z"
+      }
+    },
+    "@agnes/superagent": {
+      "version": "0.2.5",
+      "provenance": {
+        "source": {
+          "type": "file",
+          "ref": "file:./bundled-plugins/superagent"
+        },
+        "sourceKind": "local-folder",
+        "resolvedLocation": "D:\\agnes-agent-workspace\\packages\\cli\\dist\\local\\bundled-plugins\\superagent",
+        "version": "0.2.5",
+        "integrity": "sha256-a39287f0d90e0401901a057140a2c5b7e34e085597d1ebe110db65037f91f9c2",
+        "treeIntegrity": "sha256-a39287f0d90e0401901a057140a2c5b7e34e085597d1ebe110db65037f91f9c2",
+        "signatureVerified": false,
+        "verification": "unverified",
+        "installer": "user",
+        "installedAt": "2026-12-09T14:14:38.203Z",
+        "trustDecision": "confirmed"
+      },
+      "integrity": "sha256-a39287f0d90e0401901a057140a2c5b7e34e085597d1ebe110db65037f91f9c2",
+      "trust": "trusted",
+      "license": "Apache-2.0",
+      "state": {
+        "installed": "2026-12-09T14:14:38.203Z",
+        "trusted": "2026-12-09T14:14:38.294Z",
+        "enabled": true
+      },
+      "dependencies": {},
+      "previous": null,
+      "source": {
+        "type": "file",
+        "ref": "file:./bundled-plugins/superagent"
+      },
+      "contributions": [
+        {
+          "kind": "client",
+          "id": "plugin/d1215cfcd1af03a1",
+          "rowId": "ext:agnes.superagent/main",
+          "path": "./src/agnes.client.json",
+          "client": {
+            "requiresBackendRows": [
+              "ext:agnes.superagent/main"
+            ],
+            "lifetime": "profile",
+            "homeEntries": [
+              {
+                "id": "superagent",
+                "placement": "primary",
+                "navigation": {
+                  "title": "Superagent",
+                  "titles": {
+                    "zh-CN": "Superagent"
+                  },
+                  "icon": "sparkles",
+                  "order": 35
+                }
+              }
+            ],
+            "id": "superagent",
+            "entry": "client.js",
+            "styles": [
+              "superagent.css"
+            ],
+            "slots": [],
+            "slotCatalogVersion": "dsh-client-slots/v1",
+            "services": [
+              "superagent.decisions.dismiss",
+              "superagent.decisions.list",
+              "superagent.executor.pause",
+              "superagent.models.list",
+              "superagent.overview",
+              "superagent.policy.history",
+              "superagent.policy.sync",
+              "superagent.prompts.get",
+              "superagent.prompts.preview",
+              "superagent.prompts.save",
+              "superagent.search",
+              "superagent.settings.get",
+              "superagent.settings.save",
+              "superagent.setup.check",
+              "superagent.sources.list",
+              "superagent.sources.refreshlabels",
+              "superagent.state",
+              "superagent.threads.get",
+              "superagent.threads.list",
+              "superagent.threads.unsubscribe",
+              "superagent.tickets.get",
+              "superagent.tickets.list",
+              "superagent.tickets.retry",
+              "superagent.tickets.stop",
+              "superagent.triggers.requeue"
+            ],
+            "projections": []
+          }
+        }
+      ],
+      "declaredProvides": [
+        "tool",
+        "service",
+        "bundle"
+      ],
+      "metadata": {
+        "displayName": "Superagent",
+        "summary": "A proactive agent for one GitHub repository: it assesses requests, opens tickets and works each in its own session.",
+        "description": "Installed and enabled by default, waiting for configuration before any source, task or model runs. Once configured, Superagent watches one GitHub repository (and optionally Feishu chats through a configured bot lark-cli wrapper), assesses requests under its policy and turns authorized ones into tickets. Each ticket gets its own directory and a full-access session that commits as the configured agent account and pushes branches named agent/<short name>-<ticket id prefix>; it never merges. It runs with the profile owner's local client, keeps its database in a private platform directory and sends repository and chat content to the configured models.",
+        "locales": {
+          "zh-CN": {
+            "displayName": "Superagent",
+            "summary": "面向单个 GitHub 仓库的主动智能体：研判请求、开工单，并在各自会话中完成。",
+            "description": "默认安装并启用，未配置时等待设置，不监听来源、不启动任务、不调用模型。配置后，Superagent 监听一个 GitHub 仓库（可选通过已配置的机器人 lark-cli 包装程序监听飞书群），按策略研判请求，把获授权的请求转为工单。每张工单有自己的目录和一个完全访问的会话，以配置的智能体账号提交并推送名为 agent/<短名>-<工单 id 前缀> 的分支，从不合并。它以 profile 主人的本地客户端运行，数据库放在平台给的私有目录，并把仓库与聊天内容发给所配置的模型。"
+          }
+        }
+      },
+      "declaredCapabilities": {
+        "store": true,
+        "services": [
+          {
+            "name": "superagent.prompts.save",
+            "kind": "effect",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "config": {},
+                "baseRevision": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "config",
+                "baseRevision"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": false,
+              "replay": "never",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "superagent.settings.save",
+            "kind": "effect",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "block": {
+                  "type": "string",
+                  "pattern": "^(policy|eval|executor|source:[a-z][a-z0-9-]*)$",
+                  "maxLength": 128
+                },
+                "value": {},
+                "revision": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "block",
+                "value",
+                "revision"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": false,
+              "replay": "never",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "superagent.prompts.preview",
+            "kind": "effect",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "config": {}
+              },
+              "required": [
+                "config"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": false,
+              "replay": "never",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "superagent.decisions.dismiss",
+            "kind": "effect",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": false,
+              "replay": "never",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "superagent.tickets.retry",
+            "kind": "effect",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": false,
+              "replay": "never",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "superagent.triggers.requeue",
+            "kind": "effect",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": false,
+              "replay": "never",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "superagent.threads.unsubscribe",
+            "kind": "effect",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                }
+              },
+              "required": [
+                "key"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": false,
+              "replay": "never",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "superagent.executor.pause",
+            "kind": "effect",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "paused": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "paused"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": false,
+              "replay": "never",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "superagent.policy.sync",
+            "kind": "effect",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": true,
+              "replay": "never",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "superagent.sources.refreshlabels",
+            "kind": "effect",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": true,
+              "replay": "never",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "superagent.setup.check",
+            "kind": "effect",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": true,
+              "replay": "never",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "superagent.tickets.stop",
+            "kind": "effect",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576,
+            "effectPolicy": {
+              "isDestructive": true,
+              "isOpenWorld": false,
+              "replay": "never",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "superagent.configure",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536,
+            "kind": "effect",
+            "effectPolicy": {
+              "isDestructive": true,
+              "isOpenWorld": true,
+              "replay": "never",
+              "requiresApproval": "always",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "superagent.reconcile",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536,
+            "kind": "effect",
+            "effectPolicy": {
+              "isDestructive": true,
+              "isOpenWorld": true,
+              "replay": "never",
+              "requiresApproval": "always",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "superagent.retry",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536,
+            "kind": "effect",
+            "effectPolicy": {
+              "isDestructive": true,
+              "isOpenWorld": true,
+              "replay": "never",
+              "requiresApproval": "always",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "superagent.threads.get",
+            "kind": "query",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "before": {
+                  "type": "string",
+                  "maxLength": 1024
+                },
+                "around": {
+                  "type": "string",
+                  "maxLength": 1024
+                }
+              },
+              "required": [
+                "key"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576
+          },
+          {
+            "name": "superagent.threads.list",
+            "kind": "query",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "filter": {
+                  "enum": [
+                    "subscribed",
+                    "evaluating",
+                    "recent",
+                    "all"
+                  ]
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576
+          },
+          {
+            "name": "superagent.tickets.get",
+            "kind": "query",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576
+          },
+          {
+            "name": "superagent.decisions.list",
+            "kind": "query",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "maxLength": 1024
+                },
+                "window": {
+                  "const": "24h"
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576
+          },
+          {
+            "name": "superagent.tickets.list",
+            "kind": "query",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "enum": [
+                    "open",
+                    "person",
+                    "working",
+                    "idle",
+                    "ended"
+                  ]
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576
+          },
+          {
+            "name": "superagent.prompts.get",
+            "kind": "query",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "revision": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576
+          },
+          {
+            "name": "superagent.search",
+            "kind": "query",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "q": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576
+          },
+          {
+            "name": "superagent.models.list",
+            "kind": "query",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576
+          },
+          {
+            "name": "superagent.overview",
+            "kind": "query",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576
+          },
+          {
+            "name": "superagent.policy.history",
+            "kind": "query",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576
+          },
+          {
+            "name": "superagent.settings.get",
+            "kind": "query",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576
+          },
+          {
+            "name": "superagent.sources.list",
+            "kind": "query",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576
+          },
+          {
+            "name": "superagent.state",
+            "kind": "query",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 1048576
+          },
+          {
+            "name": "superagent.check",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536,
+            "kind": "query"
+          },
+          {
+            "name": "superagent.configuration",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536,
+            "kind": "query"
+          },
+          {
+            "name": "superagent.status",
+            "scope": "profile",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 30000,
+            "maxResultBytes": 65536,
+            "kind": "query"
+          }
+        ],
+        "managedServices": [
+          {
+            "id": "superagent",
+            "scope": "profile",
+            "artifact": {
+              "kind": "in-process"
+            },
+            "healthPath": "/health",
+            "listeners": [],
+            "startupTimeoutMs": 30000,
+            "shutdownTimeoutMs": 5000,
+            "apiVersion": "1.0.0",
+            "requires": []
+          }
+        ]
+      },
+      "treeIntegrity": "sha256-a39287f0d90e0401901a057140a2c5b7e34e085597d1ebe110db65037f91f9c2",
+      "surfaces": [],
+      "trustDecision": {
+        "integrity": "sha256-a39287f0d90e0401901a057140a2c5b7e34e085597d1ebe110db65037f91f9c2",
+        "capabilityHash": "c30fd034e39a1156b8a43013865e77bd6dec53b4a62672f2ebe59ac88eed2fc4",
+        "decidedAt": "2026-12-09T14:14:38.294Z"
+      }
+    },
+    "@local-ecom/amazon-compliance": {
+      "version": "0.1.0",
+      "provenance": {
+        "source": {
+          "type": "local",
+          "ref": "local:workspace/amazon-compliance"
+        },
+        "sourceKind": "local-folder",
+        "resolvedLocation": "D:\\agnes-agent-workspace\\.agh\\plugins\\amazon-compliance",
+        "version": "0.1.0",
+        "integrity": "sha256-544336a08a194ae747d6810f23dacb95676c962ddcde5763852420d829f9dad4",
+        "treeIntegrity": "sha256-544336a08a194ae747d6810f23dacb95676c962ddcde5763852420d829f9dad4",
+        "signatureVerified": false,
+        "verification": "unverified",
+        "installer": "user",
+        "installedAt": "2026-12-09T14:14:39.802Z",
+        "trustDecision": "pending"
+      },
+      "integrity": "sha256-544336a08a194ae747d6810f23dacb95676c962ddcde5763852420d829f9dad4",
+      "trust": "trusted",
+      "license": "Apache-2.0",
+      "state": {
+        "installed": "2026-12-09T14:14:39.802Z",
+        "trusted": null,
+        "enabled": false
+      },
+      "dependencies": {},
+      "previous": null,
+      "source": {
+        "type": "local",
+        "ref": "local:workspace/amazon-compliance"
+      },
+      "treeIntegrity": "sha256-544336a08a194ae747d6810f23dacb95676c962ddcde5763852420d829f9dad4",
+      "declaredProvides": [
+        "tool",
+        "skills"
+      ],
+      "contributions": [],
+      "declaredCapabilities": {
+        "model": true,
+        "filesystem": {
+          "read": [
+            "ecom/**",
+            "generated-images/**"
+          ],
+          "write": [
+            "ecom/**"
+          ]
+        }
+      }
+    },
+    "@local-ecom/amazon-listing": {
+      "version": "0.2.0",
+      "provenance": {
+        "source": {
+          "type": "local",
+          "ref": "local:workspace/amazon-listing"
+        },
+        "sourceKind": "local-folder",
+        "resolvedLocation": "D:\\agnes-agent-workspace\\.agh\\plugins\\amazon-listing",
+        "version": "0.2.0",
+        "integrity": "sha256-e477c29303c6d0122d098899482da43c6baebac33bb153c8d787da50d492ca50",
+        "treeIntegrity": "sha256-e477c29303c6d0122d098899482da43c6baebac33bb153c8d787da50d492ca50",
+        "signatureVerified": false,
+        "verification": "unverified",
+        "installer": "user",
+        "installedAt": "2026-12-09T14:14:41.201Z",
+        "trustDecision": "pending"
+      },
+      "integrity": "sha256-e477c29303c6d0122d098899482da43c6baebac33bb153c8d787da50d492ca50",
+      "trust": "trusted",
+      "license": "Apache-2.0",
+      "state": {
+        "installed": "2026-12-09T14:14:41.201Z",
+        "trusted": null,
+        "enabled": false
+      },
+      "dependencies": {},
+      "previous": null,
+      "source": {
+        "type": "local",
+        "ref": "local:workspace/amazon-listing"
+      },
+      "treeIntegrity": "sha256-e477c29303c6d0122d098899482da43c6baebac33bb153c8d787da50d492ca50",
+      "application": {
+        "id": "amazon-listing-workbench",
+        "brand": {
+          "name": {
+            "en": "Agnes Ecom",
+            "zh-CN": "Agnes 电商工作台"
+          },
+          "title": {
+            "en": "Amazon Listing Workbench",
+            "zh-CN": "亚马逊商品工作台"
+          }
+        },
+        "presentation": {
+          "navigation": {
+            "entries": [
+              "@local-ecom/amazon-listing#listing-workbench"
+            ]
+          }
+        }
+      },
+      "declaredProvides": [
+        "tool",
+        "skills",
+        "service",
+        "ui"
+      ],
+      "contributions": [
+        {
+          "kind": "client",
+          "id": "plugin/b9c7544e9bafcb8a",
+          "rowId": "ext:local-ecom/amazon-listing/main",
+          "path": "./client/agnes.client.json",
+          "client": {
+            "lifetime": "profile",
+            "homeEntries": [
+              {
+                "id": "listing-workbench",
+                "placement": "primary"
+              }
+            ],
+            "assets": [],
+            "id": "listing-workbench",
+            "entry": "client.js",
+            "styles": [
+              "styles.css"
+            ],
+            "slots": [
+              "workbench.panel"
+            ],
+            "services": [
+              "listing.draft.check",
+              "listing.draft.list",
+              "listing.draft.patch",
+              "listing.draft.read"
+            ],
+            "projections": [],
+            "publicConfig": {
+              "visualWorkbenchPanelId": "design-view"
+            }
+          }
+        }
+      ],
+      "declaredCapabilities": {
+        "ui": true,
+        "filesystem": {
+          "read": [
+            "ecom/**"
+          ],
+          "write": [
+            "ecom/**"
+          ]
+        },
+        "services": [
+          {
+            "name": "listing.draft.patch",
+            "kind": "effect",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "draftId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "expectedRevision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "summary": {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "patches": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 20,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "target": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "value": {},
+                      "reason": {
+                        "type": "string",
+                        "maxLength": 500
+                      }
+                    },
+                    "required": [
+                      "target",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "draftId",
+                "patches"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 10000,
+            "maxResultBytes": 524288,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": false,
+              "replay": "idempotent",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "listing.draft.check",
+            "kind": "query",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "draftId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "listing": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "candidateImages": {
+                  "type": "array",
+                  "maxItems": 12,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 10000,
+            "maxResultBytes": 262144
+          },
+          {
+            "name": "listing.draft.read",
+            "kind": "query",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "draftId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "draftId"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 10000,
+            "maxResultBytes": 1048576
+          },
+          {
+            "name": "listing.draft.list",
+            "kind": "query",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 10000,
+            "maxResultBytes": 262144
+          }
+        ]
+      }
+    },
+    "@local/canvas-studio": {
+      "version": "0.1.0",
+      "provenance": {
+        "source": {
+          "type": "file",
+          "ref": "file:D:/agnes-agent-workspace/.agh/plugins/canvas-studio"
+        },
+        "sourceKind": "local-folder",
+        "resolvedLocation": "D:\\agnes-agent-workspace\\.agh\\plugins\\canvas-studio",
+        "version": "0.1.0",
+        "integrity": "sha256-a740d6dcf8d33c932bb83837f3af97d2aa4a5c875658a4d87a9f9bec96dada1b",
+        "treeIntegrity": "sha256-a740d6dcf8d33c932bb83837f3af97d2aa4a5c875658a4d87a9f9bec96dada1b",
+        "signatureVerified": false,
+        "verification": "unverified",
+        "installer": "user",
+        "installedAt": "2026-12-09T14:23:41.746Z",
+        "trustDecision": "confirmed"
+      },
+      "integrity": "sha256-a740d6dcf8d33c932bb83837f3af97d2aa4a5c875658a4d87a9f9bec96dada1b",
+      "trust": "trusted",
+      "license": "Apache-2.0",
+      "state": {
+        "installed": "2026-12-09T14:14:41.559Z",
+        "trusted": "2026-12-09T14:23:41.746Z",
+        "enabled": true
+      },
+      "dependencies": {},
+      "previous": null,
+      "source": {
+        "type": "file",
+        "ref": "file:D:/agnes-agent-workspace/.agh/plugins/canvas-studio"
+      },
+      "application": {
+        "id": "canvas-studio-app",
+        "brand": {
+          "name": {
+            "en": "Agnes Studio",
+            "zh-CN": "Agnes 创意工作台"
+          },
+          "title": {
+            "en": "Agnes Canvas Studio",
+            "zh-CN": "Agnes 创意画布"
+          }
+        },
+        "presentation": {
+          "navigation": {
+            "entries": [
+              "@local/canvas-studio#canvas-studio"
+            ]
+          }
+        }
+      },
+      "declaredProvides": [
+        "tool",
+        "skills",
+        "service",
+        "ui"
+      ],
+      "contributions": [
+        {
+          "kind": "client",
+          "id": "plugin/02fad063b3d57648",
+          "rowId": "ext:local/canvas-studio/main",
+          "path": "./client/agnes.client.json",
+          "client": {
+            "lifetime": "profile",
+            "homeEntries": [
+              {
+                "id": "canvas-studio",
+                "placement": "primary",
+                "navigation": {
+                  "title": "Canvas Studio",
+                  "titles": {
+                    "zh-CN": "创意画布"
+                  },
+                  "icon": "layers",
+                  "order": 40
+                }
+              }
+            ],
+            "assets": [],
+            "id": "canvas-studio",
+            "entry": "client.js",
+            "styles": [
+              "styles.css"
+            ],
+            "slots": [],
+            "services": [
+              "canvas.asset",
+              "canvas.create",
+              "canvas.delete",
+              "canvas.import",
+              "canvas.list",
+              "canvas.read",
+              "canvas.save"
+            ],
+            "projections": []
+          }
+        }
+      ],
+      "declaredCapabilities": {
+        "ui": true,
+        "filesystem": {
+          "read": [
+            ".agh/canvases/**",
+            "ecom/**",
+            "generated-images/**"
+          ],
+          "write": [
+            ".agh/canvases/**"
+          ]
+        },
+        "services": [
+          {
+            "name": "canvas.import",
+            "kind": "effect",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "canvasId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "draftId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "paths": {
+                  "type": "array",
+                  "maxItems": 24,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  }
+                },
+                "upload": {
+                  "type": "object",
+                  "properties": {
+                    "fileName": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "mimeType": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "base64": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 8388608
+                    },
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "fileName",
+                    "mimeType",
+                    "base64"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "canvasId"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 15000,
+            "maxResultBytes": 1048576,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": false,
+              "replay": "idempotent",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "canvas.save",
+            "kind": "effect",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "canvasId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "expectedRevision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "viewport": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "zoom": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "items": {
+                  "type": "array",
+                  "maxItems": 200,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                },
+                "edges": {
+                  "type": "array",
+                  "maxItems": 400,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              },
+              "required": [
+                "canvasId"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 15000,
+            "maxResultBytes": 1048576,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": false,
+              "replay": "idempotent",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "canvas.create",
+            "kind": "effect",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "canvasId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "importDraftId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "importGeneratedImages": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 15000,
+            "maxResultBytes": 1048576,
+            "effectPolicy": {
+              "isDestructive": false,
+              "isOpenWorld": false,
+              "replay": "idempotent",
+              "requiresApproval": "never",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "canvas.delete",
+            "kind": "effect",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "canvasId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "canvasId"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 10000,
+            "maxResultBytes": 65536,
+            "effectPolicy": {
+              "isDestructive": true,
+              "isOpenWorld": false,
+              "replay": "idempotent",
+              "requiresApproval": "destructive",
+              "approvalScopes": []
+            }
+          },
+          {
+            "name": "canvas.read",
+            "kind": "query",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "canvasId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "canvasId"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 15000,
+            "maxResultBytes": 1048576
+          },
+          {
+            "name": "canvas.asset",
+            "kind": "query",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "chunkBytes": {
+                  "type": "integer",
+                  "minimum": 16384,
+                  "maximum": 552960
+                }
+              },
+              "required": [
+                "path"
+              ],
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 15000,
+            "maxResultBytes": 1048576
+          },
+          {
+            "name": "canvas.list",
+            "kind": "query",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "outputSchema": {},
+            "timeoutMs": 10000,
+            "maxResultBytes": 524288
+          }
+        ]
+      },
+      "treeIntegrity": "sha256-a740d6dcf8d33c932bb83837f3af97d2aa4a5c875658a4d87a9f9bec96dada1b",
+      "surfaces": [],
+      "trustDecision": {
+        "integrity": "sha256-a740d6dcf8d33c932bb83837f3af97d2aa4a5c875658a4d87a9f9bec96dada1b",
+        "capabilityHash": "aa63e2b82a2738e2a0d662a7e38b3f7c7ced3cc015429a03df166c92f48b6a2a",
+        "decidedAt": "2026-12-09T14:23:41.746Z"
+      }
+    },
+    "@local-ecom/intel": {
+      "version": "0.1.0",
+      "provenance": {
+        "source": {
+          "type": "local",
+          "ref": "local:workspace/ecom-intel"
+        },
+        "sourceKind": "local-folder",
+        "resolvedLocation": "D:\\agnes-agent-workspace\\.agh\\plugins\\ecom-intel",
+        "version": "0.1.0",
+        "integrity": "sha256-5cfbd620bd5865f20679b6e5f792774288ed5fde72120128e12efa09685be885",
+        "treeIntegrity": "sha256-5cfbd620bd5865f20679b6e5f792774288ed5fde72120128e12efa09685be885",
+        "signatureVerified": false,
+        "verification": "unverified",
+        "installer": "user",
+        "installedAt": "2026-12-09T14:14:41.654Z",
+        "trustDecision": "pending"
+      },
+      "integrity": "sha256-5cfbd620bd5865f20679b6e5f792774288ed5fde72120128e12efa09685be885",
+      "trust": "trusted",
+      "license": "Apache-2.0",
+      "state": {
+        "installed": "2026-12-09T14:14:41.654Z",
+        "trusted": null,
+        "enabled": false
+      },
+      "dependencies": {},
+      "previous": null,
+      "source": {
+        "type": "local",
+        "ref": "local:workspace/ecom-intel"
+      },
+      "treeIntegrity": "sha256-5cfbd620bd5865f20679b6e5f792774288ed5fde72120128e12efa09685be885",
+      "declaredProvides": [
+        "tool"
+      ],
+      "contributions": [],
+      "declaredCapabilities": {
+        "filesystem": {
+          "read": [
+            "ecom/**"
+          ]
+        }
+      }
+    },
+    "@local-ecom/workbench": {
+      "version": "0.1.0",
+      "provenance": {
+        "source": {
+          "type": "local",
+          "ref": "local:workspace/ecom-workbench"
+        },
+        "sourceKind": "local-folder",
+        "resolvedLocation": "D:\\agnes-agent-workspace\\.agh\\plugins\\ecom-workbench",
+        "version": "0.1.0",
+        "integrity": "sha256-54ba18570c013e96ee1c4d037239274149259a4a66bfbdc932a63f3f9bf2e457",
+        "treeIntegrity": "sha256-54ba18570c013e96ee1c4d037239274149259a4a66bfbdc932a63f3f9bf2e457",
+        "signatureVerified": false,
+        "verification": "unverified",
+        "installer": "user",
+        "installedAt": "2026-12-10T03:26:27.044Z",
+        "trustDecision": "pending"
+      },
+      "integrity": "sha256-54ba18570c013e96ee1c4d037239274149259a4a66bfbdc932a63f3f9bf2e457",
+      "trust": "trusted",
+      "license": "Apache-2.0",
+      "state": {
+        "installed": "2026-12-10T03:26:27.045Z",
+        "trusted": null,
+        "enabled": false
+      },
+      "dependencies": {
+        "@local/canvas-studio": "0.1.0",
+        "@local-ecom/amazon-listing": "0.2.0"
+      },
+      "previous": null,
+      "source": {
+        "type": "local",
+        "ref": "local:workspace/ecom-workbench"
+      },
+      "treeIntegrity": "sha256-54ba18570c013e96ee1c4d037239274149259a4a66bfbdc932a63f3f9bf2e457",
+      "application": {
+        "id": "ecom-workbench",
+        "presentation": {
+          "navigation": {
+            "entries": [
+              "@local/canvas-studio#canvas-studio",
+              "@local-ecom/amazon-listing#listing-workbench"
+            ]
+          }
+        }
+      },
+      "contributions": [],
+      "metadata": {
+        "displayName": "E-commerce Workbench",
+        "summary": "Opens Canvas Studio and the Amazon Listing Workbench in the same workspace.",
+        "locales": {
+          "zh-CN": {
+            "displayName": "电商工作台",
+            "summary": "在同一个工作区打开创意画布和亚马逊商品工作台。"
+          }
+        },
+        "description": "An application for the installed Canvas Studio and Amazon Listing Workbench pages."
+      },
+      "declaredCapabilities": {}
+    }
+  },
+  "seams": {
+    "approval": {
+      "provider": "local-prompt"
+    },
+    "checkpoint": {
+      "provider": "fs"
+    },
+    "billing": {
+      "provider": "budget"
+    },
+    "verifier": {
+      "provider": "t0"
+    },
+    "repair": {
+      "provider": "default"
+    },
+    "artifacts": {
+      "provider": "local"
+    },
+    "principals": {
+      "provider": "local"
+    }
+  },
+  "provider": {
+    "package": "@agnes/ai",
+    "adapters": [
+      "@agnes/ai"
+    ]
+  },
+  "policySnapshot": {
+    "capabilityCeiling": [
+      "services",
+      "tools",
+      "hooks",
+      "slots",
+      "projections",
+      "events",
+      "resources",
+      "ui",
+      "network",
+      "network.publicRead",
+      "tools.invoke",
+      "artifacts",
+      "subagent",
+      "exec",
+      "filesystem.read",
+      "filesystem.write",
+      "model",
+      "childAgents",
+      "secrets",
+      "credentials",
+      "device",
+      "uiData",
+      "store",
+      "wake",
+      "streams",
+      "managedServices",
+      "sessionWork",
+      "autoTitle"
+    ],
+    "workspacePackages": "require-project-trust"
+  }
+}

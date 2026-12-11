@@ -1,0 +1,185 @@
+{
+  "node": "v24.20.0",
+  "imageCanvas": "canvas-mxg8ufdo",
+  "listingCanvas": "canvas-mxg8uwa1",
+  "services": [
+    {
+      "service": "canvas.list",
+      "sessionId": "4ee1c5d0-55d6-45bd-ba3f-1c6f907f50b4",
+      "status": 200
+    },
+    {
+      "service": "canvas.read",
+      "sessionId": "4ee1c5d0-55d6-45bd-ba3f-1c6f907f50b4",
+      "status": 200
+    },
+    {
+      "service": "canvas.create",
+      "sessionId": "4ee1c5d0-55d6-45bd-ba3f-1c6f907f50b4",
+      "status": 200
+    },
+    {
+      "service": "canvas.save",
+      "sessionId": "4ee1c5d0-55d6-45bd-ba3f-1c6f907f50b4",
+      "status": 200
+    },
+    {
+      "service": "canvas.list",
+      "sessionId": "4ee1c5d0-55d6-45bd-ba3f-1c6f907f50b4",
+      "status": 200
+    },
+    {
+      "service": "canvas.read",
+      "sessionId": "4ee1c5d0-55d6-45bd-ba3f-1c6f907f50b4",
+      "status": 200
+    },
+    {
+      "service": "canvas.import",
+      "sessionId": "4ee1c5d0-55d6-45bd-ba3f-1c6f907f50b4",
+      "status": 200
+    },
+    {
+      "service": "canvas.asset",
+      "sessionId": "4ee1c5d0-55d6-45bd-ba3f-1c6f907f50b4",
+      "status": 200
+    },
+    {
+      "service": "canvas.save",
+      "sessionId": "4ee1c5d0-55d6-45bd-ba3f-1c6f907f50b4",
+      "status": 200
+    },
+    {
+      "service": "canvas.asset",
+      "sessionId": "4ee1c5d0-55d6-45bd-ba3f-1c6f907f50b4",
+      "status": 200
+    },
+    {
+      "service": "canvas.asset",
+      "sessionId": "4ee1c5d0-55d6-45bd-ba3f-1c6f907f50b4",
+      "status": 200
+    },
+    {
+      "service": "canvas.import",
+      "sessionId": "4ee1c5d0-55d6-45bd-ba3f-1c6f907f50b4",
+      "status": 200
+    },
+    {
+      "service": "canvas.asset",
+      "sessionId": "4ee1c5d0-55d6-45bd-ba3f-1c6f907f50b4",
+      "status": 200
+    },
+    {
+      "service": "canvas.save",
+      "sessionId": "4ee1c5d0-55d6-45bd-ba3f-1c6f907f50b4",
+      "status": 200
+    },
+    {
+      "service": "canvas.list",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.read",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.create",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.asset",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.asset",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.save",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.list",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.asset",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.read",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.asset",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.import",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.save",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.import",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.save",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.import",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.asset",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.save",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.asset",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.list",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    },
+    {
+      "service": "canvas.read",
+      "sessionId": "bf2d72c3-65e9-44cb-80a7-40f1c72478a4",
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "agentTurns": 0,
+  "paidCalls": 0,
+  "actualSpendRmb": 0,
+  "download": {
+    "name": "ceramic-cup-window-morning.png",
+    "bytes": 1303378
+  }
+}

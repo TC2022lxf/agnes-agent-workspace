@@ -1,0 +1,33 @@
+{
+  "market": "US",
+  "productFacts": {
+    "brand": "NomadPeak",
+    "capacity": "32 oz",
+    "material": "Food-grade silicone body, PP cap and rim",
+    "mouthDiameter": "2.1 in",
+    "product": "Outdoor collapsible silicone water bottle",
+    "useCases": [
+      "commute",
+      "office",
+      "gym",
+      "travel",
+      "gifting"
+    ],
+    "weight": "about 6.2 oz"
+  },
+  "missingDataPolicy": {
+    "mode": "free_play",
+    "note": "用户无卖点/核心词/竞品ASIN/规格，授权自由发挥；规格为品类常规推断，交付时列为待确认"
+  },
+  "sessionPreferences": [
+    "主推通勤便携与送礼场景，突出折叠后能放进托特包/通勤包",
+    "禁止出现露营场景与露营相关词汇（camp, camping, campsite）",
+    "避免使用 EPA 安全/环保类绝对化声明",
+    "不得使用 cheap 及同类低价定位词",
+    "文案面向美国站买家，英语地道"
+  ],
+  "competitorAsins": [],
+  "draftId": "adv-s2-nomadpeak",
+  "updatedAt": "2026-12-08T10:48:50.700Z",
+  "createdAt": "2026-12-08T10:48:02.910Z"
+}

@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultSeverity": "warning",
+  "strict": false,
+  "title": {
+    "enabled": true,
+    "strict": false,
+    "minChars": 60,
+    "maxChars": 75,
+    "brandFirst": true,
+    "requireColonSeparator": true,
+    "urlRootsBeforeColon": 5,
+    "forbidExtraChars": ["(", ")", "*", "%", "\"", "—"]
+  },
+  "highlights": {
+    "enabled": true,
+    "strict": false,
+    "minChars": 100,
+    "maxChars": 125,
+    "maxRootRepetitionWithTitle": 2,
+    "requireComplementTitle": true
+  },
+  "bullets": {
+    "enabled": true,
+    "strict": false,
+    "minCharsPerBullet": 280,
+    "maxCharsPerBullet": 350,
+    "maxCharSpread": 50,
+    "maxSubheadingWords": 5,
+    "subheadingSeparator": ": ",
+    "forbidTrailingPunctuation": true,
+    "forbidStartWithThis": true,
+    "requireDistinctKeywordTechniques": 5
+  },
+  "description": {
+    "enabled": true,
+    "strict": false,
+    "minChars": 1700,
+    "maxChars": 2000,
+    "plainTextOnly": true,
+    "forbidBulletLists": true,
+    "targetParagraphCount": 4,
+    "paragraphCharGuides": {
+      "opening": [400, 500],
+      "coreScenarios": [800, 1000],
+      "techSpecs": [400, 500],
+      "closingCta": [200, 300]
+    },
+    "threePrinciples": ["scenario_based", "quantified", "emotional_resonance"]
+  },
+  "searchTerms": {
+    "enabled": true,
+    "strict": false,
+    "mode": "official_250_bytes",
+    "requireLowercase": true,
+    "forbidStandalonePrepositions": true,
+    "forbidIntraLineDuplicateRoots": true,
+    "maxCrossLineRootCount": 2,
+    "fiveLineTemplate": {
+      "lines": 5,
+      "minCharsPerLine": 240,
+      "maxCharsPerLine": 250
+    }
+  },
+  "style": {
+    "naturalProfessional": true,
+    "buyerPerspectiveYouYour": true,
+    "maxSentenceWords": 25,
+    "maxPassiveVoiceRatio": 0.2,
+    "aiFriendlinessPrinciples": ["structured", "specific_quantified", "verifiable"],
+    "crossModuleDataConsistency": true
+  },
+  "prohibitedTerms": {
+    "personalBannedWords": ["cheap"],
+    "strict": false
+  },
+  "taskBriefEnforcement": {
+    "enabled": true,
+    "requireExactDesignatedKeywords": true,
+    "forbidDuplicateDesignatedKeywords": true
+  }
+}

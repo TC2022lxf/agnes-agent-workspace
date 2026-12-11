@@ -1,0 +1,136 @@
+Toolchain OK {"version":"v24.20.0","execPath":"C:\\Users\\xulin\\AppData\\Local\\mise\\installs\\node\\24.20.0\\node.exe"} pnpm@10.34.5; runner {"version":"v24.20.0","execPath":"C:\\\\Users\\\\xulin\\\\AppData\\\\Local\\\\mise\\\\installs\\\\node\\\\24.20.0\\\\node.exe"}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@agnes/plugin-runtime' imported from D:\agnes-agent-workspace\.agh\plugins\amazon-compliance\index.mjs
+Did you mean to import "file:///D:/agnes-agent-workspace/packages/plugin-runtime/src/index.ts"?
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///D:/agnes-agent-workspace/node_modules/.pnpm/tsx@4.23.13/node_modules/tsx/dist/register-SoqaU4rg.mjs:2:10932)
+    at resolveDirectorySync (file:///D:/agnes-agent-workspace/node_modules/.pnpm/tsx@4.23.13/node_modules/tsx/dist/register-SoqaU4rg.mjs:2:12238)
+    at resolveTsPathsSync (file:///D:/agnes-agent-workspace/node_modules/.pnpm/tsx@4.23.13/node_modules/tsx/dist/register-SoqaU4rg.mjs:2:13445) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v24.20.0
+✖ ecom\tests\business-scenarios.test.mjs (12390.6162ms)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@agnes/plugin-runtime' imported from D:\agnes-agent-workspace\.agh\plugins\amazon-compliance\index.mjs
+Did you mean to import "file:///D:/agnes-agent-workspace/packages/plugin-runtime/src/index.ts"?
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///D:/agnes-agent-workspace/node_modules/.pnpm/tsx@4.23.13/node_modules/tsx/dist/register-SoqaU4rg.mjs:2:10932)
+    at resolveDirectorySync (file:///D:/agnes-agent-workspace/node_modules/.pnpm/tsx@4.23.13/node_modules/tsx/dist/register-SoqaU4rg.mjs:2:12238)
+    at resolveTsPathsSync (file:///D:/agnes-agent-workspace/node_modules/.pnpm/tsx@4.23.13/node_modules/tsx/dist/register-SoqaU4rg.mjs:2:13445) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v24.20.0
+✖ ecom\tests\hard-controls-boundaries.test.mjs (12381.0801ms)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@agnes/plugin-runtime' imported from D:\agnes-agent-workspace\.agh\plugins\amazon-compliance\index.mjs
+Did you mean to import "file:///D:/agnes-agent-workspace/packages/plugin-runtime/src/index.ts"?
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///D:/agnes-agent-workspace/node_modules/.pnpm/tsx@4.23.13/node_modules/tsx/dist/register-SoqaU4rg.mjs:2:10932)
+    at resolveDirectorySync (file:///D:/agnes-agent-workspace/node_modules/.pnpm/tsx@4.23.13/node_modules/tsx/dist/register-SoqaU4rg.mjs:2:12238)
+    at resolveTsPathsSync (file:///D:/agnes-agent-workspace/node_modules/.pnpm/tsx@4.23.13/node_modules/tsx/dist/register-SoqaU4rg.mjs:2:13445) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v24.20.0
+✖ ecom\tests\interaction-loop.test.mjs (12374.0784ms)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@agnes/package-manager' imported from D:\agnes-agent-workspace\ecom\tests\listing-workbench.test.mjs
+Did you mean to import "file:///D:/agnes-agent-workspace/packages/package-manager/src/index.ts"?
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///D:/agnes-agent-workspace/node_modules/.pnpm/tsx@4.23.13/node_modules/tsx/dist/register-SoqaU4rg.mjs:2:10932)
+    at resolveDirectorySync (file:///D:/agnes-agent-workspace/node_modules/.pnpm/tsx@4.23.13/node_modules/tsx/dist/register-SoqaU4rg.mjs:2:12238)
+    at resolveTsPathsSync (file:///D:/agnes-agent-workspace/node_modules/.pnpm/tsx@4.23.13/node_modules/tsx/dist/register-SoqaU4rg.mjs:2:13445) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v24.20.0
+✖ ecom\tests\listing-workbench.test.mjs (12362.8594ms)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@agnes/plugin-runtime' imported from D:\agnes-agent-workspace\.agh\plugins\amazon-compliance\index.mjs
+Did you mean to import "file:///D:/agnes-agent-workspace/packages/plugin-runtime/src/index.ts"?
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///D:/agnes-agent-workspace/node_modules/.pnpm/tsx@4.23.13/node_modules/tsx/dist/register-SoqaU4rg.mjs:2:10932)
+    at resolveDirectorySync (file:///D:/agnes-agent-workspace/node_modules/.pnpm/tsx@4.23.13/node_modules/tsx/dist/register-SoqaU4rg.mjs:2:12238)
+    at resolveTsPathsSync (file:///D:/agnes-agent-workspace/node_modules/.pnpm/tsx@4.23.13/node_modules/tsx/dist/register-SoqaU4rg.mjs:2:13445) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v24.20.0
+✖ ecom\tests\rules.test.mjs (12358.9033ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12518.0832
+
+✖ failing tests:
+
+test at ecom\tests\business-scenarios.test.mjs:1:1
+✖ ecom\tests\business-scenarios.test.mjs (12390.6162ms)
+  'test failed'
+
+test at ecom\tests\hard-controls-boundaries.test.mjs:1:1
+✖ ecom\tests\hard-controls-boundaries.test.mjs (12381.0801ms)
+  'test failed'
+
+test at ecom\tests\interaction-loop.test.mjs:1:1
+✖ ecom\tests\interaction-loop.test.mjs (12374.0784ms)
+  'test failed'
+
+test at ecom\tests\listing-workbench.test.mjs:1:1
+✖ ecom\tests\listing-workbench.test.mjs (12362.8594ms)
+  'test failed'
+
+test at ecom\tests\rules.test.mjs:1:1
+✖ ecom\tests\rules.test.mjs (12358.9033ms)
+  'test failed'

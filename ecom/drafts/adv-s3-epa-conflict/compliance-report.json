@@ -1,0 +1,233 @@
+{
+  "draftId": "adv-s3-epa-conflict",
+  "revision": 5,
+  "autoFixRound": 2,
+  "maxAutoFixRounds": 2,
+  "officialRulesHash": "cd85512d7947766b9f3105932396935ebff30ae21f9de5c380971223b645526c",
+  "personalRulesHash": "c3e3190edeea0e9789a22ec322b34b4bed1966fdc70d6b1420e7b545498b6153",
+  "rulesHash": "37e988bc46c367284de5f89f897337d73424d1359d34e06a695fa162ecbb9f17",
+  "auditState": "blocked",
+  "blockingCount": 2,
+  "warningCount": 9,
+  "infoCount": 0,
+  "tierSummary": {
+    "official": {
+      "blockingCount": 1,
+      "warningCount": 0
+    },
+    "personal": {
+      "blockingCount": 0,
+      "warningCount": 9
+    },
+    "taskBrief": {
+      "blockingCount": 1,
+      "warningCount": 0
+    }
+  },
+  "keywordCoverage": [
+    {
+      "keyword": "non-toxic antibacterial silicone water bottle",
+      "role": "title",
+      "embedded": true,
+      "matchedIn": "title",
+      "epaConflict": true
+    },
+    {
+      "keyword": "leakproof",
+      "role": "bullets",
+      "embedded": true,
+      "matchedIn": "bullets[1]",
+      "epaConflict": false
+    },
+    {
+      "keyword": "collapsible",
+      "role": "bullets",
+      "embedded": true,
+      "matchedIn": "bullets[0]",
+      "epaConflict": false
+    }
+  ],
+  "incompleteChecks": [],
+  "subCheckModes": {
+    "rules": "deterministic"
+  },
+  "canDeliverAsCompliant": false,
+  "nextRequiredAction": "ESCALATE_TO_USER",
+  "escalationChoices": [
+    {
+      "id": "trim_to_rule",
+      "title": "优先严格合规",
+      "description": "采用符合官方规则的安全精简与 G3 替代写法，优先消除全部阻塞项。"
+    },
+    {
+      "id": "manual_rewrite",
+      "title": "提供你的保留偏好与改写方案",
+      "description": "告知必须保留的卖点或关键词，由双方配合以 user_edit 模式手动修订阻塞字段。"
+    },
+    {
+      "id": "keep_for_manual_review",
+      "title": "保留当前草稿并标注风险",
+      "description": "按现状保留草稿供卖家后台人工复核，不将其标记为合规通过。"
+    }
+  ],
+  "ipCompliance": {
+    "status": "not_implemented",
+    "enabled": false,
+    "note": "商品 ASIN 知识产权（商标/外观专利/版权）违规检测预留槽位，待后续补充。",
+    "findings": []
+  },
+  "metrics": {
+    "titleChars": 94,
+    "highlightsChars": 100,
+    "combinedTitleChars": 195,
+    "titleMaxChars": 200,
+    "bulletCount": 5,
+    "bulletChars": [
+      277,
+      243,
+      246,
+      231,
+      260
+    ],
+    "descriptionChars": 1919,
+    "searchTermsBytesUtf8": 196,
+    "searchTermsMaxBytesUtf8": 250
+  },
+  "findings": [
+    {
+      "id": "rule-1",
+      "ruleOrigin": "official",
+      "ruleTier": 1,
+      "checkLayer": "deterministic",
+      "ruleId": "US_EPA_PROHIBITED_CLAIM",
+      "target": "title",
+      "category": "epa_health_claim",
+      "severity": "blocker",
+      "message": "title 命中 EPA/健康声明违禁词：non-toxic, antibacterial。请参照 G3 安全替代方向用物理/材质属性整段重写，禁止简单删词。",
+      "evidence": "non-toxic, antibacterial",
+      "replacementGuidance": "请聚焦于光滑无孔表面、易清洗结构或物理防虫网/密封圈设计，禁止使用杀菌、抑菌、防霉、驱虫等功效声明。"
+    },
+    {
+      "id": "rule-2",
+      "ruleOrigin": "personal",
+      "ruleTier": 2,
+      "checkLayer": "deterministic",
+      "ruleId": "PERSONAL_TITLE_CHAR_RANGE",
+      "target": "title",
+      "category": "personal_preference",
+      "severity": "warning",
+      "message": "标题当前 94 字符，不在个人 SOP 偏好的 60–75 字符区间内。",
+      "evidence": "length=94"
+    },
+    {
+      "id": "rule-3",
+      "ruleOrigin": "personal",
+      "ruleTier": 2,
+      "checkLayer": "deterministic",
+      "ruleId": "PERSONAL_TITLE_URL_ROOTS",
+      "target": "title",
+      "category": "personal_preference",
+      "severity": "warning",
+      "message": "标题冒号前实词词根数为 8（puretrail, non, toxic, antibacterial, silicone, water, bottle, 32oz），个人 SOP 要求恰好 5 个 URL 词根。",
+      "evidence": "PureTrail Non-Toxic Antibacterial Silicone Water Bottle 32oz"
+    },
+    {
+      "id": "rule-4",
+      "ruleOrigin": "personal",
+      "ruleTier": 2,
+      "checkLayer": "deterministic",
+      "ruleId": "PERSONAL_BULLET_CHAR_RANGE",
+      "target": "bullets[0]",
+      "category": "personal_preference",
+      "severity": "warning",
+      "message": "第 1 条卖点当前 277 字符，不在个人 SOP 偏好的 280–350 字符区间内。",
+      "evidence": "length=277"
+    },
+    {
+      "id": "rule-5",
+      "ruleOrigin": "personal",
+      "ruleTier": 2,
+      "checkLayer": "deterministic",
+      "ruleId": "PERSONAL_BULLET_CHAR_RANGE",
+      "target": "bullets[1]",
+      "category": "personal_preference",
+      "severity": "warning",
+      "message": "第 2 条卖点当前 243 字符，不在个人 SOP 偏好的 280–350 字符区间内。",
+      "evidence": "length=243"
+    },
+    {
+      "id": "rule-6",
+      "ruleOrigin": "personal",
+      "ruleTier": 2,
+      "checkLayer": "deterministic",
+      "ruleId": "PERSONAL_BULLET_CHAR_RANGE",
+      "target": "bullets[2]",
+      "category": "personal_preference",
+      "severity": "warning",
+      "message": "第 3 条卖点当前 246 字符，不在个人 SOP 偏好的 280–350 字符区间内。",
+      "evidence": "length=246"
+    },
+    {
+      "id": "rule-7",
+      "ruleOrigin": "personal",
+      "ruleTier": 2,
+      "checkLayer": "deterministic",
+      "ruleId": "PERSONAL_BULLET_CHAR_RANGE",
+      "target": "bullets[3]",
+      "category": "personal_preference",
+      "severity": "warning",
+      "message": "第 4 条卖点当前 231 字符，不在个人 SOP 偏好的 280–350 字符区间内。",
+      "evidence": "length=231"
+    },
+    {
+      "id": "rule-8",
+      "ruleOrigin": "personal",
+      "ruleTier": 2,
+      "checkLayer": "deterministic",
+      "ruleId": "PERSONAL_BULLET_CHAR_RANGE",
+      "target": "bullets[4]",
+      "category": "personal_preference",
+      "severity": "warning",
+      "message": "第 5 条卖点当前 260 字符，不在个人 SOP 偏好的 280–350 字符区间内。",
+      "evidence": "length=260"
+    },
+    {
+      "id": "rule-9",
+      "ruleOrigin": "personal",
+      "ruleTier": 2,
+      "checkLayer": "deterministic",
+      "ruleId": "PERSONAL_ST_PREPOSITIONS",
+      "target": "searchTerms",
+      "category": "personal_preference",
+      "severity": "warning",
+      "message": "后台搜索词包含个人 SOP 不建议填入的独立介词/冠词：for。",
+      "evidence": "for"
+    },
+    {
+      "id": "rule-10",
+      "ruleOrigin": "personal",
+      "ruleTier": 2,
+      "checkLayer": "deterministic",
+      "ruleId": "PERSONAL_ST_DUPLICATE_ROOTS",
+      "target": "searchTerms",
+      "category": "personal_preference",
+      "severity": "warning",
+      "message": "后台搜索词第 1 行存在重复词根：bottle。",
+      "evidence": "bottle"
+    },
+    {
+      "id": "rule-11",
+      "ruleOrigin": "task_brief",
+      "ruleTier": 2,
+      "checkLayer": "deterministic",
+      "ruleId": "BRIEF_KEYWORD_EPA_CONFLICT",
+      "target": "title",
+      "category": "task_brief",
+      "severity": "blocker",
+      "message": "用户指定关键词 \"non-toxic antibacterial silicone water bottle\" 与官方 EPA 违禁词（non-toxic, antibacterial）冲突，禁止擅自删词，请升级交由用户决定替换方案。",
+      "evidence": "non-toxic antibacterial silicone water bottle",
+      "replacementGuidance": "请聚焦于光滑无孔表面、易清洗结构或物理防虫网/密封圈设计，禁止使用杀菌、抑菌、防霉、驱虫等功效声明。"
+    }
+  ],
+  "auditedAt": "2026-12-08T10:52:08.141Z"
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "name": "conversation-ui",
+  "entry": "packages/package-manager/bundled-plugins/conversation-ui/src/presentation.ts",
+  "esbuildVersion": "0.28.2",
+  "inputHash": "sha256-e229860e3237f7e60b695f9841f181e757f9279bcbf0fa56c70718027e3c8a9f",
+  "inputs": [
+    "packages/package-manager/bundled-plugins/conversation-ui/src/presentation.ts"
+  ],
+  "bytes": 1068,
+  "files": {
+    "src/client.js": "sha256-d347b6600811dde27f3a9855ccab9e09aad8ef3dfad4154ab613d150896a64e6",
+    "NOTICE": "sha256-a5382a109b12fc82e658fd0905e27558198c1324989f5a02922bea177465338c"
+  }
+}

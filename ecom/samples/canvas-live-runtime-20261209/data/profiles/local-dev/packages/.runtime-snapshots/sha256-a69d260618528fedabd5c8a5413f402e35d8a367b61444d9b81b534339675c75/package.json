@@ -1,0 +1,71 @@
+{
+  "name": "@agnes/design-view",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "src",
+    "README.md",
+    "LICENSE",
+    "client-build.json",
+    "NOTICE"
+  ],
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "id": "ext:design-view/main",
+        "apiRange": "^5.0.0",
+        "runtime": "in-process",
+        "capabilities": {
+          "ui": true
+        },
+        "metadata": {
+          "displayName": "Design View",
+          "summary": "Annotate images with numbered pins or boxes and send structured edit instructions to the main agent.",
+          "description": "Generic visual annotation canvas for images in the workbench. Drop numbered pins or draw region boxes, attach reference images, compare versions, and send structured modification intents to the main agent.",
+          "locales": {
+            "zh-CN": {
+              "displayName": "设计视图",
+              "summary": "在图片上落点编号或框选区域、附加参考图，并一键将结构化修改意图发送给主 Agent。",
+              "description": "通用图片标注与修改意图工作台：支持落点编号、区域框选、附加参考图与版本对比，将清晰指令发送给主 Agent 调度生图工具完成编辑。"
+            }
+          }
+        }
+      }
+    ],
+    "clientDescriptors": [
+      {
+        "rowId": "ext:design-view/main",
+        "path": "./src/agnes.client.json"
+      }
+    ],
+    "metadata": {
+      "displayName": "Design View",
+      "summary": "Annotate images with numbered pins or boxes and send structured edit instructions to the main agent.",
+      "description": "Generic visual annotation canvas for images in the workbench. Drop numbered pins or draw region boxes, attach reference images, compare versions, and send structured modification intents to the main agent.",
+      "locales": {
+        "zh-CN": {
+          "displayName": "设计视图",
+          "summary": "在图片上落点编号或框选区域、附加参考图，并一键将结构化修改意图发送给主 Agent。",
+          "description": "通用图片标注与修改意图工作台：支持落点编号、区域框选、附加参考图与版本对比，将清晰指令发送给主 Agent 调度生图工具完成编辑。"
+        }
+      }
+    },
+    "provides": [
+      "ui"
+    ]
+  },
+  "peerDependencies": {
+    "@agnes/web-client": "0.0.0",
+    "@agnes/web-ui": "0.0.0",
+    "react": "18.3.1"
+  },
+  "devDependencies": {
+    "@agnes/web-client": "workspace:*",
+    "@agnes/web-ui": "workspace:*",
+    "react": "18.3.1"
+  }
+}

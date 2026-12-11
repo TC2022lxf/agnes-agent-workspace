@@ -1,0 +1,64 @@
+{
+  "node": "v24.20.0",
+  "execPath": "C:\\Users\\xulin\\AppData\\Local\\mise\\installs\\node\\24.20.0\\node.exe",
+  "workspaces": {
+    "a": "C:\\Users\\xulin\\AppData\\Local\\Temp\\agnes-canvas-instance-a-TRQ3aK",
+    "b": "C:\\Users\\xulin\\AppData\\Local\\Temp\\agnes-canvas-instance-b-zs7OlT"
+  },
+  "findings": [
+    {
+      "question": "多实例数据存在哪里？",
+      "answer": "画布 JSON 在 <工作区>/.agh/canvases/<canvasId>.json，上传资产在 <工作区>/.agh/canvases/<canvasId>/uploads/。路径由工作区决定，所以不同工作区的两个 AGH 实例天然隔离（已验证）。canvasId 只在其所在工作区内唯一。"
+    },
+    {
+      "question": "两个实例共用同一个工作区会怎样？",
+      "answer": "canvas.save 带 expectedRevision 时，陈旧写入会返回 REVISION_CONFLICT 而不会覆盖（已验证）。但 writeCanvas 是整文件 JSON 覆盖写，没有文件锁；两个存活的 daemon 同时写同一画布、且都没有携带 expectedRevision 时，仍可能出现后写覆盖前写。UI 始终携带 expectedRevision，所以正常交互路径是安全的。"
+    },
+    {
+      "question": "上传文件会互相覆盖吗？",
+      "answer": "不会。上传落盘到各自工作区内的 uploads 目录，同名文件在两个工作区里互不影响（已验证）。"
+    }
+  ],
+  "checks": [
+    {
+      "name": "workspace-isolation-same-canvas-id",
+      "status": "passed",
+      "detail": {
+        "aItems": 1,
+        "bItems": 2
+      }
+    },
+    {
+      "name": "upload-isolation",
+      "status": "passed",
+      "detail": {
+        "uploadsA": [
+          "same-name-mxhk0lao.png"
+        ],
+        "uploadsB": [
+          "same-name-mxhk0laq.png"
+        ]
+      }
+    },
+    {
+      "name": "revision-conflict",
+      "status": "passed",
+      "detail": "REVISION_CONFLICT: expected 1, current is 2"
+    },
+    {
+      "name": "service-cross-workspace",
+      "status": "passed",
+      "detail": {
+        "idsA": [
+          "canvas-conflict",
+          "canvas-cross",
+          "canvas-shared-id"
+        ],
+        "idsB": [
+          "canvas-cross",
+          "canvas-shared-id"
+        ]
+      }
+    }
+  ]
+}

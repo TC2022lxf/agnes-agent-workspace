@@ -1804,17 +1804,18 @@ describe('client module immutable snapshots', () => {
 
   it('reads the roster and module bytes from the settled inventory, and re-checks authority fresh', async () => {
     const files = fixture()
-    const row = installed({
+    let current = installed({
       directory: files.packageDirectory,
       services: ['panel.search'],
       backend: true,
     })
+    const row = current
     const options: Array<{ fresh?: boolean; settled?: boolean } | undefined> = []
     const service = createPackageAdminService({
       manager: {
         inventory: async (_directory: string, requested?: { fresh?: boolean; settled?: boolean }) => {
           options.push(requested)
-          return inventory(row)
+          return inventory(current)
         },
       } as unknown as PackageManager,
       profileDirectory: async () => files.root,
@@ -1835,6 +1836,21 @@ describe('client module immutable snapshots', () => {
       authority,
     )) as { modules: { entryUrl: string }[] }
     expect(options[0]).toEqual({ settled: true })
+    expect(options.every((requested) => requested?.settled === true)).toBe(true)
+    // A page opens with a burst of concurrent document/style reads for one roster. They must all
+    // serve the same verified bytes, and none may fall back to an unverified inventory.
+    const burst = await Promise.all(
+      Array.from({ length: 4 }, () =>
+        service.call(
+          '_agnes/v1/clientModules.read',
+          { profile: 'local-dev', path: listed.modules[0]!.entryUrl, purpose: 'document' },
+          authority,
+        ),
+      ),
+    )
+    expect(burst).toEqual(Array.from({ length: 4 }, () => burst[0]))
+    expect(burst[0]).toMatchObject({ found: true })
+    expect(options.every((requested) => requested?.settled === true)).toBe(true)
     options.length = 0
     await service.call(
       '_agnes/v1/clientModules.read',
@@ -1842,6 +1858,7 @@ describe('client module immutable snapshots', () => {
       authority,
     )
     expect(options[0]).toEqual({ settled: true })
+    expect(options.every((requested) => requested?.settled === true)).toBe(true)
     options.length = 0
     await service
       .call(
@@ -1859,6 +1876,15 @@ describe('client module immutable snapshots', () => {
       .catch(() => undefined)
     // The service call rebuilds its roster from a verifying read, never from the settled one.
     expect(options.filter((requested) => requested?.settled === true)).toEqual([])
+    // A changed inventory is a different roster: the retained preparation must never answer for it.
+    current = { ...row, entry: { ...row.entry, integrity: `sha256-${'7'.repeat(64)}` } }
+    expect(
+      await service.call(
+        '_agnes/v1/clientModules.read',
+        { profile: 'local-dev', path: listed.modules[0]!.entryUrl, purpose: 'document' },
+        authority,
+      ),
+    ).toEqual({ found: false })
   })
 
   it('serves list/read through the shared PackageAdmin RPC handler', async () => {

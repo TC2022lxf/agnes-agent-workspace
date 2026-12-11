@@ -1,0 +1,270 @@
+{
+  "node": "v24.20.0",
+  "execPath": "C:\\Users\\xulin\\AppData\\Local\\mise\\installs\\node\\24.20.0\\node.exe",
+  "startedAt": "2026-12-10T12:42:18.368Z",
+  "drafts": [
+    "real-s1-peakstride",
+    "real-s2-campfold",
+    "real-s3-audit-b0g357",
+    "real-s4-boundary",
+    "adv-s2-nomadpeak",
+    "adv-s3-epa-conflict"
+  ],
+  "images": [
+    {
+      "name": "matcha-bowl-minimal-wood-table.png",
+      "bytes": 1411588
+    },
+    {
+      "name": "latte-minimal-wood-table.png",
+      "bytes": 1397452
+    },
+    {
+      "name": "ceramic-cup-window-morning.png",
+      "bytes": 1303378
+    },
+    {
+      "name": "iced-americano-minimal.png",
+      "bytes": 1077604
+    },
+    {
+      "name": "latte-minimal-wood-cookie.png",
+      "bytes": 609622
+    },
+    {
+      "name": "ceramic-cup-white-hero.png",
+      "bytes": 492815
+    }
+  ],
+  "checks": [
+    {
+      "name": "list-real-assets",
+      "status": "passed",
+      "detail": {
+        "drafts": [
+          "adv-s2-nomadpeak(rev4,7img,html=true)",
+          "adv-s3-epa-conflict(rev5,6img,html=true)",
+          "real-s1-peakstride(rev1,7img,html=true)",
+          "real-s2-campfold(rev4,7img,html=true)",
+          "real-s3-audit-b0g357(rev2,4img,html=true)",
+          "real-s4-boundary(rev1,6img,html=true)"
+        ],
+        "images": [
+          "ceramic-cup-white-hero.png:492815",
+          "ceramic-cup-window-morning.png:1303378",
+          "iced-americano-minimal.png:1077604",
+          "latte-minimal-wood-cookie.png:609622",
+          "latte-minimal-wood-table.png:1397452",
+          "matcha-bowl-minimal-wood-table.png:1411588"
+        ]
+      }
+    },
+    {
+      "name": "create-real-drafts",
+      "status": "passed",
+      "detail": [
+        {
+          "draftId": "real-s1-peakstride",
+          "revision": 1,
+          "items": 10,
+          "html": true,
+          "copy": true,
+          "withFile": 0,
+          "planned": 7,
+          "imageMeta": []
+        },
+        {
+          "draftId": "real-s2-campfold",
+          "revision": 4,
+          "items": 10,
+          "html": true,
+          "copy": true,
+          "withFile": 0,
+          "planned": 7,
+          "imageMeta": []
+        },
+        {
+          "draftId": "real-s3-audit-b0g357",
+          "revision": 2,
+          "items": 7,
+          "html": true,
+          "copy": true,
+          "withFile": 0,
+          "planned": 4,
+          "imageMeta": []
+        },
+        {
+          "draftId": "real-s4-boundary",
+          "revision": 1,
+          "items": 9,
+          "html": true,
+          "copy": true,
+          "withFile": 0,
+          "planned": 6,
+          "imageMeta": []
+        },
+        {
+          "draftId": "adv-s2-nomadpeak",
+          "revision": 4,
+          "items": 10,
+          "html": true,
+          "copy": true,
+          "withFile": 0,
+          "planned": 7,
+          "imageMeta": []
+        },
+        {
+          "draftId": "adv-s3-epa-conflict",
+          "revision": 5,
+          "items": 9,
+          "html": true,
+          "copy": true,
+          "withFile": 0,
+          "planned": 6,
+          "imageMeta": []
+        }
+      ]
+    },
+    {
+      "name": "import-real-images",
+      "status": "passed",
+      "detail": [
+        {
+          "name": "matcha-bowl-minimal-wood-table.png",
+          "bytes": 1411588,
+          "width": 1200,
+          "height": 896,
+          "inline": false,
+          "mime": "image/png"
+        },
+        {
+          "name": "latte-minimal-wood-table.png",
+          "bytes": 1397452,
+          "width": 1200,
+          "height": 896,
+          "inline": false,
+          "mime": "image/png"
+        },
+        {
+          "name": "ceramic-cup-window-morning.png",
+          "bytes": 1303378,
+          "width": 1200,
+          "height": 896,
+          "inline": false,
+          "mime": "image/png"
+        },
+        {
+          "name": "iced-americano-minimal.png",
+          "bytes": 1077604,
+          "width": 1200,
+          "height": 896,
+          "inline": false,
+          "mime": "image/png"
+        },
+        {
+          "name": "latte-minimal-wood-cookie.png",
+          "bytes": 609622,
+          "width": 1200,
+          "height": 896,
+          "inline": false,
+          "mime": "image/png"
+        },
+        {
+          "name": "ceramic-cup-white-hero.png",
+          "bytes": 492815,
+          "width": 1024,
+          "height": 1024,
+          "inline": false,
+          "mime": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "asset-real-original",
+      "status": "passed",
+      "detail": {
+        "file": "matcha-bowl-minimal-wood-table.png",
+        "bytes": 1411588,
+        "chunks": 3,
+        "maxChunkBytes": 524288,
+        "dims": {
+          "width": 1200,
+          "height": 896
+        },
+        "byteIdentical": true
+      }
+    },
+    {
+      "name": "revision-and-delete",
+      "status": "passed",
+      "detail": {
+        "conflict": "REVISION_CONFLICT: expected 1, current is 2",
+        "deleted": true
+      }
+    },
+    {
+      "name": "browser-real-draft-import",
+      "status": "passed",
+      "detail": {
+        "draftOptions": [
+          "adv-s2-nomadpeak",
+          "adv-s3-epa-conflict",
+          "real-s1-peakstride",
+          "real-s2-campfold",
+          "real-s3-audit-b0g357",
+          "real-s4-boundary"
+        ]
+      }
+    },
+    {
+      "name": "browser-real-image-thumbnails",
+      "status": "passed",
+      "detail": {
+        "thumbs": [
+          {
+            "w": 720,
+            "h": 538,
+            "blob": true
+          },
+          {
+            "w": 720,
+            "h": 538,
+            "blob": true
+          },
+          {
+            "w": 720,
+            "h": 538,
+            "blob": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "browser-real-original-lossless",
+      "status": "passed",
+      "detail": {
+        "thumbnail": "720x538",
+        "original": "1200x896",
+        "downloaded": "matcha-bowl-minimal-wood-table.png",
+        "bytes": 1411588,
+        "byteIdentical": true
+      }
+    },
+    {
+      "name": "browser-real-live-chat",
+      "status": "passed",
+      "detail": {
+        "prompts": 1
+      }
+    },
+    {
+      "name": "browser-clean-console",
+      "status": "passed",
+      "detail": {
+        "pageErrors": 0,
+        "consoleErrors": 0
+      }
+    }
+  ],
+  "finishedAt": "2026-12-10T12:42:43.043Z"
+}

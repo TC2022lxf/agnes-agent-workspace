@@ -8,7 +8,7 @@ import {
   stageLocalPlugin,
 } from '@agnes/package-manager'
 import { afterEach, describe, expect, it } from 'vitest'
-import { COMPLIANCE_DIR, INTEL_DIR, LISTING_DIR, REPO_ROOT } from './harness.mjs'
+import { COLLECTOR_DIR, COMPLIANCE_DIR, INTEL_DIR, LISTING_DIR, REPO_ROOT } from './harness.mjs'
 
 const cleanups = []
 afterEach(async () => {
@@ -32,8 +32,8 @@ async function walkTree(dir) {
 }
 
 describe('Real AGH Manifest, Snapshot Safety & Isolated Local Plugin Discovery', () => {
-  it('validates package.json agnes.plugins entries and snapshot self-containment for all 3 plugins', async () => {
-    for (const pluginDir of [INTEL_DIR, LISTING_DIR, COMPLIANCE_DIR]) {
+  it('validates package.json agnes.plugins entries and snapshot self-containment for all local ecom plugins', async () => {
+    for (const pluginDir of [INTEL_DIR, COLLECTOR_DIR, LISTING_DIR, COMPLIANCE_DIR]) {
       const pkg = JSON.parse(await readFile(join(pluginDir, 'package.json'), 'utf8'))
       const parsed = parseAgnesPluginEntries(pkg.name, pkg.agnes?.plugins)
       expect(parsed).toHaveLength(1)
@@ -65,10 +65,12 @@ describe('Real AGH Manifest, Snapshot Safety & Isolated Local Plugin Discovery',
     const roots = localPluginRoots(isolatedHome, REPO_ROOT)
     const candidates = discoverLocalPlugins(roots)
     const names = candidates.map((c) => c.name).sort()
-    expect(names).toEqual(expect.arrayContaining(['amazon-compliance', 'amazon-listing', 'ecom-intel']))
+    expect(names).toEqual(
+      expect.arrayContaining(['amazon-compliance', 'amazon-listing', 'ecom-collector', 'ecom-intel']),
+    )
 
     for (const candidate of candidates.filter((c) =>
-      ['amazon-compliance', 'amazon-listing', 'ecom-intel'].includes(c.name),
+      ['amazon-compliance', 'amazon-listing', 'ecom-collector', 'ecom-intel'].includes(c.name),
     )) {
       const dest = join(isolatedStage, candidate.name)
       stageLocalPlugin(candidate, dest)

@@ -173,7 +173,8 @@ const BANNED_PROMPT_TERMS = [
 
 export function checkPlannedImagePrompt(imageSlot) {
   const findings = []
-  const promptText = `${imageSlot.prompt ?? ''} ${imageSlot.alt ?? ''} ${imageSlot.requirements ?? ''}`.toLowerCase()
+  const promptText =
+    `${imageSlot.prompt ?? ''} ${imageSlot.alt ?? ''} ${imageSlot.requirements ?? ''}`.toLowerCase()
   const isMain = imageSlot.role === 'main' || imageSlot.slot === 1
   for (const term of BANNED_PROMPT_TERMS) {
     if (promptText.includes(term)) {
@@ -182,15 +183,16 @@ export function checkPlannedImagePrompt(imageSlot) {
         target: `images[${(imageSlot.slot ?? 1) - 1}]`,
         category: 'image_spec',
         severity: 'blocker',
-        message: `Image slot ${imageSlot.slot ?? 1} prompt/alt includes banned promotional/watermark element "${term}".`,
+        message: `图槽 #${imageSlot.slot ?? 1} 的提示词/Alt 包含禁用促销或水印元素 "${term}"。`,
         evidence: term,
       })
     }
   }
   if (isMain) {
-    const mentionsNonWhite = /\b(outdoor background|wooden table|kitchen counter|colorful background|lifestyle scene|forest background|sky background)\b/i.test(
-      promptText,
-    )
+    const mentionsNonWhite =
+      /\b(outdoor background|wooden table|kitchen counter|colorful background|lifestyle scene|forest background|sky background)\b/i.test(
+        promptText,
+      )
     const mentionsWhite = /\b(white|pure white|#ffffff)\b/i.test(promptText)
     if (mentionsNonWhite && !mentionsWhite) {
       findings.push({
@@ -198,7 +200,7 @@ export function checkPlannedImagePrompt(imageSlot) {
         target: `images[${(imageSlot.slot ?? 1) - 1}]`,
         category: 'image_spec',
         severity: 'blocker',
-        message: 'Main image prompt describes a non-white scene; Amazon US main images require a pure white (#FFFFFF) background.',
+        message: '主图提示词描述了非纯白场景，亚马逊美国站主图要求纯白（#FFFFFF）背景。',
         evidence: imageSlot.prompt ?? imageSlot.alt ?? '',
       })
     }
