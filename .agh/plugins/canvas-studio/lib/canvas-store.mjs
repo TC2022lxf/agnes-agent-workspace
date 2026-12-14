@@ -1,4 +1,6 @@
+import { createHash } from 'node:crypto'
 import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
 import { dirname, extname, relative, resolve, sep } from 'node:path'
 
 export const CANVAS_ROOT_DIR = '.agh/canvases'
@@ -9,6 +11,13 @@ const MAX_TOTAL_INLINE_BYTES = 640 * 1024
 const MAX_HTML_PREVIEW_BYTES = 256 * 1024
 const MAX_ASSET_FILE_BYTES = 16 * 1024 * 1024
 const DEFAULT_ASSET_CHUNK_BYTES = 512 * 1024
+const PREVIEW_MAX_EDGE = 720
+const PREVIEW_TARGET_BYTES = 480 * 1024
+const ASSET_BYTE_CACHE_TTL_MS = 20_000
+const ASSET_BYTE_CACHE_MAX = 6
+/** Reused across chunked reads of the same original so parallel thumbnail requests share one disk read. */
+const assetByteCache = new Map()
+const assetByteInflight = new Map()
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024
 
 const SAFE_ID_RE = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$/
@@ -515,13 +524,143 @@ export async function hydrateCanvasPreviews(workspaceFs, canvas) {
   return { imagePreviews, imageMeta, htmlPreviews }
 }
 
+function rememberAssetBytes(path, bytes) {
+  assetByteCache.set(path, { bytes, at: Date.now() })
+  if (assetByteCache.size <= ASSET_BYTE_CACHE_MAX) return
+  let oldestPath = null
+  let oldestAt = Infinity
+  for (const [key, entry] of assetByteCache) {
+    if (entry.at < oldestAt) {
+      oldestAt = entry.at
+      oldestPath = key
+    }
+  }
+  if (oldestPath) assetByteCache.delete(oldestPath)
+}
+
+async function readAssetBytes(workspaceFs, path) {
+  const cached = assetByteCache.get(path)
+  if (cached && Date.now() - cached.at < ASSET_BYTE_CACHE_TTL_MS) {
+    cached.at = Date.now()
+    return cached.bytes
+  }
+  const pending = assetByteInflight.get(path)
+  if (pending) return pending
+  const task = workspaceFs
+    .read(path)
+    .then((bytes) => {
+      rememberAssetBytes(path, bytes)
+      return bytes
+    })
+    .finally(() => {
+      assetByteInflight.delete(path)
+    })
+  assetByteInflight.set(path, task)
+  return task
+}
+
+const require = createRequire(import.meta.url)
+let sharpLoader
+
+function loadSharp() {
+  if (sharpLoader) return sharpLoader
+  try {
+    sharpLoader = require('sharp')
+  } catch {
+    sharpLoader = null
+  }
+  return sharpLoader
+}
+
+function previewFilePath(sourcePath, bytes) {
+  const head = Buffer.from(bytes.subarray(0, 64))
+  const tail = Buffer.from(bytes.subarray(Math.max(0, bytes.byteLength - 64)))
+  const hash = createHash('sha256')
+    .update(sourcePath)
+    .update('\0')
+    .update(String(bytes.byteLength))
+    .update(head)
+    .update(tail)
+    .digest('hex')
+    .slice(0, 32)
+  return `.agh/canvases/.previews/${hash}.jpg`
+}
+
+/**
+ * One JPEG that fits a single service response. The original file stays on disk.
+ */
+export async function readPreviewAsset(workspaceFs, sourcePath, bytes, mimeType) {
+  const cachePath = previewFilePath(sourcePath, bytes)
+  try {
+    const cached = await workspaceFs.read(cachePath)
+    if (cached.byteLength > 0 && cached.byteLength <= PREVIEW_TARGET_BYTES) {
+      const dims = parseImageDimensions(bytes, mimeType)
+      return {
+        path: sourcePath,
+        mimeType: 'image/jpeg',
+        preview: true,
+        totalBytes: cached.byteLength,
+        originalBytes: bytes.byteLength,
+        offset: 0,
+        length: cached.byteLength,
+        done: true,
+        base64: Buffer.from(cached).toString('base64'),
+        ...(dims ? { width: dims.width, height: dims.height } : {}),
+      }
+    }
+  } catch {
+    // Cache miss is the first open of this file.
+  }
+
+  const sharp = loadSharp()
+  if (!sharp) {
+    throw new Error('PREVIEW_ENCODER_MISSING: install sharp next to the Agnes home to build canvas previews')
+  }
+  let quality = 78
+  let encoded = await sharp(Buffer.from(bytes), { failOn: 'none' })
+    .rotate()
+    .resize({ width: PREVIEW_MAX_EDGE, height: PREVIEW_MAX_EDGE, fit: 'inside', withoutEnlargement: true })
+    .jpeg({ quality, mozjpeg: true })
+    .toBuffer()
+  while (encoded.byteLength > PREVIEW_TARGET_BYTES && quality > 40) {
+    quality -= 12
+    encoded = await sharp(Buffer.from(bytes), { failOn: 'none' })
+      .rotate()
+      .resize({ width: PREVIEW_MAX_EDGE, height: PREVIEW_MAX_EDGE, fit: 'inside', withoutEnlargement: true })
+      .jpeg({ quality, mozjpeg: true })
+      .toBuffer()
+  }
+  if (encoded.byteLength > 700 * 1024) {
+    throw new Error(`PREVIEW_TOO_LARGE: ${encoded.byteLength} bytes`)
+  }
+  try {
+    await workspaceFs.write(cachePath, encoded)
+  } catch {
+    // The response still carries the preview when the cache directory cannot be written.
+  }
+  const dims = parseImageDimensions(bytes, mimeType)
+  return {
+    path: sourcePath,
+    mimeType: 'image/jpeg',
+    preview: true,
+    totalBytes: encoded.byteLength,
+    originalBytes: bytes.byteLength,
+    offset: 0,
+    length: encoded.byteLength,
+    done: true,
+    base64: encoded.toString('base64'),
+    ...(dims ? { width: dims.width, height: dims.height } : {}),
+  }
+}
+
 /**
  * Chunked original asset reader: safely streams any workspace image/HTML up to 16 MiB
  * in <= 540 KiB chunks so every response stays strictly under the 1 MiB service ceiling.
+ * `preview: true` returns one compressed JPEG for the board instead of the original.
  */
 export async function readAssetChunk(
   workspaceFs,
-  { path, offset = 0, chunkBytes = DEFAULT_ASSET_CHUNK_BYTES },
+  { path, offset = 0, chunkBytes = DEFAULT_ASSET_CHUNK_BYTES, preview = false },
 ) {
   if (!isSafeWorkspacePath(path)) {
     throw new Error(`INVALID_ASSET_PATH: "${String(path ?? '')}"`)
@@ -540,9 +679,22 @@ export async function readAssetChunk(
   if (!mimeType) {
     throw new Error(`UNSUPPORTED_ASSET_TYPE: "${cleanPath}"`)
   }
-  const bytes = await workspaceFs.read(cleanPath)
+  const bytes = await readAssetBytes(workspaceFs, cleanPath)
   if (bytes.byteLength > MAX_ASSET_FILE_BYTES) {
     throw new Error(`ASSET_TOO_LARGE: ${bytes.byteLength} bytes exceeds ${MAX_ASSET_FILE_BYTES}`)
+  }
+  if (preview && IMAGE_MIME_BY_EXT[ext]) {
+    try {
+      return await readPreviewAsset(workspaceFs, cleanPath, bytes, mimeType)
+    } catch (err) {
+      const detail = err instanceof Error ? `${err.message}\n${err.stack || ''}` : String(err)
+      try {
+        await workspaceFs.write('.agh/canvases/.previews/last-error.txt', detail)
+      } catch {
+        // The thrown error is still the one the service returns.
+      }
+      throw err
+    }
   }
   const safeOffset = Math.max(0, Math.min(bytes.byteLength, Math.floor(Number(offset) || 0)))
   const safeChunk = Math.max(

@@ -12,6 +12,7 @@ import {
 } from '@agnes/web-ui'
 import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react'
 import { SESSION_SEARCH_EVENT } from './regions/session-tools.js'
+import { relativeTime } from './sidebar-rendering.js'
 
 export type SessionSearchHit = {
   sessionId: string
@@ -28,7 +29,13 @@ export type SessionSearchRequest = (
   signal: AbortSignal,
 ) => Promise<SessionSearchPage>
 /** A session to offer before anything is typed. */
-export type SessionSearchRecent = { sessionId: string; title: string; workspace: string }
+export type SessionSearchRecent = {
+  sessionId: string
+  title: string
+  workspace: string
+  /** Last activity, shown as the same date the sidebar uses. */
+  activity?: string
+}
 
 export async function fetchSessionSearch(
   input: SessionSearchInput,
@@ -60,6 +67,7 @@ export type SessionSearchGroup = {
   workspace: string
   snippets: string[]
   matches: number
+  activity?: string
 }
 
 /** One entry per session, in first-hit order, keeping its first two matching lines. */
@@ -74,9 +82,11 @@ export function groupSessionHits(hits: readonly SessionSearchHit[]): SessionSear
         workspace: hit.workspace,
         snippets: [],
         matches: 0,
+        ...(hit.ts ? { activity: hit.ts } : {}),
       }
       groups.set(hit.sessionId, group)
     }
+    if (hit.ts && (!group.activity || hit.ts > group.activity)) group.activity = hit.ts
     group.matches += 1
     if (hit.snippet && group.snippets.length < 2 && !group.snippets.includes(hit.snippet))
       group.snippets.push(hit.snippet)
@@ -334,6 +344,11 @@ export function SessionSearch({
               <span className="session-search-option-heading">
                 <strong>{row.title || titleOf(row.sessionId) || t('nav.sessionFallback')}</strong>
                 {row.workspace && <span title={row.workspace}>{workspaceName(row.workspace)}</span>}
+                {row.activity && (
+                  <time className="session-search-time" dateTime={row.activity}>
+                    {relativeTime(row.activity, t, document.documentElement.lang || 'en')}
+                  </time>
+                )}
               </span>
               {row.snippets.map((snippet) => (
                 <span key={snippet} className="session-search-snippet">

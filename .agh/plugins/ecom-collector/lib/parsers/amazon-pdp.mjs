@@ -125,6 +125,20 @@ function cleanBrandText(raw) {
   return text || null
 }
 
+function extractBrand(html, technicalSpecs) {
+  const byline = cleanBrandText(extractElementById(html, 'bylineInfo') ?? extractElementById(html, 'brand'))
+  if (byline && !/^no content\b/i.test(byline)) return byline
+
+  const logo = html.match(/<img\b[^>]*\bid\s*=\s*["']brandLogoHiResByline["'][^>]*>/i)
+  const alt = logo?.[0].match(/\balt\s*=\s*["']([^"']+)["']/i)
+  const fromLogo = cleanBrandText(alt?.[1] ?? '')
+  if (fromLogo) return fromLogo
+
+  const store = html.match(/\btitle\s*=\s*["']Visit the\s+(.+?)\s+Store["']/i)
+  if (store?.[1]) return cleanText(store[1])
+  return technicalSpecs.Brand ?? null
+}
+
 function extractTitle(html) {
   const byId = extractElementById(html, 'productTitle') ?? extractElementById(html, 'title')
   const fromId = cleanText(byId)
@@ -363,8 +377,7 @@ export function computeMissingFields(product) {
 export function parseAmazonPdpHtml(html, { asin, market, targetUrl }) {
   const title = extractTitle(html)
   const technicalSpecs = extractTechnicalSpecs(html)
-  const byline = cleanBrandText(extractElementById(html, 'bylineInfo') ?? extractElementById(html, 'brand'))
-  const brand = byline ?? technicalSpecs.Brand ?? null
+  const brand = extractBrand(html, technicalSpecs)
   const price = extractPrice(html)
   const { rating, reviewCount } = extractRatingAndReviews(html)
   const categoryBreadcrumb = extractBreadcrumbs(html)

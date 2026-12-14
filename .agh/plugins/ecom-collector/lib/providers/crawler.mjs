@@ -92,6 +92,20 @@ export const amazonHtmlCrawlerProvider = Object.freeze({
       site: req.site,
     })
 
+    const truncated = Boolean(response.truncation?.bytes || response.truncation?.decoded)
+    const bulletCount = Array.isArray(parsed.product?.bullets) ? parsed.product.bullets.length : 0
+    if (truncated && bulletCount === 0) {
+      return {
+        ok: false,
+        status: 'INCOMPLETE',
+        reason: 'PUBLIC_FETCH_TRUNCATED',
+        providerId: 'amazon-html-crawler',
+        statusCode: response.statusCode,
+        message:
+          'Public fetch stopped before the product body (no feature bullets). The partial page was not cached.',
+      }
+    }
+
     return {
       ok: true,
       status: 'OK',

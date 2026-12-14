@@ -1,6 +1,39 @@
 const originalAssetCache = new Map()
 const inflightAssetFetches = new Map()
+const previewCache = new Map()
+const previewInflight = new Map()
 const thumbnailCache = new Map()
+
+const THUMB_LIMIT = 2
+const thumbJobs = []
+let thumbRunning = 0
+
+function drainThumbnailJobs() {
+  while (thumbRunning < THUMB_LIMIT && thumbJobs.length > 0) {
+    const job = thumbJobs.shift()
+    thumbRunning += 1
+    Promise.resolve()
+      .then(job)
+      .finally(() => {
+        thumbRunning -= 1
+        drainThumbnailJobs()
+      })
+  }
+}
+
+/** Keep the first artboards responsive instead of downloading every original at once. */
+export function runWithThumbnailLimit(task) {
+  return new Promise((resolve, reject) => {
+    thumbJobs.push(async () => {
+      try {
+        resolve(await task())
+      } catch (err) {
+        reject(err)
+      }
+    })
+    drainThumbnailJobs()
+  })
+}
 
 function decodeBase64Bytes(b64) {
   const bin = atob(b64)
@@ -26,6 +59,43 @@ function dataUrlToBlob(dataUrl) {
 }
 
 /**
+ * Board preview: one compressed JPEG from `canvas.asset` with `preview: true`.
+ * The original stays on disk and is fetched only for the lightbox and download.
+ */
+export async function fetchPreviewAsset(callService, path) {
+  if (!path) throw new Error('MISSING_ASSET_PATH')
+  const cached = previewCache.get(path)
+  if (cached) return cached
+  const inflight = previewInflight.get(path)
+  if (inflight) return inflight
+  const task = (async () => {
+    const res = await callService('canvas.asset', { path, preview: true })
+    if (!res || typeof res.base64 !== 'string') {
+      throw new Error(`INVALID_PREVIEW: ${path}`)
+    }
+    const blob = new Blob([decodeBase64Bytes(res.base64)], { type: res.mimeType || 'image/jpeg' })
+    const entry = {
+      path,
+      blob,
+      blobUrl: URL.createObjectURL(blob),
+      mimeType: res.mimeType || 'image/jpeg',
+      totalBytes: Number(res.originalBytes) || Number(res.totalBytes) || blob.size,
+      previewBytes: Number(res.totalBytes) || blob.size,
+      width: res.width,
+      height: res.height,
+    }
+    previewCache.set(path, entry)
+    return entry
+  })()
+  previewInflight.set(path, task)
+  try {
+    return await task
+  } finally {
+    previewInflight.delete(path)
+  }
+}
+
+/**
  * Fetch the lossless original asset via chunked `canvas.asset` queries (each chunk <= 540 KiB).
  * Caches `{ blob, blobUrl, mimeType, totalBytes, width, height }` in memory per path.
  */
@@ -38,32 +108,29 @@ export async function fetchOriginalAsset(callService, path) {
   if (inflight) return inflight
 
   const task = (async () => {
-    const chunks = []
-    let offset = 0
-    let mimeType = 'application/octet-stream'
-    let totalBytes = 0
-    let width
-    let height
-
-    while (true) {
-      const res = await callService('canvas.asset', {
-        path,
-        offset,
-        chunkBytes: 512 * 1024,
-      })
-      if (!res || typeof res.base64 !== 'string') {
-        throw new Error(`INVALID_ASSET_CHUNK: ${path}`)
+    const chunkBytes = 540 * 1024
+    const first = await callService('canvas.asset', { path, offset: 0, chunkBytes })
+    if (!first || typeof first.base64 !== 'string') {
+      throw new Error(`INVALID_ASSET_CHUNK: ${path}`)
+    }
+    const mimeType = first.mimeType || 'application/octet-stream'
+    const totalBytes = Number(first.totalBytes) || 0
+    const width = first.width
+    const height = first.height
+    const chunks = [decodeBase64Bytes(first.base64)]
+    let covered = first.length || chunks[0].byteLength
+    if (!first.done && covered > 0 && totalBytes > covered) {
+      const rest = []
+      for (let offset = covered; offset < totalBytes; offset += chunkBytes) {
+        rest.push(callService('canvas.asset', { path, offset, chunkBytes }))
       }
-      if (offset === 0) {
-        mimeType = res.mimeType || mimeType
-        totalBytes = Number(res.totalBytes) || 0
-        width = res.width
-        height = res.height
+      const pages = await Promise.all(rest)
+      for (const page of pages) {
+        if (!page || typeof page.base64 !== 'string') {
+          throw new Error(`INVALID_ASSET_CHUNK: ${path}`)
+        }
+        chunks.push(decodeBase64Bytes(page.base64))
       }
-      const bytes = decodeBase64Bytes(res.base64)
-      chunks.push(bytes)
-      offset += res.length || bytes.byteLength
-      if (res.done || (res.length || bytes.byteLength) === 0) break
     }
 
     const blob = new Blob(chunks, { type: mimeType })

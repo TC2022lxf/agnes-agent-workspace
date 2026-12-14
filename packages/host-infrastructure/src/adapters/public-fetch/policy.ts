@@ -2,7 +2,9 @@
 export const LIMITS = {
   url: 2048,
   bytes: 2 * 1024 * 1024,
-  chars: 100_000,
+  // Amazon product markup (title, brand, bullets, images) sits well past the first 100k characters.
+  // Stay under the byte cap so a full-size download is still reported as decoded-truncated.
+  chars: 1_500_000,
   hops: 5,
   timeoutMs: 30_000,
 } as const

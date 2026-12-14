@@ -275,6 +275,10 @@ describe('rendered sidebar region', () => {
     expect(sidebar?.querySelector('[data-session="yesterday"] .session-workspace-label')).toBeNull()
     // The row end shows when the session last moved, in the list's short form.
     expect(sidebar?.querySelector('[data-session="yesterday"] .session-time')?.textContent).toBe('Yesterday')
+    // Older than yesterday shows the calendar date, not "2d".
+    const strayTime = sidebar?.querySelector('[data-session="stray"] .session-time')?.textContent ?? ''
+    expect(strayTime).toMatch(/\d/)
+    expect(strayTime).not.toMatch(/day|天/)
     const shortcuts = () => sidebar?.querySelectorAll<HTMLButtonElement>('.workspace-new-session')
     expect(shortcuts()).toHaveLength(3)
     expect(shortcuts()?.[1]?.getAttribute('aria-label')).toBe('New session in “另一个”')

@@ -1,5 +1,6 @@
 import { Handle, NodeResizer, Position } from '@xyflow/react'
 import React from 'react'
+import { listingDraftIdFromPath } from './listing-link.js'
 import { formatByteSize } from './asset-cache.js'
 
 function LineageHandles({ visible }) {
@@ -163,6 +164,19 @@ export function HtmlArtboardNode({ id, data, selected }) {
           >
             {interactive ? data.t('canvas.studio.dragCard') : data.t('canvas.studio.interactPage')}
           </button>
+          {listingDraftIdFromPath(data.path) ? (
+            <button
+              type="button"
+              className="cs-mini-btn"
+              data-testid={`canvas-open-listing-${id}`}
+              onClick={(e) => {
+                e.stopPropagation()
+                data.onOpenListing?.(data.path)
+              }}
+            >
+              商品视图
+            </button>
+          ) : null}
           <button
             type="button"
             className="cs-icon-btn"
@@ -367,8 +381,8 @@ export function GroupFrameNode({ id, data, selected }) {
 }
 
 export const CANVAS_NODE_TYPES = {
-  image: ImageArtboardNode,
-  html: HtmlArtboardNode,
-  note: NoteArtboardNode,
-  group: GroupFrameNode,
+  image: React.memo(ImageArtboardNode),
+  html: React.memo(HtmlArtboardNode),
+  note: React.memo(NoteArtboardNode),
+  group: React.memo(GroupFrameNode),
 }

@@ -25,6 +25,7 @@ it('groups hits by session in first-hit order and keeps two distinct lines per s
     workspace: '/work/app',
     snippets: ['first [refund]', 'second [refund]'],
     matches: 4,
+    activity: '2026-10-14T00:00:00Z',
   })
   expect(groups[1]?.matches).toBe(1)
 })

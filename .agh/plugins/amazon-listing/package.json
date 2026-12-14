@@ -191,8 +191,8 @@
           "description": "Manages structured Amazon US Listing drafts (title, 5 bullets, description, search terms, specs, and planned/generated images), provides an interactive Product Workbench panel with minimal Visual Workbench handoff, enforces shared rules and max 2 auto-fix rounds in code, and renders Amazon PDP previews.",
           "locales": {
             "zh-CN": {
-              "displayName": "亚马逊 Listing 创作与商品工作台",
-              "summary": "共享 US 规则源、结构化草稿版本中心、2 轮硬上限 Patch 引擎与交互式商品工作台。",
+              "displayName": "亚马逊 Listing 创作与商品视图",
+              "summary": "共享 US 规则源、结构化草稿版本中心、2 轮硬上限 Patch 引擎与右侧商品视图。",
               "description": "管理亚马逊美国站 Listing 结构化草稿与版本 Diff，提供文案精准编辑与指派模型改写的工作台面板及轻量视觉工作台交接协议，严格受控最大 2 轮自动修复上限。"
             }
           }
@@ -205,6 +205,25 @@
         "path": "./client/agnes.client.json"
       }
     ],
+    "metadata": {
+      "displayName": "Amazon US Listing Studio & Product Workbench",
+      "summary": "Shared US rules reader, structured ListingDraft version store, hard-capped auto-fix patch engine, Product Workbench panel, and dual Amazon PDP deliverables.",
+      "description": "Manages structured Amazon US Listing drafts (title, 5 bullets, description, search terms, specs, and planned/generated images), provides an interactive Product Workbench panel with minimal Visual Workbench handoff, enforces shared rules and max 2 auto-fix rounds in code, and renders Amazon PDP previews.",
+      "locales": {
+        "zh-CN": {
+          "displayName": "亚马逊 Listing 创作与商品视图",
+          "summary": "共享 US 规则源、结构化草稿版本中心、2 轮硬上限 Patch 引擎与右侧商品视图。",
+          "description": "管理亚马逊美国站 Listing 结构化草稿与版本 Diff。生成后在会话里点 Listing 卡片，或从右侧商品视图改标题、查合规、看买家预览。"
+        }
+      }
+    },
+    "application": {
+      "id": "listing-view-app",
+      "brand": {
+        "name": { "en": "Product view", "zh-CN": "商品视图" },
+        "title": { "en": "Product view", "zh-CN": "商品视图" }
+      }
+    },
     "hostProvidedExternals": {
       "@agnes/plugin-runtime": "0.0.0",
       "@agnes/extension-api": "^5.0.0",
@@ -216,26 +235,6 @@
       "skills",
       "service",
       "ui"
-    ],
-    "application": {
-      "id": "amazon-listing-workbench",
-      "brand": {
-        "name": {
-          "en": "Agnes Ecom",
-          "zh-CN": "Agnes 电商工作台"
-        },
-        "title": {
-          "en": "Amazon Listing Workbench",
-          "zh-CN": "亚马逊商品工作台"
-        }
-      },
-      "presentation": {
-        "navigation": {
-          "entries": [
-            "@local-ecom/amazon-listing#listing-workbench"
-          ]
-        }
-      }
-    }
+    ]
   }
 }

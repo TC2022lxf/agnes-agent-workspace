@@ -10,8 +10,14 @@
     "lifetime": "profile",
     "homeEntries": [
       {
-        "id": "listing-workbench",
-        "placement": "primary"
+        "id": "product-view",
+        "placement": "secondary",
+        "navigation": {
+          "title": "Product view",
+          "titles": { "zh-CN": "商品视图" },
+          "icon": "file-text",
+          "order": 66
+        }
       }
     ],
     "publicConfig": {

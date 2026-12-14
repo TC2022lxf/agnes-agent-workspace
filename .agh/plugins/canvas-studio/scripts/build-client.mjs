@@ -130,6 +130,7 @@ await esbuild.build({
   minify: true,
   external: PLATFORM_EXTERNALS,
   plugins: [react18UseSyncExternalStorePlugin],
+  nodePaths: [join(REPO_ROOT, '.agnes-tmp', 'xyflow-build', 'node_modules')],
   define: {
     'process.env.NODE_ENV': '"production"',
   },
@@ -140,6 +141,7 @@ await esbuild.build({
   outfile: join(PLUGIN_ROOT, 'client', 'styles.css'),
   bundle: true,
   minify: true,
+  nodePaths: [join(REPO_ROOT, '.agnes-tmp', 'xyflow-build', 'node_modules')],
 })
 
 // Generate NOTICE for bundled @xyflow/react (MIT)

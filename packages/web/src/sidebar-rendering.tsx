@@ -39,9 +39,27 @@ const MARK_LABELS: Record<SessionListMark, string> = {
 
 const DAY_MS = 86_400_000
 
+/** Calendar date for a session older than yesterday. Chinese reads 「12月8日」, not 「5天」. */
+export function sessionDate(at: number, language: string, now: number) {
+  const date = new Date(at)
+  const sameYear = date.getFullYear() === new Date(now).getFullYear()
+  if (language.toLowerCase().startsWith('zh')) {
+    const month = date.getMonth() + 1
+    const day = date.getDate()
+    return sameYear
+      ? `${month}月${day}日`
+      : `${date.getFullYear()}年${month}月${day}日`
+  }
+  return new Intl.DateTimeFormat(language, {
+    ...(sameYear ? {} : { year: 'numeric' }),
+    month: 'numeric',
+    day: 'numeric',
+  }).format(at)
+}
+
 /**
- * A row's last activity in the list's short form: 「刚刚」, 「5分钟」, 「3小时」, 「昨天」, 「4天」, then
- * the date. Days count calendar days, so a session from late last night already reads 「昨天」.
+ * A row's last activity: 「刚刚」, 「5分钟」, 「3小时」, 「昨天」, then the calendar date.
+ * Days count calendar days, so a session from late last night already reads 「昨天」.
  */
 export function relativeTime(iso: string | undefined, t: Translate, language: string, now = Date.now()) {
   const at = iso ? Date.parse(iso) : Number.NaN
@@ -58,13 +76,7 @@ export function relativeTime(iso: string | undefined, t: Translate, language: st
     return t('nav.time.hours', { count: Math.floor(elapsed / 3_600_000) })
   }
   if (days === 1) return t('nav.time.yesterday')
-  if (days < 7) return t('nav.time.days', { count: days })
-  const sameYear = new Date(at).getFullYear() === new Date(now).getFullYear()
-  return new Intl.DateTimeFormat(language, {
-    ...(sameYear ? {} : { year: 'numeric' }),
-    month: 'numeric',
-    day: 'numeric',
-  }).format(at)
+  return sessionDate(at, language, now)
 }
 
 /**

@@ -1425,6 +1425,7 @@ const sessionSearch = mountSessionSearch({
       sessionId: row.sessionId,
       title: row.title || sessionLabels.get(row.sessionId) || '',
       workspace: row.cwd ?? '',
+      activity: row.lastMessageAt ?? row.createdAt,
     })),
   total: sidebarSessionTotal,
   titleOf: (id) => sessionRows.find((row) => row.sessionId === id)?.title || sessionLabels.get(id),

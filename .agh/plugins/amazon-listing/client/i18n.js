@@ -2,8 +2,8 @@ export const LISTING_LOCALE_NAMESPACE = 'local-ecom.amazon-listing'
 
 export const listingLocaleCatalog = {
   en: {
-    'ecom.listing.panel.title': 'Listing Workbench',
-    'ecom.listing.panel.titleWithDraft': 'Listing · {id}',
+    'ecom.listing.panel.title': 'Product view',
+    'ecom.listing.panel.titleWithDraft': 'Product · {id}',
     'ecom.listing.loading': 'Loading listing drafts…',
     'ecom.listing.empty.title': 'No listing drafts yet',
     'ecom.listing.empty.desc':
@@ -17,7 +17,7 @@ export const listingLocaleCatalog = {
     'ecom.listing.status.blocked': '{count} Blocker(s)',
     'ecom.listing.status.edited': 'Edited · Re-check',
     'ecom.listing.status.unchecked': 'Audit Pending',
-    'ecom.listing.tabs.label': 'Listing workbench views',
+    'ecom.listing.tabs.label': 'Product view',
     'ecom.listing.tabs.edit': 'Copy Editor',
     'ecom.listing.tabs.compliance': 'Compliance',
     'ecom.listing.tabs.preview': 'PDP Preview',
@@ -113,8 +113,8 @@ export const listingLocaleCatalog = {
     'ecom.listing.history.restore': 'Restore',
   },
   'zh-CN': {
-    'ecom.listing.panel.title': '商品工作台',
-    'ecom.listing.panel.titleWithDraft': '商品台 · {id}',
+    'ecom.listing.panel.title': '商品视图',
+    'ecom.listing.panel.titleWithDraft': '商品 · {id}',
     'ecom.listing.loading': '正在加载 Listing 草稿…',
     'ecom.listing.empty.title': '暂无 Listing 草稿',
     'ecom.listing.empty.desc':
@@ -128,7 +128,7 @@ export const listingLocaleCatalog = {
     'ecom.listing.status.blocked': '{count} 项阻塞',
     'ecom.listing.status.edited': '已修改 · 待复核',
     'ecom.listing.status.unchecked': '待完整审查',
-    'ecom.listing.tabs.label': '商品工作台视图',
+    'ecom.listing.tabs.label': '商品视图',
     'ecom.listing.tabs.edit': '文案编辑',
     'ecom.listing.tabs.compliance': '合规检测',
     'ecom.listing.tabs.preview': '买家预览',
@@ -181,7 +181,7 @@ export const listingLocaleCatalog = {
     'ecom.listing.preview.mobile': '手机端 390px',
     'ecom.listing.preview.empty': '该草稿暂未生成 HTML 预览。',
     'ecom.listing.images.hint':
-      '商品台专注文案与图槽契约；主图/附图像素级视觉编辑通过最小 v1 协议委托给通用视觉工作台。',
+      '商品视图专注文案与图槽契约；主图/附图像素级视觉编辑通过最小 v1 协议委托给设计视图。',
     'ecom.listing.images.mainRole': '主图 #{slot}',
     'ecom.listing.images.secondaryRole': '附图 #{slot}',
     'ecom.listing.images.aPlusRole': 'A+ 图 #{slot}（无白底/结构限制）',

@@ -111,9 +111,10 @@ function DockHeading({
   openExtension(entry: PluginUiCard): void
   children: ReactNode
 }) {
-  // More than five panels never share the strip, however wide it is: four stay, and the fifth
-  // place goes to the current tab when it is one of the rest.
-  const crowded = tabs.length > 5
+  // More than seven panels never share the strip, however wide it is: four stay, and the fifth
+  // place goes to the current tab when it is one of the rest. Seven covers the built-in right
+  // tabs plus 商品视图 and 设计视图 side by side.
+  const crowded = tabs.length > 7
   const activeIndex = tabs.findIndex((tab) => tab.id === activeId)
   const strip = crowded
     ? [...tabs.slice(0, 4), ...tabs.slice(Math.max(4, activeIndex), Math.max(4, activeIndex) + 1)]

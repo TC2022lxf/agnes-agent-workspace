@@ -499,6 +499,14 @@ export function createListingPanel({ agnes, profileServices, session, localeServ
             selectedIdRef.current = pick
             if (pick) rememberedDraftId = pick
             setSelectedDraftId(pick)
+            const listed = list.find((row) => row.draftId === pick)
+            const loaded = bundleRef.current?.draft
+            const unchanged =
+              preserveDirty &&
+              listed &&
+              loaded?.draftId === pick &&
+              listed.revision === loaded.revision
+            if (unchanged) return
             if (pick && !userSwitchRef.current) {
               await loadDraftDetail(pick, { preserveDirty })
             } else if (!pick) {
@@ -548,6 +556,31 @@ export function createListingPanel({ agnes, profileServices, session, localeServ
         unsubProj?.()
       }
     }, [readiness?.status, readiness?.sessionId, readiness?.epoch])
+
+    React.useEffect(() => {
+      const openDraft = (draftId) => {
+        const cleanId = String(draftId || '').trim()
+        if (!cleanId) return
+        selectedIdRef.current = cleanId
+        rememberedDraftId = cleanId
+        setSelectedDraftId(cleanId)
+        void loadDraftDetailRef.current?.(cleanId, { preserveDirty: false })
+      }
+      const fromStore = () => {
+        try {
+          const pending = sessionStorage.getItem('listing:pending-draft')
+          if (!pending) return
+          sessionStorage.removeItem('listing:pending-draft')
+          openDraft(pending)
+        } catch {
+          /* session storage is optional */
+        }
+      }
+      fromStore()
+      const onOpen = (event) => openDraft(event?.detail?.draftId)
+      window.addEventListener('listing:open-draft', onOpen)
+      return () => window.removeEventListener('listing:open-draft', onOpen)
+    }, [])
 
     // Watch incoming context.selection (e.g. agnes.handoff.image-result.v1 or explicit draftId) once per selection
     const lastSelectionRef = React.useRef(null)

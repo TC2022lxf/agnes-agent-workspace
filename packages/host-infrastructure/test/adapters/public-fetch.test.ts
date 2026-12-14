@@ -165,7 +165,10 @@ describe('bounded HTTP lifecycle', () => {
       options(),
     )
     if (result.body.kind === 'zip') throw new Error('text fetch returned ZIP')
-    expect(Array.from(result.body.content)).toHaveLength(LIMITS.chars)
+    const points = Array.from(result.body.content)
+    // A 4-byte character hits the byte cap before the character cap. Either bound must end on a whole character.
+    expect(points).toHaveLength(Math.min(LIMITS.chars, Math.floor(LIMITS.bytes / 4)))
+    expect(points.at(-1)).toBe('😀')
     expect(result.body.content).not.toContain('�')
   })
   it('refuses proxy configuration without invoking transport', async () => {

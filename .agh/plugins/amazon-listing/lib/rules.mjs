@@ -433,7 +433,22 @@ async function loadOptionalPreferences(fs) {
  * Tier-2 personal preferences (`ecom/rules/personal-preferences.json`).
  * Fails closed on malformed JSON or invalid structure; falls back to defaults ONLY on ENOENT.
  */
+let sharedRulesCache = null
+let sharedRulesCacheAt = 0
+const SHARED_RULES_CACHE_MS = 2000
+
 export async function loadSharedRules(fs) {
+  const now = Date.now()
+  if (sharedRulesCache && now - sharedRulesCacheAt < SHARED_RULES_CACHE_MS) {
+    return sharedRulesCache
+  }
+  const loaded = await loadSharedRulesFromDisk(fs)
+  sharedRulesCache = loaded
+  sharedRulesCacheAt = now
+  return loaded
+}
+
+async function loadSharedRulesFromDisk(fs) {
   let rules
   let rulesSource
   try {

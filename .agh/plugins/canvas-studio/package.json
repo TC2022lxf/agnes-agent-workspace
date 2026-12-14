@@ -21,6 +21,9 @@
   "devDependencies": {
     "@xyflow/react": "^12.6.0"
   },
+  "dependencies": {
+    "@local-ecom/amazon-listing": "0.2.0"
+  },
   "agnes": {
     "provides": [
       "tool",
@@ -314,6 +317,9 @@
                     "type": "integer",
                     "minimum": 16384,
                     "maximum": 552960
+                  },
+                  "preview": {
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -347,6 +353,18 @@
         "path": "./client/agnes.client.json"
       }
     ],
+    "metadata": {
+      "displayName": "Canvas Studio",
+      "summary": "Stitch-style infinite artboard workspace powered by React Flow for visual assets, HTML previews, Listing cards, and AI image iterations.",
+      "description": "Independent pluggable infinite canvas workspace: arrange images, sandboxed HTML previews (e.g. Amazon PDP), notes, and groups spatially; track image-to-image lineage; select artboards to prompt the Agent directly.",
+      "locales": {
+        "zh-CN": {
+          "displayName": "创意画布",
+          "summary": "基于 React Flow 的 Stitch 风格无限画板空间，统一编排图片、HTML 预览、文案卡片与 AI 生图迭代。",
+          "description": "可插拔的独立无限画布空间：支持图片、HTML 预览（如亚马逊 PDP）、笔记卡片与分组框自由排版，记录图生图衍生关系，框选画板即可直接对话驱动 Agent 生成与改版。"
+        }
+      }
+    },
     "hostProvidedExternals": {
       "@agnes/plugin-runtime": "0.0.0",
       "@agnes/extension-api": "^5.0.0",
@@ -371,6 +389,20 @@
             "@local/canvas-studio#canvas-studio"
           ]
         }
+      },
+      "workbench": {
+        "tabs": [
+          {
+            "id": "product-view",
+            "title": { "en": "Product view", "zh-CN": "商品视图" },
+            "icon": "file-text",
+            "order": 66,
+            "slot": "workbench.panel",
+            "view": "page",
+            "page": "@local-ecom/amazon-listing#product-view",
+            "when": "session"
+          }
+        ]
       }
     }
   }

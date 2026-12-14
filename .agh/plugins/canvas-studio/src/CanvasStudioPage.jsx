@@ -1,4 +1,5 @@
 import { homeNavigation } from '@agnes/web-client'
+import { openListingView } from './listing-link.js'
 import {
   addEdge,
   Background,
@@ -17,10 +18,30 @@ import {
   createCompressedThumbnail,
   downloadOriginalAsset,
   fetchOriginalAsset,
+  fetchPreviewAsset,
   formatByteSize,
+  runWithThumbnailLimit,
 } from './asset-cache.js'
 import { createTranslator } from './i18n.js'
 import { CANVAS_NODE_TYPES } from './nodes.jsx'
+
+const LAST_CANVAS_KEY = 'canvas-studio:last-canvas'
+
+function readLastCanvasId() {
+  try {
+    return sessionStorage.getItem(LAST_CANVAS_KEY) || ''
+  } catch {
+    return ''
+  }
+}
+
+function writeLastCanvasId(canvasId) {
+  try {
+    if (canvasId) sessionStorage.setItem(LAST_CANVAS_KEY, canvasId)
+  } catch {
+    // sessionStorage can be unavailable in a private shell
+  }
+}
 
 function makeOperationId(prefix = 'canvas') {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -60,6 +81,7 @@ function toFlowNodes(items, helpers) {
         t: helpers.t,
         onDelete: helpers.onDelete,
         onExpand: helpers.onExpand,
+        onOpenListing: helpers.onOpenListing,
         onDownload: helpers.onDownload,
         onUpdateNote: helpers.onUpdateNote,
       },
@@ -219,6 +241,27 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
     [agnes, profileServices],
   )
 
+  // A plugin restart answers the first call with the host's "service unavailable" string, and the
+  // page used to keep that banner after the worker was already back. Reads wait through that window.
+  const callServiceWhenReady = React.useCallback(
+    async (name, payload = {}, isEffect = false) => {
+      let lastError
+      for (let attempt = 0; attempt < 5; attempt += 1) {
+        try {
+          return await callService(name, payload, isEffect)
+        } catch (err) {
+          lastError = err
+          const message = String(err?.message ?? '')
+          const retryable = /unavailable|UNAVAILABLE|50[234]|不可用|未就绪/i.test(message)
+          if (!retryable || attempt === 4) throw err
+          await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)))
+        }
+      }
+      throw lastError
+    },
+    [callService],
+  )
+
   const [canvases, setCanvases] = React.useState([])
   const [assets, setAssets] = React.useState({ drafts: [], generatedImages: [] })
   const [activeCanvas, setActiveCanvas] = React.useState(null)
@@ -239,7 +282,6 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
   )
   const [inspectorDismissedId, setInspectorDismissedId] = React.useState(null)
   const [saveState, setSaveState] = React.useState('saved')
-  const [loading, setLoading] = React.useState(true)
   const [errorMsg, setErrorMsg] = React.useState('')
   const [toastMsg, setToastMsg] = React.useState('')
   const [importModalOpen, setImportModalOpen] = React.useState(false)
@@ -314,6 +356,7 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
         )
         if (res?.canvas) {
           setActiveCanvas(res.canvas)
+          writeLastCanvasId(res.canvas.canvasId)
           setImagePreviews((prev) => ({ ...prev, ...(res.imagePreviews || {}) }))
           setImageMeta((prev) => ({ ...prev, ...(res.imageMeta || {}) }))
           setHtmlPreviews((prev) => ({ ...prev, ...(res.htmlPreviews || {}) }))
@@ -381,24 +424,32 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
         const path = item.path
         if (hydratingPathsRef.current.has(path)) continue
         hydratingPathsRef.current.add(path)
-        void (async () => {
+        void runWithThumbnailLimit(async () => {
           try {
             let sourceBlobOrUrl = inlineMap?.[path] || imagePreviewsRef.current[path]
             let fetchedMeta = null
             if (!sourceBlobOrUrl) {
-              const orig = await fetchOriginalAsset(
+              const preview = await fetchPreviewAsset(
                 (svc, p) => callService(svc, p, false),
                 path,
               )
-              sourceBlobOrUrl = orig.blob
+              sourceBlobOrUrl = preview.blobUrl
               fetchedMeta = {
-                mimeType: orig.mimeType,
-                bytes: orig.totalBytes,
-                ...(orig.width ? { width: orig.width } : {}),
-                ...(orig.height ? { height: orig.height } : {}),
+                mimeType: preview.mimeType,
+                bytes: preview.totalBytes,
+                previewBytes: preview.previewBytes,
+                ...(preview.width ? { width: preview.width } : {}),
+                ...(preview.height ? { height: preview.height } : {}),
               }
             }
-            const thumb = await createCompressedThumbnail(sourceBlobOrUrl, path, 720)
+            const thumb =
+              typeof sourceBlobOrUrl === 'string'
+                ? {
+                    thumbSrc: sourceBlobOrUrl,
+                    width: fetchedMeta?.width,
+                    height: fetchedMeta?.height,
+                  }
+                : await createCompressedThumbnail(sourceBlobOrUrl, path, 720)
             setThumbPreviews((prev) => ({ ...prev, [path]: thumb }))
             if (fetchedMeta) {
               setImageMeta((prev) => ({
@@ -429,7 +480,7 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
           } finally {
             hydratingPathsRef.current.delete(path)
           }
-        })()
+        })
       }
     },
     [callService, setNodes],
@@ -438,11 +489,20 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
   const applyHydratedCanvas = React.useCallback(
     (res, shouldFit = false) => {
       if (!res?.canvas) return
+      const previous = activeCanvasRef.current
+      if (
+        !shouldFit &&
+        previous?.canvasId === res.canvas.canvasId &&
+        previous.revision === res.canvas.revision
+      ) {
+        return
+      }
       const imgMap = res.imagePreviews || {}
       const metaMap = res.imageMeta || {}
       const htmlMap = res.htmlPreviews || {}
       const sameCanvas = activeCanvasRef.current?.canvasId === res.canvas.canvasId
       setActiveCanvas(res.canvas)
+      writeLastCanvasId(res.canvas.canvasId)
       setImagePreviews(imgMap)
       setImageMeta(metaMap)
       setHtmlPreviews(htmlMap)
@@ -455,6 +515,7 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
         t,
         onDelete: handleDeleteNode,
         onExpand: setLightboxId,
+        onOpenListing: openListingView,
         onDownload: handleDownloadNode,
         onUpdateNote: handleUpdateNote,
       })
@@ -503,10 +564,10 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
   const loadCanvasById = React.useCallback(
     async (canvasId, shouldFit = false) => {
       setErrorMsg('')
-      const res = await callService('canvas.read', { canvasId }, false)
+      const res = await callServiceWhenReady('canvas.read', { canvasId }, false)
       applyHydratedCanvas(res, shouldFit)
     },
-    [applyHydratedCanvas, callService],
+    [applyHydratedCanvas, callServiceWhenReady],
   )
 
   /** Opening a board from the landing grid; a failure stays inline instead of blanking the page. */
@@ -525,16 +586,16 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
   const refreshDirectory = React.useCallback(
     async (preferredCanvasId) => {
       if (!sessionRef.current?.sessionId) return
-      setLoading(true)
       setErrorMsg('')
       setServiceErrorCode('')
       try {
-        const res = await callService('canvas.list', {}, false)
+        const res = await callServiceWhenReady('canvas.list', {}, false)
         const list = Array.isArray(res?.canvases) ? res.canvases : []
         setCanvases(list)
         setAssets(res?.assets ?? { drafts: [], generatedImages: [] })
 
-        const targetId = preferredCanvasId || activeCanvasRef.current?.canvasId
+        const targetId =
+          preferredCanvasId || activeCanvasRef.current?.canvasId || readLastCanvasId()
         if (targetId && list.some((c) => c.canvasId === targetId)) {
           await loadCanvasById(targetId, !activeCanvasRef.current)
         } else if (!targetId) {
@@ -547,11 +608,9 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
         // A refused call must not take the canvas away: keep the board and offer a retry.
         setServiceErrorCode(String(err?.code ?? ''))
         setErrorMsg(describeServiceError(err, t))
-      } finally {
-        setLoading(false)
       }
     },
-    [callService, loadCanvasById, setEdges, setNodes, t],
+    [callServiceWhenReady, loadCanvasById, setEdges, setNodes, t],
   )
 
   const syncProjectionTimeline = React.useCallback(async () => {
@@ -659,11 +718,19 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
   React.useEffect(() => {
     // Subscribe first: opening a session is what makes the services callable, and `open()` reports
     // readiness on this same service, so a bootstrap and a later session switch both land here.
+    let refreshKick = 0
+    const kickRefresh = () => {
+      if (refreshKick) clearTimeout(refreshKick)
+      refreshKick = setTimeout(() => {
+        refreshKick = 0
+        void refreshDirectoryRef.current()
+        void syncProjectionRef.current()
+      }, 180)
+    }
     const unsubReady = session?.readiness?.subscribe?.(() => {
       if (!sessionRef.current?.sessionId) return
       setBootstrapState('ready')
-      void refreshDirectoryRef.current()
-      void syncProjectionRef.current()
+      kickRefresh()
     })
     // syncProjection reloads the canvas only when a canvas_* / image_generate tool advanced
     const unsubProj = session?.projection?.subscribe?.(() => {
@@ -676,6 +743,7 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
       void syncProjectionRef.current()
     }
     return () => {
+      if (refreshKick) clearTimeout(refreshKick)
       unsubReady?.()
       unsubProj?.()
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
@@ -862,6 +930,7 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
       t,
       onDelete: handleDeleteNode,
       onExpand: setLightboxId,
+      onOpenListing: openListingView,
       onDownload: handleDownloadNode,
       onUpdateNote: handleUpdateNote,
     })[0]
@@ -1149,7 +1218,7 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
         }}
       />
 
-      {!activeCanvas && !loading ? (
+      {!activeCanvas ? (
         <div
           className={`cs-stage cs-stage--welcome${dropActive ? ' is-drop-active' : ''}`}
           data-testid="canvas-empty-state"

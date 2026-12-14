@@ -197,7 +197,9 @@ export function createCollectorPlugin({
       const selector = args.provider ?? 'auto'
       const saveToCache = args.saveToCache !== false
 
-      if (!args.forceRefresh && selector !== 'fixture' && selector !== 'workspace-fixture') {
+      const cacheMaySatisfy =
+        selector === 'auto' || selector === 'amazon-html-crawler' || selector === 'crawler'
+      if (!args.forceRefresh && cacheMaySatisfy) {
         const cached = await readCachedAsin(ctx.fs, target.market, target.asin, maxAgeMs)
         if (cached.found && cached.fresh && cached.record) {
           return formatSuccessPayload({

@@ -519,6 +519,14 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .session-search-time {
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: var(--agnes-text-tertiary);
+    font-size: var(--font-size-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
   .session-search-snippet {
     display: -webkit-box;
     overflow: hidden;

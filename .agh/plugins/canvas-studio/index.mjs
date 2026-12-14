@@ -366,6 +366,7 @@ function registerCanvasServices(ctx) {
           path: input.path,
           offset: input.offset,
           chunkBytes: input.chunkBytes,
+          preview: input.preview === true,
         })
       },
     }),
