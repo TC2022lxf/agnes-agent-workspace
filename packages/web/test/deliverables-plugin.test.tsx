@@ -43,6 +43,8 @@ it.each([
   ['image/jpeg', 5 * 1024 * 1024, true, ''],
   ['image/png', 21 * 1024 * 1024, false, 'No in-app preview — click to download'],
   ['text/html', 1024 * 1024 + 1, false, 'No in-app preview — click to download'],
+  ['video/mp4', 2 * 1024 * 1024, true, ''],
+  ['video/mp4', 33 * 1024 * 1024, false, 'No in-app preview — click to download'],
 ])(
   'opens only a clicked previewable artifact (%s, %i bytes)',
   async (mime, size, previewable, unsupported) => {
@@ -97,6 +99,38 @@ it.each([
     }
   },
 )
+
+it('plays an mp4 deliverable from the workbench preview', async () => {
+  const host = document.createElement('div')
+  document.body.append(host)
+  const root = createRoot(host)
+  const release = vi.fn()
+  const files = vi.fn(async () => ({ url: 'blob:video', release }))
+  const documents = vi.fn()
+  const file = {
+    id: 'clip',
+    name: 'aplus.mp4',
+    artifact: { sha256: 'b'.repeat(64), size: 2 * 1024 * 1024, mime: 'video/mp4' },
+    laneId: 'main',
+    workbench: true,
+  }
+  const ctx = {
+    locale: { locale: 'en', t: (key: string) => key },
+    resources: { documents: { load: documents }, files: { load: files } },
+    selection: { id: file.id },
+  }
+  try {
+    await act(async () => root.render(createElement(official.FileCard, { file, ctx })))
+    await vi.waitFor(() => expect(host.querySelector('[data-testid=deliverable-video]')).not.toBeNull())
+    expect(documents).not.toHaveBeenCalled()
+    expect(files).toHaveBeenCalledWith({ laneId: 'main', artifact: file.artifact })
+    expect(host.querySelector('video')?.getAttribute('src')).toBe('blob:video')
+    expect(host.textContent).not.toContain('No in-app preview')
+  } finally {
+    await act(async () => root.unmount())
+    host.remove()
+  }
+})
 
 it('answers a workbench selection of an unpreviewable file with a notice instead of downloading', async () => {
   const host = document.createElement('div')

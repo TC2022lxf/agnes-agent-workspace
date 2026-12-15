@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:," />
+<title>Amazon US Preview — NEW-BLANK-ASIN (accept-with-competitor)</title>
+<style>
+  :root {
+    --amz-navy: #131921;
+    --amz-subnav: #232f3e;
+    --amz-orange: #ff9900;
+    --amz-yellow: #ffd814;
+    --amz-amber: #ffa41c;
+    --amz-teal: #007185;
+    --amz-price: #b12704;
+    --amz-ok: #067d62;
+    --amz-border: #d5d9d9;
+    --amz-bg: #ffffff;
+    --amz-soft: #f7fafa;
+    --amz-text: #0f1111;
+    --amz-muted: #565959;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: var(--amz-text); background: var(--amz-bg); line-height: 1.45; overflow-x: hidden; }
+  code { overflow-wrap: anywhere; word-break: break-word; }
+  .topbar { background: var(--amz-navy); color: #fff; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand-logo { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand-logo span { color: var(--amz-orange); }
+  .preview-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
+  .pill { padding: 3px 10px; border-radius: 999px; font-weight: 600; background: #2c3847; color: #fff; }
+  .badge-pass { background: #067d62; }
+  .badge-block { background: #b12704; }
+  .badge-warn { background: #8f5400; }
+  .subnav { background: var(--amz-subnav); color: #e6e6e6; padding: 7px 20px; font-size: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .page { max-width: 1320px; margin: 0 auto; padding: 16px 20px 48px; }
+  .breadcrumb { font-size: 12px; color: var(--amz-muted); margin-bottom: 16px; overflow-wrap: anywhere; }
+  .hero { display: grid; grid-template-columns: 80px minmax(280px, 420px) minmax(300px, 1fr) 290px; gap: 20px; align-items: start; }
+  .hero > * { min-width: 0; }
+  @media (max-width: 1024px) { .hero { grid-template-columns: 1fr; } }
+  .thumb-rail { display: flex; flex-direction: column; gap: 8px; }
+  @media (max-width: 1024px) { .thumb-rail { flex-direction: row; overflow-x: auto; } }
+  .thumb-item { border: 1px solid var(--amz-border); border-radius: 6px; padding: 6px; font-size: 11px; display: flex; flex-direction: column; gap: 2px; background: #fff; min-width: 72px; }
+  .thumb-item.active { border: 2px solid #e77600; box-shadow: 0 0 3px 2px rgba(228,121,17,.25); }
+  .thumb-slot { font-weight: 700; }
+  .thumb-status { color: var(--amz-teal); text-transform: uppercase; font-size: 10px; }
+  .stage-box { border: 1px solid #eaeded; border-radius: 8px; background: #fff; min-height: 360px; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .main-img { max-width: 100%; max-height: 400px; object-fit: contain; }
+  .planned-stage { width: 100%; min-height: 320px; border: 2px dashed #aab7b8; border-radius: 8px; background: #fff; padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .planned-tag { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700; color: #067d62; background: #e6f4f1; padding: 3px 8px; border-radius: 4px; }
+  .planned-title { font-weight: 700; font-size: 15px; }
+  .planned-prompt { font-size: 13px; color: #232f3e; background: var(--amz-soft); padding: 10px; border-radius: 6px; border: 1px solid #e7e7e7; }
+  .planned-spec { font-size: 12px; color: var(--amz-muted); }
+  .pdp-title { font-size: 22px; font-weight: 500; margin: 0 0 6px; color: var(--amz-text); overflow-wrap: anywhere; }
+  .store-link { font-size: 13px; color: var(--amz-teal); margin-bottom: 6px; display: inline-block; }
+  .rating-row { font-size: 13px; color: var(--amz-muted); padding-bottom: 10px; border-bottom: 1px solid #e7e7e7; margin-bottom: 10px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .stars { color: #9c4f00; font-weight: 700; }
+  .price-row { font-size: 24px; font-weight: 600; color: var(--amz-price); margin: 8px 0 12px; }
+  .metric-chip { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #f0f2f2; color: #0f1111; margin-left: 6px; font-weight: 500; }
+  .metric-over { background: #fbe9e7; color: #b12704; font-weight: 700; }
+  .section-h { font-size: 16px; font-weight: 700; margin: 14px 0 8px; }
+  .bullets { margin: 0; padding-left: 18px; }
+  .bullets li { margin-bottom: 8px; font-size: 14px; overflow-wrap: anywhere; }
+  .char-pill { font-size: 11px; color: var(--amz-muted); background: #f0f2f2; padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
+  .buybox { border: 1px solid var(--amz-border); border-radius: 8px; padding: 16px; background: #fff; }
+  .buybox .price-row { margin-top: 0; }
+  .stock { color: var(--amz-ok); font-size: 16px; font-weight: 600; margin: 8px 0; }
+  .btn-mock { width: 100%; border: none; border-radius: 999px; padding: 9px 12px; font-size: 13px; font-weight: 600; margin-top: 8px; cursor: default; color: #0f1111; }
+  .btn-cart { background: var(--amz-yellow); }
+  .btn-buy { background: var(--amz-amber); }
+  .buybox-meta { margin-top: 12px; font-size: 12px; color: var(--amz-muted); border-top: 1px solid #eaeded; padding-top: 10px; overflow-wrap: anywhere; }
+  .lower-section { margin-top: 28px; padding-top: 20px; border-top: 1px solid #e7e7e7; }
+  .desc-box { background: #fff; font-size: 14px; padding: 12px 16px; border: 1px solid #eaeded; border-radius: 8px; overflow-wrap: anywhere; }
+  .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
+  .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .spec-table th, .spec-table td { border: 1px solid #e7e7e7; padding: 8px 12px; text-align: left; overflow-wrap: anywhere; }
+  .spec-table th { width: 35%; max-width: 240px; background: #f3f3f3; font-weight: 600; color: #333; }
+  .search-box { background: var(--amz-soft); border: 1px solid var(--amz-border); border-radius: 8px; padding: 12px 16px; overflow-wrap: anywhere; }
+  .meter { height: 8px; background: #e7e7e7; border-radius: 4px; overflow: hidden; margin: 8px 0; }
+  .meter-fill { height: 100%; background: #067d62; width: 58%; }
+  .finding { border-left: 4px solid #888; padding: 10px 12px; margin-bottom: 10px; background: #fafafa; border-radius: 4px; overflow-wrap: anywhere; }
+  .finding-blocker { border-left-color: #b12704; background: #fff5f5; }
+  .finding-warning { border-left-color: #8f5400; background: #fffaf2; }
+  .finding-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; margin-bottom: 4px; }
+  .finding-sev { font-weight: 700; }
+  .finding-target { background: #eee; padding: 1px 6px; border-radius: 3px; }
+  .audit-ok { padding: 12px; background: #e6f4f1; color: #067d62; border-radius: 6px; font-weight: 600; }
+  .rev-item { border: 1px solid #e7e7e7; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; overflow-wrap: anywhere; }
+  .diff-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  .diff-table th, .diff-table td { border: 1px solid #e7e7e7; padding: 6px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .diff-table th:first-child, .diff-table td:first-child { white-space: nowrap; width: 1%; min-width: 110px; overflow-wrap: normal; word-break: normal; }
+  .diff-table td:first-child code { overflow-wrap: normal; word-break: normal; }
+  .diff-before { background: #fff5f5; }
+  .diff-after { background: #f0faf6; }
+  .escalation-box { margin-top: 14px; border: 2px solid #b12704; background: #fff5f5; border-radius: 8px; padding: 14px; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-logo">amazon<span>.com</span> <small style="font-weight:400;opacity:.85">US PDP Preview</small></div>
+    <div class="preview-meta">
+      <span class="pill">ASIN: NEW-BLANK-ASIN</span>
+      <span class="pill">Draft: accept-with-competitor</span>
+      <span class="pill">rev 2 · auto-fix 0/2</span>
+      <span class="pill badge-warn">UNCHECKED (Audit Pending)</span>
+    </div>
+  </header>
+  <div class="subnav" role="region" aria-label="Marketplace metadata">
+    <div>Marketplace: <strong>United States (en-US)</strong> · Origin: <strong>competitor_reference</strong></div>
+    <div>Image Mode: <strong>Conservative Planned Prompts</strong></div>
+  </div>
+  <main class="page">
+    <div class="breadcrumb">Sports &amp; Outdoors &gt; Outdoor Recreation &gt; Camping &amp; Hiking &gt; Hydration &gt; Water Bottles</div>
+    <section class="hero">
+      <aside class="thumb-rail" aria-label="Gallery slots"></aside>
+      <div class="stage-box"><div class="planned-stage"><div class="planned-tag">NO IMAGE SLOT</div><p>No main image plan provided yet.</p></div></div>
+      <div>
+        <h1 class="pdp-title">PeakStride 24 oz Titanium Camping Cup: Double Wall Vacuum Insulated Leak-Proof Cup Folding handle cup with a leak-proof lid for backpacking, hiking, travel and home, from trail coffee to hotel tea
+          <span class="metric-chip ">196 / 200 chars</span>
+        </h1>
+        <span class="store-link">Brand: PeakStride</span>
+        <div class="rating-row">
+          <span class="stars">★★★★☆ Preview</span>
+          <span>Target Marketplace: Amazon.com (US)</span>
+        </div>
+        <div class="price-row">$29.99</div>
+        <div class="section-h">About this item</div>
+        <ul class="bullets"><li>
+        <span class="bullet-text">Titanium Body with Double Wall Vacuum Insulation: Two titanium walls hold a vacuum gap that slows heat transfer, so hot coffee stays warm on a cold morning and cold water stays cold on an open ridge, while the outside stays comfortable to hold in your hand even when the cup sits in a pack all day</span>
+        <span class="char-pill">297 chars</span>
+      </li><li>
+        <span class="bullet-text">Folding Bail Handle Folds Flat: The handle swings down against the cup body so the 24 oz cup slips into a lid pocket, a side pocket or a tote without snagging on straps; swing it up at camp and the wide grip stays steady on a camp stove, a picnic table or a hotel desk without a wobble</span>
+        <span class="char-pill">285 chars</span>
+      </li><li>
+        <span class="bullet-text">Screw-On Leak-Proof Lid: The lid threads down over the drinking opening so a full cup rides in a pack lid pocket, a car cup holder or a duffel between trailheads and hotel rooms without soaking your gear; twist it off and the wide mouth takes ice cubes and a bottle brush on the road</span>
+        <span class="char-pill">283 chars</span>
+      </li><li>
+        <span class="bullet-text">Built for Four Settings: Backpacking trips, day hikes, travel days and home mornings all use the same 24 oz cup; brew pour-over coffee at a campsite, drink water on a summit break, mix a nightcap in a hotel room or sip tea at the kitchen counter without swapping gear along the way</span>
+        <span class="char-pill">281 chars</span>
+      </li><li>
+        <span class="bullet-text">Easy Care on the Trail: The smooth titanium interior wipes clean with a cloth and a splash of water, and the lid comes off for a full rinse at a hotel sink; the metal body takes knocks from granite, pack straps and cup holders on every trip out, so the cup keeps its shape in a crowded pack</span>
+        <span class="char-pill">290 chars</span>
+      </li></ul>
+      </div>
+      <aside class="buybox" aria-label="Buy Box preview">
+        <div class="price-row">$29.99</div>
+        <div class="stock">Draft Readiness Preview</div>
+        <div style="font-size:12px;color:#565959;">Blockers: <strong>0</strong> · Warnings: <strong>0</strong></div>
+        <button type="button" class="btn-mock btn-cart">Add to Cart (Preview)</button>
+        <button type="button" class="btn-mock btn-buy">Publish Candidate (Requires Confirmation)</button>
+        <div class="buybox-meta">
+          <div>Draft ID: <code>accept-with-competitor</code></div>
+          <div>Revision: <code>rev 2</code></div>
+          <div>Reference ASINs: B085DTZQNZ</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Product Description <span class="metric-chip">1785 / 2000 chars</span></h2>
+      <div class="desc-box">Sip at camp, sip in transit. Most insulated cups force a choice between packable and sturdy, and the PeakStride 24 oz titanium camping cup refuses that trade: a titanium body keeps the shell light, a double wall vacuum build slows heat transfer, and the folding handle lies flat against the side so the cup disappears into a pack. It leaves the trailhead in the morning and lands on a hotel desk or a kitchen counter at night. On a backpacking trip the folding handle does the quiet work. Fold it down and the 24 oz cup slides into a lid pocket or beside a stove and a rain shell; unfold it at camp and you get a steady grip for pour-over coffee before the first climb. Day hikes ask for the leak-proof lid: screw it on and the drinking opening stays sealed while the cup rides in a tote or a car cup holder, so a summit break does not end with a wet map. Travel days keep the same rhythm, from a train tray table to a hotel sink where you rinse the cup and set it out for the morning. At home it stays on the kitchen counter for tea, water and the odd nightcap, light enough to reach for without a second thought. The build explains the behavior. Titanium keeps the shell light for its size, which counts when every ounce in a pack is weighed. Double wall vacuum construction holds a gap between two titanium walls, so heat moves slowly and the outside stays comfortable in your hand. The folding handle is part of the body rather than a strap you thread on, and the leak-proof lid threads down to close the drinking opening. A 24 oz fill covers a long morning on the trail or a full desk day at home. Fill it, fold it, pack it. One compact titanium cup that covers backpacking, hiking, travel and home, so the cup you reach for on the trail is the same one waiting on the counter.</div>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Product Information</h2>
+      <div class="table-wrap"><table class="spec-table"><tbody><tr><th>Specs</th><td>None</td></tr></tbody></table></div>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Backend Search Terms (Seller Central) <span class="metric-chip ">145 / 250 UTF-8 bytes</span></h2>
+      <div class="search-box">
+        <div class="meter"><div class="meter-fill"></div></div>
+        <code>titanium camping cup 24 oz vacuum insulated cup folding bail handle leak proof lid backpacking hiking travel home mug lightweight metal drinkware</code>
+      </div>
+    </section>
+
+    <section class="lower-section">
+      <h2 class="section-h">Compliance Audit & Revision History</h2>
+      <div class="audit-ok">No compliance blockers or warnings recorded.</div>
+      
+      <div style="margin-top:16px;"><div class="rev-item">
+        <div class="rev-head"><strong>rev 1</strong> · initial_save · Saved initial draft (competitor_reference).</div>
+        
+      </div><div class="rev-item">
+        <div class="rev-head"><strong>rev 2</strong> · user_edit · 五点补至 280 字符以上、描述补至 1700 字符以上，标题与事实保持不变</div>
+        <div class="table-wrap"><table class="diff-table"><thead><tr><th>Field</th><th>Before</th><th>After</th><th>Reason</th></tr></thead><tbody><tr>
+            <td><code>bullets[0]</code></td>
+            <td class="diff-before">Titanium Body with Double Wall Vacuum Insulation: Two titanium walls hold a vacuum gap that slows heat transfer, so hot coffee stays warm on a cold morning and cold water stays cold on an open ridge, while the outside stays comfortable to hold in your hand</td>
+            <td class="diff-after">Titanium Body with Double Wall Vacuum Insulation: Two titanium walls hold a vacuum gap that slows heat transfer, so hot coffee stays warm on a cold morning and cold water stays cold on an open ridge, while the outside stays comfortable to hold in your hand even when the cup sits in a pack all day</td>
+            <td>补足到 280 字符以上</td>
+          </tr><tr>
+            <td><code>bullets[1]</code></td>
+            <td class="diff-before">Folding Bail Handle Folds Flat: The handle swings down against the cup body so the 24 oz cup slips into a lid pocket, a side pocket or a tote without snagging on straps; swing it up at camp and the wide grip stays steady on a camp stove, a picnic table or a hotel desk</td>
+            <td class="diff-after">Folding Bail Handle Folds Flat: The handle swings down against the cup body so the 24 oz cup slips into a lid pocket, a side pocket or a tote without snagging on straps; swing it up at camp and the wide grip stays steady on a camp stove, a picnic table or a hotel desk without a wobble</td>
+            <td>补足到 280 字符以上</td>
+          </tr><tr>
+            <td><code>bullets[2]</code></td>
+            <td class="diff-before">Screw-On Leak-Proof Lid: The lid threads down over the drinking opening so a full cup rides in a pack lid pocket, a car cup holder or a duffel between trailheads and hotel rooms without soaking your gear; twist it off and the wide mouth takes ice cubes and a bottle brush</td>
+            <td class="diff-after">Screw-On Leak-Proof Lid: The lid threads down over the drinking opening so a full cup rides in a pack lid pocket, a car cup holder or a duffel between trailheads and hotel rooms without soaking your gear; twist it off and the wide mouth takes ice cubes and a bottle brush on the road</td>
+            <td>补足到 280 字符以上</td>
+          </tr><tr>
+            <td><code>bullets[3]</code></td>
+            <td class="diff-before">Built for Four Settings: Backpacking trips, day hikes, travel days and home mornings all use the same 24 oz cup; brew pour-over coffee at a campsite, drink water on a summit break, mix a nightcap in a hotel room or sip tea at the kitchen counter without swapping gear</td>
+            <td class="diff-after">Built for Four Settings: Backpacking trips, day hikes, travel days and home mornings all use the same 24 oz cup; brew pour-over coffee at a campsite, drink water on a summit break, mix a nightcap in a hotel room or sip tea at the kitchen counter without swapping gear along the way</td>
+            <td>补足到 280 字符以上</td>
+          </tr><tr>
+            <td><code>bullets[4]</code></td>
+            <td class="diff-before">Easy Care on the Trail: The smooth titanium interior wipes clean with a cloth and a splash of water, and the lid comes off for a full rinse at a hotel sink; the metal body takes knocks from granite, pack straps and cup holders on every trip out</td>
+            <td class="diff-after">Easy Care on the Trail: The smooth titanium interior wipes clean with a cloth and a splash of water, and the lid comes off for a full rinse at a hotel sink; the metal body takes knocks from granite, pack straps and cup holders on every trip out, so the cup keeps its shape in a crowded pack</td>
+            <td>补足到 280 字符以上</td>
+          </tr><tr>
+            <td><code>description</code></td>
+            <td class="diff-before">Sip at camp, sip in transit. Most insulated cups force a choice between packable and sturdy, and the PeakStride 24 oz titanium camping cup refuses that trade: a titanium body keeps the shell light, a double wall vacuum build slows heat transfer, and the folding handle lies flat against the side so the cup disappears into a pack. It leaves the trailhead in the morning and lands on a hotel desk or a kitchen counter at night.
+
+On a backpacking trip the folding handle does the quiet work. Fold it down and the 24 oz cup slides into a lid pocket or beside a stove and a rain shell; unfold it at camp and you get a steady grip for pour-over coffee before the first climb. Day hikes ask for the leak-proof lid: screw it on and the drinking opening stays sealed while the cup rides in a tote or a car cup holder, so a summit break does not end with a wet map. Travel days keep the same rhythm, from a train tray table to a hotel sink where you rinse the cup and set it out for the morning. At home it stays on the kitchen counter for tea, water and the odd nightcap, light enough to reach for without a second thought.
+
+The build explains the behavior. Titanium keeps the shell light for its size, which counts when every ounce in a pack is weighed. Double wall vacuum construction holds a gap between two titanium walls, so heat moves slowly and the outside stays comfortable in your hand. The folding handle is part of the body rather than a strap you thread on, and the leak-proof lid threads down to close the drinking opening. A 24 oz fill covers a long morning on the trail or a full desk day at home.
+
+Fill it, fold it, pack it. One compact titanium cup for backpacking, hiking, travel and home.</td>
+            <td class="diff-after">Sip at camp, sip in transit. Most insulated cups force a choice between packable and sturdy, and the PeakStride 24 oz titanium camping cup refuses that trade: a titanium body keeps the shell light, a double wall vacuum build slows heat transfer, and the folding handle lies flat against the side so the cup disappears into a pack. It leaves the trailhead in the morning and lands on a hotel desk or a kitchen counter at night.
+
+On a backpacking trip the folding handle does the quiet work. Fold it down and the 24 oz cup slides into a lid pocket or beside a stove and a rain shell; unfold it at camp and you get a steady grip for pour-over coffee before the first climb. Day hikes ask for the leak-proof lid: screw it on and the drinking opening stays sealed while the cup rides in a tote or a car cup holder, so a summit break does not end with a wet map. Travel days keep the same rhythm, from a train tray table to a hotel sink where you rinse the cup and set it out for the morning. At home it stays on the kitchen counter for tea, water and the odd nightcap, light enough to reach for without a second thought.
+
+The build explains the behavior. Titanium keeps the shell light for its size, which counts when every ounce in a pack is weighed. Double wall vacuum construction holds a gap between two titanium walls, so heat moves slowly and the outside stays comfortable in your hand. The folding handle is part of the body rather than a strap you thread on, and the leak-proof lid threads down to close the drinking opening. A 24 oz fill covers a long morning on the trail or a full desk day at home.
+
+Fill it, fold it, pack it. One compact titanium cup that covers backpacking, hiking, travel and home, so the cup you reach for on the trail is the same one waiting on the counter.</td>
+            <td>补足到 1700 字符的个人偏好下限</td>
+          </tr></tbody></table></div>
+      </div></div>
+    </section>
+  </main>
+</body>
+</html>

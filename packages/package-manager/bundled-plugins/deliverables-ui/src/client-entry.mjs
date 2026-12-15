@@ -27,8 +27,10 @@ export function FileCard({ file, ctx, inline = false, subtitle }) {
   }, [owner])
   const zh = ctx.locale.locale === 'zh-CN'
   const mime = file.artifact.mime
-  const kind =
-    mime === 'text/html'
+  const video = mime === 'video/mp4' || mime === 'video/webm'
+  const kind = video
+    ? 'video'
+    : mime === 'text/html'
       ? 'html'
       : mime === 'text/markdown'
         ? 'markdown'
@@ -41,7 +43,10 @@ export function FileCard({ file, ctx, inline = false, subtitle }) {
               ? 'text'
               : undefined
   const rasterImage = mime === 'image/png' || mime === 'image/jpeg'
-  const previewable = Boolean(kind) && file.artifact.size <= (rasterImage ? 20 : 1) * 1024 * 1024
+  const previewable =
+    kind === 'video'
+      ? file.artifact.size > 0 && file.artifact.size <= 32 * 1024 * 1024
+      : Boolean(kind) && file.artifact.size <= (rasterImage ? 20 : 1) * 1024 * 1024
   // Inline cards carry no action of their own, so the row text must say what clicking does.
   const unsupported = previewable
     ? undefined
@@ -77,19 +82,22 @@ export function FileCard({ file, ctx, inline = false, subtitle }) {
     setBusy(true)
     setError(undefined)
     try {
-      const resource = await ctx.resources.documents.load({
-        laneId: file.laneId,
-        artifact: file.artifact,
-        kind,
-        ...(kind === 'image' ? { name: file.name } : {}),
-        ...(kind === 'html' ? { source: file.source } : {}),
-      })
+      const resource =
+        kind === 'video'
+          ? await ctx.resources.files.load({ laneId: file.laneId, artifact: file.artifact })
+          : await ctx.resources.documents.load({
+              laneId: file.laneId,
+              artifact: file.artifact,
+              kind,
+              ...(kind === 'image' ? { name: file.name } : {}),
+              ...(kind === 'html' ? { source: file.source } : {}),
+            })
       if (!owner.live) {
         resource.release()
         return
       }
       owner.releases.add(resource.release)
-      setPreview(resource)
+      setPreview(kind === 'video' ? { ...resource, kind: 'video' } : resource)
     } catch (cause) {
       if (owner.live)
         setError(
@@ -159,12 +167,15 @@ export function FileCard({ file, ctx, inline = false, subtitle }) {
         ? 'pdf'
         : mime.startsWith('image/')
           ? 'image'
-          : mime === 'text/markdown'
+          : mime.startsWith('video/')
+            ? 'video'
+            : mime === 'text/markdown'
             ? 'markdown'
             : mime.startsWith('text/')
               ? 'text'
               : 'file'
-  const icon = type === 'html' ? 'globe' : type === 'image' ? 'eye' : type === 'file' ? 'file' : 'file-text'
+  const icon =
+    type === 'html' ? 'globe' : type === 'image' || type === 'video' ? 'eye' : type === 'file' ? 'file' : 'file-text'
   const size = file.artifact.size
   const unit = size >= 1024 * 1024 ? 1024 * 1024 : 1024
   const formatted =
@@ -282,7 +293,16 @@ export function FileCard({ file, ctx, inline = false, subtitle }) {
         { className: 'deliverable-preview' },
         preview.kind === 'html'
           ? h(HtmlPreviewFrame, { html: preview.content ?? '', title: file.name })
-          : h(DocumentPreview, {
+          : preview.kind === 'video'
+            ? h('video', {
+                className: 'deliverable-video',
+                'data-testid': 'deliverable-video',
+                src: preview.url,
+                controls: true,
+                playsInline: true,
+                preload: 'metadata',
+              })
+            : h(DocumentPreview, {
               kind: preview.kind === 'text' ? 'code' : preview.kind,
               title: file.name,
               content: preview.content,

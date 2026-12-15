@@ -1,0 +1,74 @@
+{
+  "draftId": "accept-asin-optimize",
+  "asin": "B085DTZQNZ",
+  "market": "US",
+  "origin": "existing_asin_audit",
+  "revision": 2,
+  "autoFixRound": 0,
+  "auditState": "unchecked",
+  "blockingCount": 0,
+  "canDeliverAsCompliant": false,
+  "categoryBreadcrumb": "Sports & Outdoors > Outdoor Recreation > Camping & Hiking > Hydration > Water Bottles",
+  "brand": "Owala",
+  "price": "$34.99",
+  "title": "Owala FreeSip 32 oz Insulated Stainless Steel Water Bottle with Straw, Shy Marshmallow",
+  "highlights": "32 oz FreeSip bottle: sip through the straw or swig from the spout, one-hand locking lid, cold up to 24 hours",
+  "bullets": [
+    "Sip or Swig Your Way: drink upright through the built-in straw or tilt the bottle back to swig from the wide spout opening, so one bottle fits how you hydrate at the gym, the desk, or on the trail",
+    "One-Hand Push-Button Lid: the spring-loaded flip lid opens with a press and covers the spout when closed; the carry loop flips up to lock the button for travel and commutes",
+    "Cold for Up to 24 Hours: triple-layer double-wall vacuum insulation in a 32 oz (946 ml) stainless steel body holds cold drinks through a long day; designed for cold beverages only, not for hot liquids",
+    "Built for Everyday Carry: 3.43 x 3.43 x 10.66 inch body with a cup holder friendly base, wide mouth that takes ice cubes, removable silicone straw, and a 14.4 oz carry weight",
+    "Easy Care, Thoughtful Materials: stainless steel body with BPA, lead, and phthalate free lid and straw; hand wash the bottle and the lid is top-rack dishwasher safe"
+  ],
+  "description": "<p><strong>Sip or Swig, Your Choice</strong></p><p>The Owala FreeSip 32 oz insulated stainless steel water bottle gives you two ways to drink from one lid. Sip upright through the built-in straw when you are driving, reading, or at a desk, then tilt the bottle back to swig from the wide spout opening when you are mid-workout. A spring-loaded push-button opens the protective flip lid with one hand, and the carry loop flips up to lock the button so the lid stays shut in a bag.</p><p><strong>Keeps Cold Through the Day</strong></p><p>Triple-layer double-wall vacuum insulation keeps drinks cold for up to 24 hours. The wide mouth takes standard ice cubes and makes filling and rinsing simple, and the 3.43 x 3.43 x 10.66 inch base sits in most car cup holders. This bottle is designed for cold beverages only and is not intended for hot liquids.</p><p><strong>Materials and Care</strong></p><p>The body is stainless steel; the lid and removable silicone straw are BPA, lead, and phthalate free. Hand wash the insulated bottle to protect the vacuum layer, and the lid is top-rack dishwasher safe. In the box: one 32 oz insulated bottle and one FreeSip lid with straw.</p>",
+  "searchTerms": "insulated stainless steel water bottle 32 oz straw lid leakproof sports bottle travel gym hydration cup holder friendly cold 24 hours bpa free flip top lock freesip owala shy marshmallow wide mouth ice one hand",
+  "technicalSpecs": {
+    "Brand": "Owala",
+    "Capacity": "32 Fluid Ounces (946 ml)",
+    "Color": "Shy Marshmallow",
+    "Material": "Stainless Steel body, BPA-free plastic lid, silicone straw",
+    "Special Feature": "FreeSip dual sip/swig spout, push-button locking lid, triple-layer vacuum insulation",
+    "Dimensions": "3.43 x 3.43 x 10.66 inches",
+    "Item Weight": "14.4 oz",
+    "Care Instructions": "Hand wash bottle; lid is top-rack dishwasher safe",
+    "Included Components": "1x 32 oz insulated bottle, 1x FreeSip lid and straw",
+    "Temperature": "Cold beverages only; keeps cold up to 24 hours"
+  },
+  "images": [],
+  "referenceAsins": [],
+  "fieldSources": {
+    "title": "scraped",
+    "brand": "scraped",
+    "bullets": "scraped",
+    "description": "inferred",
+    "searchTerms": "scraped",
+    "highlights": "inferred",
+    "technicalSpecs": "scraped"
+  },
+  "revisionHistory": [
+    {
+      "revision": 1,
+      "mode": "initial_save",
+      "timestamp": "2026-12-13T09:42:57.751Z",
+      "summary": "Saved initial draft (existing_asin_audit).",
+      "changes": []
+    },
+    {
+      "revision": 2,
+      "mode": "user_edit",
+      "autoFixRound": 0,
+      "timestamp": "2026-12-13T09:43:15.950Z",
+      "summary": "压缩标题长度，保证标题与高亮合计不超过 200 字符预算",
+      "changes": [
+        {
+          "target": "title",
+          "before": "Owala FreeSip 32 oz Insulated Stainless Steel Water Bottle with Straw, Dual Sip or Swig Spout, Push-Button Lock Lid, BPA-Free, Keeps Cold 24 Hours, Shy Marshmallow",
+          "after": "Owala FreeSip 32 oz Insulated Stainless Steel Water Bottle with Straw, Shy Marshmallow",
+          "reason": "标题精简到 86 字符，保留品牌/容量/材质/颜色，避免超出 200 字符上限的计算口径"
+        }
+      ]
+    }
+  ],
+  "rulesHash": "37e988bc46c367284de5f89f897337d73424d1359d34e06a695fa162ecbb9f17",
+  "updatedAt": "2026-12-13T09:43:15.950Z"
+}

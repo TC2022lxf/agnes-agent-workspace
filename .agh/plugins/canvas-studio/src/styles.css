@@ -175,7 +175,42 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.cs-top-islands .cs-pill-island {
+  padding: 4px 6px;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.cs-top-islands .cs-btn {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.cs-top-islands .cs-select {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+  max-width: 136px;
+}
+
+.cs-top-islands .cs-seg-btn {
+  height: 22px;
+  padding: 0 8px;
+  font-size: 11.5px;
+}
+
+.cs-top-right-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-wrap: nowrap;
   pointer-events: none;
 }
 
@@ -183,11 +218,228 @@
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 8px;
+  gap: 5px;
+  padding: 4px 8px;
   border-radius: 999px;
   max-width: 100%;
   flex-wrap: wrap;
+}
+
+.cs-zoom-wrap,
+.cs-layers-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cs-zoom-pill {
+  gap: 1px;
+  padding: 3px 5px;
+}
+
+.cs-zoom-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--agnes-text-primary, #1b1d22);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.cs-zoom-icon-btn:hover:not(:disabled) {
+  background: var(--agnes-bg-hover, rgba(0, 0, 0, 0.06));
+}
+
+.cs-zoom-icon-btn.is-active {
+  background: var(--agnes-brand-emphasis-soft, #eef0fc);
+  color: var(--agnes-brand-primary, #4f5bd5);
+}
+
+.cs-zoom-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.cs-zoom-pct-btn {
+  min-width: 40px;
+  height: 26px;
+  padding: 0 4px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--agnes-text-primary, #1b1d22);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.cs-zoom-pct-btn:hover {
+  background: var(--agnes-bg-hover, rgba(0, 0, 0, 0.06));
+}
+
+.cs-zoom-divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 3px;
+  background: var(--agnes-line-primary, #e4e4e0);
+}
+
+.cs-zoom-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 148px;
+  padding: 6px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 60;
+}
+
+.cs-zoom-menu__divider {
+  height: 1px;
+  margin: 3px 6px;
+  background: var(--agnes-line-primary, #e4e4e0);
+}
+
+.cs-layers-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 288px;
+  max-width: calc(100vw - 32px);
+  max-height: 440px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 60;
+}
+
+.cs-layers-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--agnes-line-primary, #e4e4e0);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--agnes-text-primary, #1b1d22);
+}
+
+.cs-layers-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cs-layers-empty {
+  padding: 24px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--agnes-text-tertiary, #666b76);
+}
+
+.cs-layer-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.cs-layer-row:hover {
+  background: var(--agnes-bg-hover, rgba(0, 0, 0, 0.04));
+}
+
+.cs-layer-row.is-selected {
+  background: var(--agnes-brand-emphasis-soft, #eef0fc);
+  border-color: color-mix(in srgb, var(--agnes-brand-primary, #4f5bd5) 35%, transparent);
+}
+
+.cs-layer-row.is-hidden {
+  opacity: 0.55;
+}
+
+.cs-layer-row.is-child {
+  padding-left: 18px;
+}
+
+.cs-layer-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid var(--agnes-line-primary, #e4e4e0);
+  background: var(--agnes-bg-subtle, #f3f3f1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+.cs-layer-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cs-layer-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.cs-layer-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--agnes-text-primary, #1b1d22);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-layer-meta {
+  font-size: 11px;
+  color: var(--agnes-text-tertiary, #666b76);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cs-layer-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  opacity: 0.72;
+}
+
+.cs-layer-row:hover .cs-layer-actions,
+.cs-layer-row.is-selected .cs-layer-actions,
+.cs-layer-row.is-hidden .cs-layer-actions {
+  opacity: 1;
 }
 
 .cs-more-wrap {
@@ -364,7 +616,7 @@
   margin-top: 6px;
 }
 
-/* Left Floating Stitch Live Agent Chat Drawer */
+/* Left Floating Stitch Live Agent Chat Drawer (LinkFox-style in-place collapse) */
 .cs-chat-drawer {
   position: absolute;
   top: 66px;
@@ -377,6 +629,25 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  transition:
+    width 200ms ease,
+    height 200ms ease,
+    border-radius 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.cs-chat-drawer.is-collapsed {
+  bottom: auto;
+  width: 224px;
+  height: 44px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.cs-chat-drawer.is-collapsed .cs-chat-drawer__header {
+  height: 100%;
+  border-bottom: none;
+  padding: 0 10px 0 13px;
 }
 
 .cs-chat-drawer__header {
@@ -386,6 +657,7 @@
   gap: 8px;
   padding: 10px 12px;
   border-bottom: 1px solid var(--agnes-line-primary, #e4e4e0);
+  flex-shrink: 0;
 }
 
 .cs-chat-drawer__title {
@@ -394,6 +666,24 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-chat-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: var(--agnes-brand-emphasis-soft, #eef0fc);
+  color: var(--agnes-brand-primary, #4f5bd5);
 }
 
 .cs-status-dot {
@@ -617,20 +907,7 @@
   gap: 6px;
 }
 
-/* Bottom-Center Prompt Island (shown when left chat drawer is collapsed) */
-.cs-prompt-dock {
-  position: absolute;
-  left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%);
-  z-index: 35;
-  width: min(680px, calc(100% - 32px));
-  border-radius: 18px;
-  padding: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+/* Removed old bottom-center .cs-prompt-dock; collapsed chat shrinks in-place at top-left. */
 
 .cs-chips {
   display: flex;
@@ -1128,19 +1405,61 @@
   border-radius: 8px;
 }
 
-.cs-root .react-flow__controls {
-  --xy-controls-button-background-color: var(--agnes-bg-surface, #ffffff);
-  --xy-controls-button-background-color-hover: var(--agnes-bg-hover, #f4f4f4);
-  --xy-controls-button-color: var(--agnes-text-primary, #1b1d22);
-  --xy-controls-button-border-color: var(--agnes-line-primary, #e4e4e0);
-}
-
-/* Offset ReactFlow default Controls when Left Chat Drawer is open */
-.cs-root.has-chat-open .react-flow__controls {
-  left: 358px !important;
-  bottom: 14px !important;
-}
-
 .cs-root.has-inspector-open .react-flow__minimap {
   right: 308px !important;
+}
+
+/* Conversation header floating jump-back pill when session is bound to a canvas */
+.cs-session-canvas-anchor {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  z-index: 25;
+  pointer-events: auto;
+}
+
+.cs-session-canvas-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--agnes-line-primary, #e4e4e0);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--agnes-brand-primary, #4f5bd5);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(15, 18, 30, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  max-width: 260px;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background 120ms ease;
+}
+
+.dark .cs-session-canvas-btn {
+  background: rgba(31, 32, 38, 0.88);
+  color: var(--agnes-brand-primary, #8b95f6);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+}
+
+.cs-session-canvas-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(79, 91, 213, 0.16);
+}
+
+.cs-session-canvas-btn__title {
+  color: var(--agnes-text-secondary, #4b4f58);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dark .cs-session-canvas-btn__title {
+  color: var(--agnes-text-secondary, #b5b9c4);
 }

@@ -4,7 +4,6 @@ import {
   addEdge,
   Background,
   BackgroundVariant,
-  Controls,
   MiniMap,
   ReactFlow,
   ReactFlowProvider,
@@ -12,6 +11,7 @@ import {
   useEdgesState,
   useNodesState,
   useReactFlow,
+  useViewport,
 } from '@xyflow/react'
 import React from 'react'
 import {
@@ -24,24 +24,13 @@ import {
 } from './asset-cache.js'
 import { createTranslator } from './i18n.js'
 import { CANVAS_NODE_TYPES } from './nodes.jsx'
-
-const LAST_CANVAS_KEY = 'canvas-studio:last-canvas'
-
-function readLastCanvasId() {
-  try {
-    return sessionStorage.getItem(LAST_CANVAS_KEY) || ''
-  } catch {
-    return ''
-  }
-}
-
-function writeLastCanvasId(canvasId) {
-  try {
-    if (canvasId) sessionStorage.setItem(LAST_CANVAS_KEY, canvasId)
-  } catch {
-    // sessionStorage can be unavailable in a private shell
-  }
-}
+import {
+  getCanvasForSession,
+  readLastCanvasId,
+  syncBindingsFromCanvases,
+  upsertCanvasBinding,
+  writeLastCanvasId,
+} from './session-canvas-binding.jsx'
 
 function makeOperationId(prefix = 'canvas') {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -65,6 +54,7 @@ function toFlowNodes(items, helpers) {
       position: { x: Number(item.x) || 0, y: Number(item.y) || 0 },
       style: { width: Number(item.width) || 320, height: Number(item.height) || 320 },
       ...(item.parentId ? { parentId: item.parentId, extent: 'parent' } : {}),
+      ...(item.hidden ? { hidden: true } : {}),
       zIndex: item.kind === 'group' ? 0 : 10,
       data: {
         ...item,
@@ -119,6 +109,7 @@ function fromFlowNodes(nodes) {
       width: Math.round(w),
       height: Math.round(h),
       ...(n.parentId ? { parentId: n.parentId } : {}),
+      ...(n.hidden ? { hidden: true } : {}),
       ...(d.path ? { path: d.path } : {}),
       ...(typeof d.content === 'string' ? { content: d.content } : {}),
       ...(d.badge ? { badge: d.badge } : {}),
@@ -219,7 +210,343 @@ function readFileAsBase64(file) {
   })
 }
 
-function CanvasStudioInner({ agnes, profileServices, session, localeService, pageData }) {
+function getSessionReadiness(session) {
+  const snap = session?.readiness?.getSnapshot?.()
+  if (snap && typeof snap === 'object') return snap
+  if (session?.sessionId) {
+    return { status: 'ready', sessionId: session.sessionId, epoch: 0 }
+  }
+  return { status: 'no-session', epoch: 0 }
+}
+
+function getReadySessionId(session) {
+  const snap = getSessionReadiness(session)
+  if (snap.status === 'ready') {
+    return snap.sessionId || session?.sessionId || ''
+  }
+  return ''
+}
+
+const ZOOM_PRESETS = [2, 1.5, 1.25, 1, 0.75, 0.5, 0.25]
+
+function FitAllIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 9V5a1 1 0 0 1 1-1h4" />
+      <path d="M15 4h4a1 1 0 0 1 1 1v4" />
+      <path d="M20 15v4a1 1 0 0 1-1 1h-4" />
+      <path d="M9 20H5a1 1 0 0 1-1-1v-4" />
+    </svg>
+  )
+}
+
+function LayersIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3L3 8l9 5 9-5-9-5z" />
+      <path d="M3 12.5l9 5 9-5" />
+      <path d="M3 17l9 5 9-5" />
+    </svg>
+  )
+}
+
+function EyeIcon({ hidden }) {
+  if (hidden) {
+    return (
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.8 21.8 0 0 1 5.06-5.94" />
+        <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a21.8 21.8 0 0 1-2.16 3.19" />
+        <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+        <line x1="1" y1="1" x2="23" y2="23" />
+      </svg>
+    )
+  }
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  )
+}
+
+function CanvasViewportPill({
+  nodes,
+  onSelectLayer,
+  onToggleVisibility,
+  onDuplicateLayer,
+  onDeleteLayer,
+  t,
+}) {
+  const { zoom } = useViewport()
+  const rf = useReactFlow()
+  const [zoomMenuOpen, setZoomMenuOpen] = React.useState(false)
+  const [layersOpen, setLayersOpen] = React.useState(false)
+  const wrapRef = React.useRef(null)
+
+  React.useEffect(() => {
+    if (!zoomMenuOpen && !layersOpen) return
+    const onPointerDown = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) {
+        setZoomMenuOpen(false)
+        setLayersOpen(false)
+      }
+    }
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setZoomMenuOpen(false)
+        setLayersOpen(false)
+      }
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [layersOpen, zoomMenuOpen])
+
+  const pct = Math.round((Number.isFinite(zoom) ? zoom : 0.85) * 100)
+  const reversedLayers = React.useMemo(() => [...(nodes || [])].reverse(), [nodes])
+  const nodeById = React.useMemo(() => new Map((nodes || []).map((n) => [n.id, n])), [nodes])
+
+  const focusNode = (node) => {
+    if (!node || node.hidden) return
+    let absX = Number(node.position?.x) || 0
+    let absY = Number(node.position?.y) || 0
+    if (node.parentId) {
+      const parent = nodeById.get(node.parentId)
+      if (parent) {
+        absX += Number(parent.position?.x) || 0
+        absY += Number(parent.position?.y) || 0
+      }
+    }
+    const w = Number(node.measured?.width ?? node.width ?? node.style?.width) || 320
+    const h = Number(node.measured?.height ?? node.height ?? node.style?.height) || 320
+    rf.setCenter(absX + w / 2, absY + h / 2, { zoom: Math.max(zoom || 0.85, 0.65), duration: 220 })
+  }
+
+  const kindLabel = (type) => {
+    if (type === 'image') return t('canvas.studio.layerKindImage')
+    if (type === 'html') return t('canvas.studio.layerKindHtml')
+    if (type === 'group') return t('canvas.studio.layerKindGroup')
+    return t('canvas.studio.layerKindNote')
+  }
+
+  const kindIcon = (type) => {
+    if (type === 'image') return '🖼'
+    if (type === 'html') return '🌐'
+    if (type === 'group') return '▢'
+    return '📝'
+  }
+
+  return (
+    <div ref={wrapRef} className="cs-island cs-pill-island cs-zoom-pill" data-testid="canvas-viewport-pill">
+      <button
+        type="button"
+        className="cs-zoom-icon-btn"
+        data-testid="canvas-zoom-in"
+        title={t('canvas.studio.zoomIn')}
+        disabled={zoom >= 2.49}
+        onClick={() => rf.zoomIn({ duration: 160 })}
+      >
+        +
+      </button>
+
+      <div className="cs-zoom-wrap">
+        <button
+          type="button"
+          className="cs-zoom-pct-btn"
+          data-testid="canvas-zoom-pct"
+          onClick={() => {
+            setZoomMenuOpen((v) => !v)
+            setLayersOpen(false)
+          }}
+        >
+          {pct}%
+        </button>
+        {zoomMenuOpen ? (
+          <div className="cs-island cs-zoom-menu" data-testid="canvas-zoom-menu">
+            {ZOOM_PRESETS.map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                className={`cs-menu-item${Math.round(preset * 100) === pct ? ' is-active' : ''}`}
+                onClick={() => {
+                  rf.zoomTo(preset, { duration: 180 })
+                  setZoomMenuOpen(false)
+                }}
+              >
+                <span>{Math.round(preset * 100)}%</span>
+                <span>{Math.round(preset * 100) === pct ? '✓' : ''}</span>
+              </button>
+            ))}
+            <div className="cs-zoom-menu__divider" />
+            <button
+              type="button"
+              className="cs-menu-item"
+              onClick={() => {
+                rf.fitView({ padding: 0.18, duration: 220, includeHiddenNodes: false })
+                setZoomMenuOpen(false)
+              }}
+            >
+              <span>{t('canvas.studio.fitAll')}</span>
+            </button>
+            <button
+              type="button"
+              className="cs-menu-item"
+              onClick={() => {
+                rf.zoomTo(1, { duration: 180 })
+                setZoomMenuOpen(false)
+              }}
+            >
+              <span>{t('canvas.studio.actualSize')}</span>
+            </button>
+          </div>
+        ) : null}
+      </div>
+
+      <button
+        type="button"
+        className="cs-zoom-icon-btn"
+        data-testid="canvas-zoom-out"
+        title={t('canvas.studio.zoomOut')}
+        disabled={zoom <= 0.16}
+        onClick={() => rf.zoomOut({ duration: 160 })}
+      >
+        −
+      </button>
+
+      <span className="cs-zoom-divider" aria-hidden="true" />
+
+      <button
+        type="button"
+        className="cs-zoom-icon-btn"
+        data-testid="canvas-fit-all-btn"
+        title={t('canvas.studio.fitAll')}
+        aria-label={t('canvas.studio.fitAll')}
+        onClick={() => rf.fitView({ padding: 0.18, duration: 220, includeHiddenNodes: false })}
+      >
+        <FitAllIcon />
+      </button>
+
+      <div className="cs-layers-wrap">
+        <button
+          type="button"
+          className={`cs-zoom-icon-btn${layersOpen ? ' is-active' : ''}`}
+          data-testid="canvas-layers-btn"
+          title={t('canvas.studio.layers')}
+          aria-label={t('canvas.studio.layers')}
+          onClick={() => {
+            setLayersOpen((v) => !v)
+            setZoomMenuOpen(false)
+          }}
+        >
+          <LayersIcon />
+        </button>
+
+        {layersOpen ? (
+          <div className="cs-island cs-layers-popover" data-testid="canvas-layers-panel">
+            <div className="cs-layers-header">
+              <span>
+                {t('canvas.studio.layers')} ({nodes.length})
+              </span>
+              <button
+                type="button"
+                className="cs-icon-btn"
+                aria-label={t('canvas.studio.close')}
+                onClick={() => setLayersOpen(false)}
+              >
+                ×
+              </button>
+            </div>
+            <div className="cs-layers-list">
+              {reversedLayers.length === 0 ? (
+                <div className="cs-layers-empty">{t('canvas.studio.layersEmpty')}</div>
+              ) : (
+                reversedLayers.map((node) => {
+                  const isHidden = Boolean(node.hidden)
+                  return (
+                    <div
+                      key={node.id}
+                      className={[
+                        'cs-layer-row',
+                        node.selected ? 'is-selected' : '',
+                        isHidden ? 'is-hidden' : '',
+                        node.parentId ? 'is-child' : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' ')}
+                      data-testid={`canvas-layer-item-${node.id}`}
+                      onClick={(e) => {
+                        onSelectLayer(node.id, e.shiftKey)
+                        if (!e.shiftKey) focusNode(node)
+                      }}
+                    >
+                      <div className="cs-layer-thumb">
+                        {node.type === 'image' && node.data?.thumbSrc ? (
+                          <img src={node.data.thumbSrc} alt={node.data?.title || ''} />
+                        ) : (
+                          <span aria-hidden="true">{kindIcon(node.type)}</span>
+                        )}
+                      </div>
+                      <div className="cs-layer-info">
+                        <div className="cs-layer-name" title={node.data?.title || node.id}>
+                          {node.data?.title || node.id}
+                        </div>
+                        <div className="cs-layer-meta">
+                          <span>{kindLabel(node.type)}</span>
+                          {isHidden ? <span>· {t('canvas.studio.layerHiddenBadge')}</span> : null}
+                        </div>
+                      </div>
+                      <div className="cs-layer-actions" onClick={(e) => e.stopPropagation()}>
+                        <button
+                          type="button"
+                          className="cs-icon-btn"
+                          data-testid={`canvas-layer-visibility-${node.id}`}
+                          title={isHidden ? t('canvas.studio.layerShow') : t('canvas.studio.layerHide')}
+                          onClick={() => onToggleVisibility(node.id)}
+                        >
+                          <EyeIcon hidden={isHidden} />
+                        </button>
+                        <button
+                          type="button"
+                          className="cs-icon-btn"
+                          data-testid={`canvas-layer-duplicate-${node.id}`}
+                          title={t('canvas.studio.layerDuplicate')}
+                          onClick={() => onDuplicateLayer(node.id)}
+                        >
+                          ⧉
+                        </button>
+                        <button
+                          type="button"
+                          className="cs-icon-btn cs-icon-btn--danger"
+                          data-testid={`canvas-layer-delete-${node.id}`}
+                          title={t('canvas.studio.deleteSelected')}
+                          onClick={() => onDeleteLayer(node.id)}
+                        >
+                          ×
+                        </button>
+                      </div>
+                    </div>
+                  )
+                })
+              )}
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </div>
+  )
+}
+
+function CanvasStudioInner({
+  agnes,
+  profileServices,
+  session,
+  localeService,
+  pageData,
+  selection,
+}) {
   const t = React.useMemo(() => createTranslator(localeService), [localeService])
   const rf = useReactFlow()
   const rfRef = React.useRef(rf)
@@ -241,20 +568,27 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
     [agnes, profileServices],
   )
 
-  // A plugin restart answers the first call with the host's "service unavailable" string, and the
-  // page used to keep that banner after the worker was already back. Reads wait through that window.
+  // A plugin restart or cold session transition answers the first call with an unavailable/not-ready
+  // error. Ensure a ready session before executing, and retry across transient startup states.
+  const ensureSessionRef = React.useRef(null)
   const callServiceWhenReady = React.useCallback(
     async (name, payload = {}, isEffect = false) => {
       let lastError
       for (let attempt = 0; attempt < 5; attempt += 1) {
         try {
+          if (isEffect || !getReadySessionId(sessionRef.current)) {
+            if (ensureSessionRef.current) await ensureSessionRef.current()
+          }
           return await callService(name, payload, isEffect)
         } catch (err) {
           lastError = err
           const message = String(err?.message ?? '')
-          const retryable = /unavailable|UNAVAILABLE|50[234]|不可用|未就绪/i.test(message)
+          const retryable =
+            /unavailable|UNAVAILABLE|50[234]|不可用|未就绪|requires a ready session|requires an active session|session unavailable/i.test(
+              message,
+            )
           if (!retryable || attempt === 4) throw err
-          await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)))
+          await new Promise((resolve) => setTimeout(resolve, 350 * (attempt + 1)))
         }
       }
       throw lastError
@@ -294,9 +628,9 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
   const [chatMessages, setChatMessages] = React.useState([])
   const [sessionBusy, setSessionBusy] = React.useState(false)
   const [optimisticMsgs, setOptimisticMsgs] = React.useState([])
-  // The canvas services need a session; the host prepares a lightweight one on first open.
+  // The canvas services need a ready session; wait for an in-flight one or prepare a new one.
   const [bootstrapState, setBootstrapState] = React.useState(() =>
-    session?.sessionId ? 'ready' : 'idle',
+    getReadySessionId(session) ? 'ready' : 'idle',
   )
   const [showAllCanvases, setShowAllCanvases] = React.useState(false)
   const [serviceErrorCode, setServiceErrorCode] = React.useState('')
@@ -309,6 +643,9 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
   const fileInputRef = React.useRef(null)
   const chatScrollRef = React.useRef(null)
   const activeCanvasRef = React.useRef(null)
+  const canvasesRef = React.useRef(canvases)
+  const chatMessagesRef = React.useRef(chatMessages)
+  const sessionTransitionRef = React.useRef(false)
   const saveTimerRef = React.useRef(null)
   const nodesRef = React.useRef(nodes)
   const edgesRef = React.useRef(edges)
@@ -321,6 +658,8 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
   const lastToolSeqRef = React.useRef(0)
 
   activeCanvasRef.current = activeCanvas
+  canvasesRef.current = canvases
+  chatMessagesRef.current = chatMessages
   nodesRef.current = nodes
   edgesRef.current = edges
   thumbPreviewsRef.current = thumbPreviews
@@ -343,11 +682,12 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
           ...(e.label ? { label: String(e.label) } : {}),
         }))
         const viewport = rfRef.current.getViewport()
-        const res = await callService(
+        const res = await callServiceWhenReady(
           'canvas.save',
           {
             canvasId: current.canvasId,
             title: current.title,
+            ...(current.sessionId ? { sessionId: current.sessionId } : {}),
             viewport,
             items: itemsPayload,
             edges: edgesPayload,
@@ -357,6 +697,7 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
         if (res?.canvas) {
           setActiveCanvas(res.canvas)
           writeLastCanvasId(res.canvas.canvasId)
+          upsertCanvasBinding(res.canvas)
           setImagePreviews((prev) => ({ ...prev, ...(res.imagePreviews || {}) }))
           setImageMeta((prev) => ({ ...prev, ...(res.imageMeta || {}) }))
           setHtmlPreviews((prev) => ({ ...prev, ...(res.htmlPreviews || {}) }))
@@ -364,10 +705,10 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
         setSaveState('saved')
       } catch (err) {
         setSaveState('unsaved')
-        setErrorMsg(err?.message || 'Failed to save canvas')
+        setErrorMsg(describeServiceError(err, t))
       }
     },
-    [callService],
+    [callServiceWhenReady, t],
   )
 
   const scheduleSave = React.useCallback(() => {
@@ -445,10 +786,10 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
             const thumb =
               typeof sourceBlobOrUrl === 'string'
                 ? {
-                    thumbSrc: sourceBlobOrUrl,
-                    width: fetchedMeta?.width,
-                    height: fetchedMeta?.height,
-                  }
+                  thumbSrc: sourceBlobOrUrl,
+                  width: fetchedMeta?.width,
+                  height: fetchedMeta?.height,
+                }
                 : await createCompressedThumbnail(sourceBlobOrUrl, path, 720)
             setThumbPreviews((prev) => ({ ...prev, [path]: thumb }))
             if (fetchedMeta) {
@@ -503,6 +844,7 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
       const sameCanvas = activeCanvasRef.current?.canvasId === res.canvas.canvasId
       setActiveCanvas(res.canvas)
       writeLastCanvasId(res.canvas.canvasId)
+      if (res.canvas.sessionId) upsertCanvasBinding(res.canvas)
       setImagePreviews(imgMap)
       setImageMeta(metaMap)
       setHtmlPreviews(htmlMap)
@@ -561,13 +903,216 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
     )
   }, [setEdges, setNodes, showLineage])
 
+  const sessionRef = React.useRef(session)
+  sessionRef.current = session
+  const bootstrapRef = React.useRef(null)
+
+  const waitForSessionReady = React.useCallback(
+    (targetSessionId, timeoutMs = 20000) => {
+      const check = () => {
+        const snap = getSessionReadiness(sessionRef.current)
+        const sid = snap.sessionId || sessionRef.current?.sessionId || ''
+        if (snap.status === 'ready' && sid && (!targetSessionId || sid === targetSessionId)) {
+          return { ok: true, sessionId: sid }
+        }
+        if (
+          snap.status === 'failed' &&
+          (!targetSessionId || !snap.sessionId || snap.sessionId === targetSessionId)
+        ) {
+          return { ok: false, error: new Error(t('canvas.studio.noSessionError')) }
+        }
+        return null
+      }
+      const immediate = check()
+      if (immediate) {
+        return immediate.ok
+          ? Promise.resolve(immediate.sessionId)
+          : Promise.reject(immediate.error)
+      }
+      return new Promise((resolvePromise, rejectPromise) => {
+        let settled = false
+        let unsub = null
+        let pollTimer = null
+        let timeoutTimer = null
+        const cleanup = () => {
+          if (unsub) {
+            try {
+              unsub()
+            } catch {
+              // ignore cleanup errors
+            }
+            unsub = null
+          }
+          if (pollTimer) clearInterval(pollTimer)
+          if (timeoutTimer) clearTimeout(timeoutTimer)
+        }
+        const evaluate = () => {
+          if (settled) return
+          const res = check()
+          if (!res) return
+          settled = true
+          cleanup()
+          if (res.ok) resolvePromise(res.sessionId)
+          else rejectPromise(res.error)
+        }
+        unsub = sessionRef.current?.readiness?.subscribe?.(evaluate) ?? null
+        pollTimer = setInterval(evaluate, 100)
+        timeoutTimer = setTimeout(() => {
+          if (settled) return
+          settled = true
+          cleanup()
+          rejectPromise(new Error(t('canvas.studio.sessionNotReady')))
+        }, timeoutMs)
+        evaluate()
+      })
+    },
+    [t],
+  )
+
+  const createAndBindNewSession = React.useCallback(async () => {
+    if (typeof agnes?.session?.new !== 'function') {
+      return getReadySessionId(sessionRef.current) || waitForSessionReady('', 8000)
+    }
+    let cwd = pageData?.selectedWorkspace?.()
+    if (!cwd && typeof agnes?.workspace?.list === 'function') {
+      const rows = await agnes.workspace.list().catch(() => undefined)
+      cwd = (rows?.items ?? []).find((row) => row?.available && row?.kind !== 'chats')?.path
+    }
+    if (!cwd) throw new Error(t('canvas.studio.noWorkspaceError'))
+    const created = await agnes.session.new({
+      cwd,
+      sessionKey: makeOperationId('canvas-session'),
+      permission: 'workspace-write',
+    })
+    const id = created?.id
+    if (!id) throw new Error(t('canvas.studio.noSessionError'))
+    sessionTransitionRef.current = true
+    try {
+      // Preserve Canvas Studio open while the host swaps the active session underneath.
+      window.dispatchEvent(
+        new CustomEvent('agnes:open-session', { detail: { sessionId: id, preserveHome: true } }),
+      )
+      await waitForSessionReady(id, 20000)
+      return id
+    } finally {
+      sessionTransitionRef.current = false
+    }
+  }, [agnes, pageData, t, waitForSessionReady])
+
+  const switchToSession = React.useCallback(
+    async (targetSessionId) => {
+      if (!targetSessionId) return null
+      const currentReadyId = getReadySessionId(sessionRef.current)
+      if (currentReadyId === targetSessionId) {
+        return { sessionId: targetSessionId, rebound: false }
+      }
+      if (typeof agnes?.session?.new !== 'function') {
+        return currentReadyId ? { sessionId: currentReadyId, rebound: false } : null
+      }
+      sessionTransitionRef.current = true
+      try {
+        window.dispatchEvent(
+          new CustomEvent('agnes:open-session', {
+            detail: { sessionId: targetSessionId, preserveHome: true },
+          }),
+        )
+        await waitForSessionReady(targetSessionId, 15000)
+        return { sessionId: targetSessionId, rebound: false }
+      } catch {
+        // Bound session may no longer exist; transparently bind a fresh ready session.
+        const fallbackId = await createAndBindNewSession()
+        return { sessionId: fallbackId, rebound: true }
+      } finally {
+        sessionTransitionRef.current = false
+      }
+    },
+    [agnes, createAndBindNewSession, waitForSessionReady],
+  )
+
+  const ensureSession = React.useCallback(async () => {
+    const readyId = getReadySessionId(sessionRef.current)
+    if (readyId) return readyId
+    if (bootstrapRef.current) return bootstrapRef.current
+    const opening = (async () => {
+      const snap = getSessionReadiness(sessionRef.current)
+      if (snap.status === 'connecting') {
+        try {
+          return await waitForSessionReady(snap.sessionId || '', 10000)
+        } catch {
+          // Fall through and prepare a fresh session when the connecting one stalls
+        }
+      }
+      return createAndBindNewSession()
+    })().finally(() => {
+      bootstrapRef.current = null
+    })
+    bootstrapRef.current = opening
+    return opening
+  }, [createAndBindNewSession, waitForSessionReady])
+
+  ensureSessionRef.current = ensureSession
+
   const loadCanvasById = React.useCallback(
-    async (canvasId, shouldFit = false) => {
+    async (canvasId, shouldFit = false, opts = {}) => {
       setErrorMsg('')
       const res = await callServiceWhenReady('canvas.read', { canvasId }, false)
+      let canvasObj = res?.canvas
+      if (canvasObj && !opts.skipSessionSync) {
+        let targetSessionId = canvasObj.sessionId
+        let needsSaveBinding = false
+        if (targetSessionId) {
+          const switched = await switchToSession(targetSessionId)
+          if (switched?.rebound && switched.sessionId) {
+            targetSessionId = switched.sessionId
+            needsSaveBinding = true
+          }
+        } else {
+          const currentReadyId = getReadySessionId(sessionRef.current)
+          const boundElsewhere =
+            currentReadyId &&
+            (canvasesRef.current.some(
+              (c) => c.sessionId === currentReadyId && c.canvasId !== canvasObj.canvasId,
+            ) ||
+              (getCanvasForSession(currentReadyId)?.canvasId &&
+                getCanvasForSession(currentReadyId)?.canvasId !== canvasObj.canvasId))
+          if (currentReadyId && !boundElsewhere && !activeCanvasRef.current) {
+            targetSessionId = currentReadyId
+          } else {
+            targetSessionId = await createAndBindNewSession()
+          }
+          needsSaveBinding = true
+        }
+        if (needsSaveBinding && targetSessionId) {
+          const savedRes = await callServiceWhenReady(
+            'canvas.save',
+            { canvasId: canvasObj.canvasId, sessionId: targetSessionId },
+            true,
+          )
+          if (savedRes?.canvas) {
+            canvasObj = savedRes.canvas
+            res.canvas = savedRes.canvas
+          } else {
+            canvasObj = { ...canvasObj, sessionId: targetSessionId }
+            res.canvas = canvasObj
+          }
+        }
+        if (canvasObj) upsertCanvasBinding(canvasObj)
+      } else if (canvasObj) {
+        upsertCanvasBinding(canvasObj)
+      }
+
+      const isSwitchingBoard = activeCanvasRef.current?.canvasId !== canvasObj?.canvasId
+      if (isSwitchingBoard && !opts.skipSessionSync) {
+        setChatMessages([])
+        setOptimisticMsgs([])
+        lastToolSeqRef.current = 0
+      }
       applyHydratedCanvas(res, shouldFit)
+      if (isSwitchingBoard && !opts.skipSessionSync) {
+        void syncProjectionRef.current()
+      }
     },
-    [applyHydratedCanvas, callServiceWhenReady],
+    [applyHydratedCanvas, callServiceWhenReady, createAndBindNewSession, switchToSession],
   )
 
   /** Opening a board from the landing grid; a failure stays inline instead of blanking the page. */
@@ -585,17 +1130,21 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
 
   const refreshDirectory = React.useCallback(
     async (preferredCanvasId) => {
-      if (!sessionRef.current?.sessionId) return
+      if (!getReadySessionId(sessionRef.current)) return
       setErrorMsg('')
       setServiceErrorCode('')
       try {
         const res = await callServiceWhenReady('canvas.list', {}, false)
         const list = Array.isArray(res?.canvases) ? res.canvases : []
         setCanvases(list)
+        syncBindingsFromCanvases(list)
         setAssets(res?.assets ?? { drafts: [], generatedImages: [] })
 
         const targetId =
-          preferredCanvasId || activeCanvasRef.current?.canvasId || readLastCanvasId()
+          preferredCanvasId ||
+          selection?.canvasId ||
+          activeCanvasRef.current?.canvasId ||
+          readLastCanvasId()
         if (targetId && list.some((c) => c.canvasId === targetId)) {
           await loadCanvasById(targetId, !activeCanvasRef.current)
         } else if (!targetId) {
@@ -610,7 +1159,7 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
         setErrorMsg(describeServiceError(err, t))
       }
     },
-    [callServiceWhenReady, loadCanvasById, setEdges, setNodes, t],
+    [callServiceWhenReady, loadCanvasById, selection?.canvasId, setEdges, setNodes, t],
   )
 
   const syncProjectionTimeline = React.useCallback(async () => {
@@ -649,7 +1198,7 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
       ) {
         lastToolSeqRef.current = Number(latestCanvasOrImgTool.seq) || Date.now()
         if (activeCanvasRef.current?.canvasId) {
-          void loadCanvasById(activeCanvasRef.current.canvasId, false)
+          void loadCanvasById(activeCanvasRef.current.canvasId, false, { skipSessionSync: true })
         }
       }
     } catch {
@@ -664,46 +1213,8 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
   loadCanvasByIdRef.current = loadCanvasById
   syncProjectionRef.current = syncProjectionTimeline
 
-  // A canvas service call needs a session. Rather than fail with "client service requires an
-  // active session", the page prepares a lightweight session itself and asks the host to select it.
-  const sessionRef = React.useRef(session)
-  sessionRef.current = session
-  const bootstrapRef = React.useRef(null)
-  const ensureSession = React.useCallback(async () => {
-    const current = sessionRef.current
-    if (current?.sessionId) return current.sessionId
-    if (bootstrapRef.current) return bootstrapRef.current
-    const opening = (async () => {
-      let cwd = pageData?.selectedWorkspace?.()
-      if (!cwd && typeof agnes?.workspace?.list === 'function') {
-        const rows = await agnes.workspace.list().catch(() => undefined)
-        cwd = (rows?.items ?? []).find((row) => row?.available && row?.kind !== 'chats')?.path
-      }
-      if (!cwd) throw new Error(t('canvas.studio.noWorkspaceError'))
-      const created = await agnes.session.new({
-        cwd,
-        sessionKey: makeOperationId('canvas-session'),
-        permission: 'workspace-write',
-      })
-      const id = created?.id
-      if (!id) throw new Error(t('canvas.studio.noSessionError'))
-      // The host owns selection: it swaps the conversation, the URL and the module session together.
-      window.dispatchEvent(new CustomEvent('agnes:open-session', { detail: { sessionId: id } }))
-      const deadline = Date.now() + 20000
-      while (Date.now() < deadline) {
-        if (sessionRef.current?.sessionId === id) return id
-        await new Promise((resolvePromise) => setTimeout(resolvePromise, 120))
-      }
-      throw new Error(t('canvas.studio.sessionNotReady'))
-    })().finally(() => {
-      bootstrapRef.current = null
-    })
-    bootstrapRef.current = opening
-    return opening
-  }, [agnes, pageData, t])
-
   const bootstrapSession = React.useCallback(async () => {
-    setBootstrapState(sessionRef.current?.sessionId ? 'ready' : 'preparing')
+    setBootstrapState(getReadySessionId(sessionRef.current) ? 'ready' : 'preparing')
     try {
       await ensureSession()
       setBootstrapState('ready')
@@ -719,24 +1230,38 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
     // Subscribe first: opening a session is what makes the services callable, and `open()` reports
     // readiness on this same service, so a bootstrap and a later session switch both land here.
     let refreshKick = 0
-    const kickRefresh = () => {
+    const kickRefresh = (nextSessionId) => {
       if (refreshKick) clearTimeout(refreshKick)
       refreshKick = setTimeout(() => {
         refreshKick = 0
+        const bound = nextSessionId
+          ? canvasesRef.current.find((c) => c.sessionId === nextSessionId) ||
+          getCanvasForSession(nextSessionId)
+          : null
+        if (bound?.canvasId && bound.canvasId !== activeCanvasRef.current?.canvasId) {
+          void loadCanvasByIdRef.current(bound.canvasId, true, { skipSessionSync: true })
+          return
+        }
         void refreshDirectoryRef.current()
         void syncProjectionRef.current()
       }, 180)
     }
     const unsubReady = session?.readiness?.subscribe?.(() => {
-      if (!sessionRef.current?.sessionId) return
+      if (sessionTransitionRef.current) return
+      const snap = getSessionReadiness(sessionRef.current)
+      if (snap.status === 'no-session') {
+        void bootstrapSession()
+        return
+      }
+      if (snap.status !== 'ready' || !(snap.sessionId || sessionRef.current?.sessionId)) return
       setBootstrapState('ready')
-      kickRefresh()
+      kickRefresh(snap.sessionId || sessionRef.current?.sessionId)
     })
     // syncProjection reloads the canvas only when a canvas_* / image_generate tool advanced
     const unsubProj = session?.projection?.subscribe?.(() => {
       void syncProjectionRef.current()
     })
-    if (!sessionRef.current?.sessionId) void bootstrapSession()
+    if (!getReadySessionId(sessionRef.current)) void bootstrapSession()
     else {
       setBootstrapState('ready')
       void refreshDirectoryRef.current()
@@ -749,6 +1274,13 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
     }
   }, [bootstrapSession, session])
+
+  React.useEffect(() => {
+    if (!selection?.canvasId) return
+    if (selection.canvasId === activeCanvasRef.current?.canvasId) return
+    if (!getReadySessionId(sessionRef.current)) return
+    void loadCanvasByIdForUi(selection.canvasId)
+  }, [loadCanvasByIdForUi, selection?.canvasId])
 
   React.useEffect(() => {
     if (chatScrollRef.current) {
@@ -823,29 +1355,65 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
     }
   }, [inspectedNode, inspectorDismissedId])
 
-  const handleCreateCanvas = async (opts = {}) => {
-    setErrorMsg('')
-    const id = `canvas-${Date.now().toString(36)}`
-    const title =
-      opts.title ||
-      (opts.importDraftId ? `Listing · ${opts.importDraftId}` : `Canvas ${canvases.length + 1}`)
-    try {
-      const res = await callService(
+  const createBoundCanvas = React.useCallback(
+    async (opts = {}) => {
+      setErrorMsg('')
+      const id = `canvas-${Date.now().toString(36)}`
+      const title =
+        opts.title ||
+        (opts.importDraftId
+          ? `Listing · ${opts.importDraftId}`
+          : `Canvas ${canvasesRef.current.length + 1}`)
+
+      const currentReadyId = getReadySessionId(sessionRef.current)
+      const currentAlreadyBound =
+        currentReadyId &&
+        (Boolean(getCanvasForSession(currentReadyId)) ||
+          canvasesRef.current.some((c) => c.sessionId === currentReadyId))
+      const canReuseVirginSession =
+        Boolean(currentReadyId) &&
+        !activeCanvasRef.current &&
+        !currentAlreadyBound &&
+        chatMessagesRef.current.length === 0
+
+      const boundSessionId = canReuseVirginSession
+        ? currentReadyId
+        : await createAndBindNewSession()
+
+      const res = await callServiceWhenReady(
         'canvas.create',
         {
           canvasId: id,
           title,
+          ...(boundSessionId ? { sessionId: boundSessionId } : {}),
           ...(opts.importDraftId ? { importDraftId: opts.importDraftId } : {}),
           ...(opts.importGeneratedImages ? { importGeneratedImages: true } : {}),
         },
         true,
       )
-      applyHydratedCanvas(res, true)
-      const listRes = await callService('canvas.list', {}, false)
-      setCanvases(listRes?.canvases ?? [])
+      if (res?.canvas) upsertCanvasBinding(res.canvas)
+      if (!canReuseVirginSession) {
+        setChatMessages([])
+        setOptimisticMsgs([])
+        lastToolSeqRef.current = 0
+      }
+      applyHydratedCanvas(res, opts.fit !== false)
+      const listRes = await callServiceWhenReady('canvas.list', {}, false)
+      const nextList = Array.isArray(listRes?.canvases) ? listRes.canvases : []
+      setCanvases(nextList)
+      syncBindingsFromCanvases(nextList)
       setAssets(listRes?.assets ?? { drafts: [], generatedImages: [] })
+      void syncProjectionRef.current()
+      return res
+    },
+    [applyHydratedCanvas, callServiceWhenReady, createAndBindNewSession],
+  )
+
+  const handleCreateCanvas = async (opts = {}) => {
+    try {
+      await createBoundCanvas(opts)
     } catch (err) {
-      setErrorMsg(err?.message || 'Failed to create canvas')
+      setErrorMsg(describeServiceError(err, t))
     }
   }
 
@@ -856,44 +1424,46 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
       return
     }
     try {
-      const res = await callService(
+      const res = await callServiceWhenReady(
         'canvas.import',
         { canvasId: activeCanvas.canvasId, draftId },
         true,
       )
       applyHydratedCanvas(res, true)
     } catch (err) {
-      setErrorMsg(err?.message || 'Failed to import draft')
+      setErrorMsg(describeServiceError(err, t))
     }
   }
 
   const handleImportPaths = async (paths) => {
     setImportModalOpen(false)
     if (!activeCanvas) {
-      const created = await callService(
-        'canvas.create',
-        { canvasId: `canvas-${Date.now().toString(36)}`, title: 'Visual Assets' },
-        true,
-      )
-      const res = await callService(
-        'canvas.import',
-        { canvasId: created.canvas.canvasId, paths },
-        true,
-      )
-      applyHydratedCanvas(res, true)
-      const listRes = await callService('canvas.list', {}, false)
-      setCanvases(listRes?.canvases ?? [])
+      try {
+        const created = await createBoundCanvas({ title: 'Visual Assets', fit: false })
+        const res = await callServiceWhenReady(
+          'canvas.import',
+          { canvasId: created.canvas.canvasId, paths },
+          true,
+        )
+        applyHydratedCanvas(res, true)
+        const listRes = await callServiceWhenReady('canvas.list', {}, false)
+        const nextList = Array.isArray(listRes?.canvases) ? listRes.canvases : []
+        setCanvases(nextList)
+        syncBindingsFromCanvases(nextList)
+      } catch (err) {
+        setErrorMsg(describeServiceError(err, t))
+      }
       return
     }
     try {
-      const res = await callService(
+      const res = await callServiceWhenReady(
         'canvas.import',
         { canvasId: activeCanvas.canvasId, paths },
         true,
       )
       applyHydratedCanvas(res, true)
     } catch (err) {
-      setErrorMsg(err?.message || 'Failed to import files')
+      setErrorMsg(describeServiceError(err, t))
     }
   }
 
@@ -940,6 +1510,57 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
     void persistNow(nextNodes, edgesRef.current)
   }
 
+  const handleSelectLayer = React.useCallback(
+    (nodeId, additive = false) => {
+      setNodes((nds) =>
+        nds.map((n) => ({
+          ...n,
+          selected: additive ? (n.id === nodeId ? !n.selected : Boolean(n.selected)) : n.id === nodeId,
+        })),
+      )
+      if (!additive) setInspectorDismissedId(null)
+    },
+    [setNodes],
+  )
+
+  const handleToggleLayerVisibility = React.useCallback(
+    (nodeId) => {
+      const nextNodes = nodesRef.current.map((n) =>
+        n.id === nodeId ? { ...n, hidden: !n.hidden } : n,
+      )
+      setNodes(nextNodes)
+      void persistNow(nextNodes, edgesRef.current)
+    },
+    [persistNow, setNodes],
+  )
+
+  const handleDuplicateLayer = React.useCallback(
+    (nodeId) => {
+      const src = nodesRef.current.find((n) => n.id === nodeId)
+      if (!src) return
+      const newId = `${src.type || 'artboard'}-${Date.now().toString(36)}`
+      const clone = {
+        ...src,
+        id: newId,
+        selected: true,
+        position: {
+          x: (Number(src.position?.x) || 0) + 36,
+          y: (Number(src.position?.y) || 0) + 36,
+        },
+        data: {
+          ...src.data,
+          id: newId,
+          title: `${src.data?.title || 'Artboard'} Copy`,
+        },
+      }
+      const base = nodesRef.current.map((n) => (n.selected ? { ...n, selected: false } : n))
+      const nextNodes = src.type === 'group' ? [clone, ...base] : [...base, clone]
+      setNodes(nextNodes)
+      void persistNow(nextNodes, edgesRef.current)
+    },
+    [persistNow, setNodes],
+  )
+
   const uploadLocalFiles = async (files, flowPos) => {
     const accepted = Array.from(files || []).filter(
       (f) =>
@@ -950,21 +1571,15 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
 
     let targetCanvasId = activeCanvasRef.current?.canvasId
     if (!targetCanvasId) {
-      const created = await callService(
-        'canvas.create',
-        { canvasId: `canvas-${Date.now().toString(36)}`, title: 'Local Canvas' },
-        true,
-      )
-      applyHydratedCanvas(created, false)
-      targetCanvasId = created.canvas.canvasId
-      const listRes = await callService('canvas.list', {}, false)
-      setCanvases(listRes?.canvases ?? [])
+      const created = await createBoundCanvas({ title: 'Local Canvas', fit: false })
+      targetCanvasId = created?.canvas?.canvasId
+      if (!targetCanvasId) return
     }
 
     for (let i = 0; i < accepted.length; i += 1) {
       const file = accepted[i]
       const base64 = await readFileAsBase64(file)
-      const res = await callService(
+      const res = await callServiceWhenReady(
         'canvas.import',
         {
           canvasId: targetCanvasId,
@@ -1018,11 +1633,13 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
     setErrorMsg('')
     setToastMsg('')
 
-    // A board with no session yet gets one first: prompting must never dead-end on a red toast.
-    if (!sessionRef.current?.sessionId) {
+    // A board with no ready session yet gets one first: prompting must never dead-end on a red toast.
+    if (!getReadySessionId(sessionRef.current)) {
       try {
-        await bootstrapSession()
-      } catch {
+        await ensureSession()
+        setBootstrapState('ready')
+      } catch (err) {
+        setErrorMsg(describeServiceError(err, t))
         return
       }
     }
@@ -1485,23 +2102,34 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
               </div>
             </div>
 
-            {/* Top-Right Pill: Save State + Immersive Full-Viewport Toggle */}
-            <div className="cs-island cs-pill-island">
-              <span className="cs-save-pill" data-testid="canvas-save-state">
-                {saveState === 'saving'
-                  ? t('canvas.studio.saving')
-                  : saveState === 'unsaved'
-                    ? t('canvas.studio.unsaved')
-                    : t('canvas.studio.saved')}
-              </span>
-              <button
-                type="button"
-                className={`cs-btn${immersive ? ' cs-btn--active' : ''}`}
-                data-testid="canvas-immersive-toggle"
-                onClick={() => setImmersive((v) => !v)}
-              >
-                {immersive ? `✕ ${t('canvas.studio.exitImmersive')}` : `⛶ ${t('canvas.studio.immersive')}`}
-              </button>
+            {/* Top-Right Group: Zoom + Fit All + Layers Pill + Save/Immersive Pill */}
+            <div className="cs-top-right-group">
+              <CanvasViewportPill
+                nodes={nodes}
+                onSelectLayer={handleSelectLayer}
+                onToggleVisibility={handleToggleLayerVisibility}
+                onDuplicateLayer={handleDuplicateLayer}
+                onDeleteLayer={handleDeleteNode}
+                t={t}
+              />
+
+              <div className="cs-island cs-pill-island">
+                <span className="cs-save-pill" data-testid="canvas-save-state">
+                  {saveState === 'saving'
+                    ? t('canvas.studio.saving')
+                    : saveState === 'unsaved'
+                      ? t('canvas.studio.unsaved')
+                      : t('canvas.studio.saved')}
+                </span>
+                <button
+                  type="button"
+                  className={`cs-btn${immersive ? ' cs-btn--active' : ''}`}
+                  data-testid="canvas-immersive-toggle"
+                  onClick={() => setImmersive((v) => !v)}
+                >
+                  {immersive ? `✕ ${t('canvas.studio.exitImmersive')}` : `⛶ ${t('canvas.studio.immersive')}`}
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1540,84 +2168,108 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
               size={1.2}
               color="var(--agnes-line-primary, #d4d4cf)"
             />
-            <Controls position="bottom-left" />
             {showMinimap ? <MiniMap position="bottom-right" pannable zoomable /> : null}
           </ReactFlow>
 
-          {/* Left Floating Stitch Live Agent Chat Drawer */}
-          {chatOpen ? (
-            <aside className="cs-island cs-chat-drawer" data-testid="canvas-chat-drawer">
-              <div className="cs-chat-drawer__header">
-                <div className="cs-chat-drawer__title">
-                  <span className={`cs-status-dot${sessionBusy ? ' is-busy' : ''}`} />
-                  <span>{t('canvas.studio.chatTitle')}</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                  {sessionBusy && typeof session?.commands?.cancel === 'function' ? (
-                    <button
-                      type="button"
-                      className="cs-mini-btn cs-btn--danger"
-                      onClick={() => void session.commands.cancel()}
-                    >
-                      {t('canvas.studio.stopRun')}
-                    </button>
-                  ) : null}
+          {/* Left Floating Stitch Live Agent Chat Drawer (LinkFox-style in-place collapse) */}
+          <aside
+            className={`cs-island cs-chat-drawer${chatOpen ? '' : ' is-collapsed'}`}
+            data-testid={chatOpen ? 'canvas-chat-drawer' : 'canvas-chat-collapsed'}
+            onClick={chatOpen ? undefined : () => setChatOpen(true)}
+          >
+            <div className="cs-chat-drawer__header">
+              <div className="cs-chat-drawer__title">
+                <span className={`cs-status-dot${sessionBusy ? ' is-busy' : ''}`} />
+                <span>{t('canvas.studio.chatTitle')}</span>
+                {!chatOpen && combinedChatMsgs.length > 0 ? (
+                  <span className="cs-chat-count-badge">{combinedChatMsgs.length}</span>
+                ) : null}
+              </div>
+              <div
+                style={{ display: 'flex', alignItems: 'center', gap: 4 }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                {chatOpen && sessionBusy && typeof session?.commands?.cancel === 'function' ? (
                   <button
                     type="button"
-                    className="cs-mini-btn"
-                    onClick={() => homeNavigation?.close?.()}
+                    className="cs-mini-btn cs-btn--danger"
+                    onClick={() => void session.commands.cancel()}
                   >
-                    {t('canvas.studio.fullChat')} ↗
+                    {t('canvas.studio.stopRun')}
                   </button>
+                ) : null}
+                <button
+                  type="button"
+                  className="cs-mini-btn"
+                  data-testid={chatOpen ? 'canvas-chat-full' : 'canvas-chat-collapsed-full'}
+                  title={t('canvas.studio.fullChat')}
+                  onClick={() => homeNavigation?.close?.()}
+                >
+                  {chatOpen ? `${t('canvas.studio.fullChat')} ↗` : '↗'}
+                </button>
+                {chatOpen ? (
                   <button
                     type="button"
                     className="cs-icon-btn"
-                    title={t('canvas.studio.hideChat')}
+                    data-testid="canvas-chat-minimize"
+                    title={t('canvas.studio.minimizeChat')}
+                    aria-label={t('canvas.studio.minimizeChat')}
                     onClick={() => setChatOpen(false)}
                   >
-                    ×
+                    −
                   </button>
-                </div>
-              </div>
-
-              <div ref={chatScrollRef} className="cs-chat-drawer__messages">
-                {combinedChatMsgs.length === 0 ? (
-                  <div className="cs-chat-empty">{t('canvas.studio.chatEmpty')}</div>
                 ) : (
-                  combinedChatMsgs.map((msg) => {
-                    if (msg.role === 'user') {
+                  <button
+                    type="button"
+                    className="cs-icon-btn"
+                    data-testid="canvas-chat-expand"
+                    title={t('canvas.studio.expandChat')}
+                    aria-label={t('canvas.studio.expandChat')}
+                    onClick={() => setChatOpen(true)}
+                  >
+                    ⤢
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {chatOpen ? (
+              <>
+                <div ref={chatScrollRef} className="cs-chat-drawer__messages">
+                  {combinedChatMsgs.length === 0 ? (
+                    <div className="cs-chat-empty">{t('canvas.studio.chatEmpty')}</div>
+                  ) : (
+                    combinedChatMsgs.map((msg) => {
+                      if (msg.role === 'user') {
+                        return (
+                          <div key={msg.id} className="cs-msg cs-msg--user">
+                            {msg.text}
+                          </div>
+                        )
+                      }
+                      if (msg.role === 'tool') {
+                        return (
+                          <div key={msg.id} className="cs-msg cs-msg--tool" title={msg.name}>
+                            <span>⚙</span>
+                            <span>{msg.title}</span>
+                          </div>
+                        )
+                      }
                       return (
-                        <div key={msg.id} className="cs-msg cs-msg--user">
+                        <div key={msg.id} className="cs-msg cs-msg--assistant">
                           {msg.text}
                         </div>
                       )
-                    }
-                    if (msg.role === 'tool') {
-                      return (
-                        <div key={msg.id} className="cs-msg cs-msg--tool" title={msg.name}>
-                          <span>⚙</span>
-                          <span>{msg.title}</span>
-                        </div>
-                      )
-                    }
-                    return (
-                      <div key={msg.id} className="cs-msg cs-msg--assistant">
-                        {msg.text}
-                      </div>
-                    )
-                  })
-                )}
-              </div>
+                    })
+                  )}
+                </div>
 
-              <div className="cs-chat-drawer__composer" data-testid="canvas-prompt-dock">
-                {renderComposerBlock()}
-              </div>
-            </aside>
-          ) : (
-            <div className="cs-island cs-prompt-dock" data-testid="canvas-prompt-dock">
-              {renderComposerBlock()}
-            </div>
-          )}
+                <div className="cs-chat-drawer__composer" data-testid="canvas-prompt-dock">
+                  {renderComposerBlock()}
+                </div>
+              </>
+            ) : null}
+          </aside>
 
           {/* Right Floating Frosted Inspector */}
           {showInspector ? (
@@ -1929,9 +2581,10 @@ function CanvasStudioInner({ agnes, profileServices, session, localeService, pag
 export function createCanvasStudioPage(deps) {
   return function CanvasStudioPage({ context } = {}) {
     const pageData = context?.data
+    const selection = context?.selection
     return (
       <ReactFlowProvider>
-        <CanvasStudioInner {...deps} pageData={pageData} />
+        <CanvasStudioInner {...deps} pageData={pageData} selection={selection} />
       </ReactFlowProvider>
     )
   }

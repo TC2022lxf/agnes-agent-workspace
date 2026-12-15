@@ -1,0 +1,88 @@
+@layer app {
+  .agnes-vidgen-view {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 640px;
+    padding: 12px;
+    border: 1px solid var(--agnes-line-primary, rgba(128, 128, 128, 0.24));
+    border-radius: 12px;
+    background: var(--agnes-bg-card, rgba(128, 128, 128, 0.06));
+    color: var(--agnes-text-primary, inherit);
+    box-sizing: border-box;
+  }
+
+  .agnes-vidgen-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .agnes-vidgen-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    background: var(--agnes-brand-emphasis-soft, rgba(79, 91, 213, 0.14));
+    color: var(--agnes-text-emphasis, #4450cb);
+  }
+
+  .agnes-vidgen-model,
+  .agnes-vidgen-status {
+    color: var(--agnes-text-secondary, inherit);
+  }
+
+  .agnes-vidgen-status {
+    margin-left: auto;
+  }
+
+  .agnes-vidgen-card {
+    margin: 0;
+  }
+
+  .agnes-vidgen-video {
+    display: block;
+    width: 100%;
+    max-height: 360px;
+    border-radius: 8px;
+    background: #000;
+  }
+
+  .agnes-vidgen-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .agnes-vidgen-btn {
+    border: 1px solid var(--agnes-line-primary, rgba(128, 128, 128, 0.4));
+    border-radius: 8px;
+    background: var(--agnes-bg-surface, transparent);
+    color: inherit;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+
+  .agnes-vidgen-placeholder,
+  .agnes-vidgen-error {
+    font-size: 13px;
+    color: var(--agnes-text-secondary, inherit);
+  }
+
+  .agnes-vidgen-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.82);
+  }
+
+  .agnes-vidgen-lightbox-video {
+    width: min(100%, 1280px);
+    max-height: 100%;
+    background: #000;
+  }
+}

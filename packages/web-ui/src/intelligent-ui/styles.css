@@ -1029,6 +1029,12 @@
     max-width: 100%;
     margin: 0 auto;
   }
+  .deliverable-preview video {
+    display: block;
+    width: 100%;
+    max-height: min(70vh, 48rem);
+    background: #000;
+  }
 
   /* ask_user_question: a step card docked above the composer. */
   .agnes-question-card {

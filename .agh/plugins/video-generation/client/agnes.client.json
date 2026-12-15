@@ -1,0 +1,13 @@
+{
+  "client": {
+    "entry": "./index.js",
+    "styles": ["./index.css"],
+    "slots": ["tool.call.toolview"],
+    "slotCatalogVersion": "dsh-client-slots/v1",
+    "services": [],
+    "projections": [],
+    "publicConfig": {
+      "label": "Video generation player"
+    }
+  }
+}

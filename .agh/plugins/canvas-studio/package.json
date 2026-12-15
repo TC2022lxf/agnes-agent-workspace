@@ -132,6 +132,11 @@
                     "minLength": 1,
                     "maxLength": 120
                   },
+                  "sessionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
                   "importDraftId": {
                     "type": "string",
                     "minLength": 1,
@@ -173,6 +178,11 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 120
+                  },
+                  "sessionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
                   },
                   "viewport": {
                     "type": "object",

@@ -40,6 +40,8 @@ export type StartedSession = {
   send?: boolean | undefined
   /** Switch the opened session to Full access (skip approvals) before the prompt is sent. */
   yolo?: boolean | undefined
+  /** Keep the currently open home page mounted instead of navigating back to the conversation view. */
+  preserveHome?: boolean | undefined
 }
 /** The workbench listens for this on `window` and opens the session in place, without a reload. */
 export const OPEN_SESSION_EVENT = 'agnes:open-session'

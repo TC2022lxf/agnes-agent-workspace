@@ -1,0 +1,122 @@
+{
+  "asin": "B085DTZQNZ",
+  "market": "US",
+  "dataOrigin": "crawler-public-html",
+  "sourceUrls": [
+    "https://www.amazon.com/dp/B085DTZQNZ"
+  ],
+  "capturedAt": "2026-12-14T04:04:22.170Z",
+  "categoryBreadcrumb": "Home & Kitchen > Kitchen & Dining > Storage & Organization > Thermoses > Insulated Beverage Containers > Thermoses",
+  "brand": "Owala",
+  "price": null,
+  "rating": 4.6,
+  "reviewCount": 150796,
+  "availability": null,
+  "title": "Owala FreeSip Stainless Steel Water Bottle 24 oz Very, Very Dark",
+  "bullets": [
+    "TWO WAYS TO SIP: The Owala FreeSip 24 oz waterbottle spout lets you sip upright through the built-in straw or tilt to swig, with a push-button lid for easy opening that keeps the spout clean.",
+    "100% LEAKPROOF WHEN LOCKED: The convenient carry loop doubles as a lock to help prevent accidental opening, making it easy to take on the go.",
+    "COLD FOR UP TO 24 HOURS: Triple-wall insulated stainless steel keeps drinks cold throughout the day. Not intended for hot liquids.",
+    "CUP-HOLDER FRIENDLY: The slim design fits most cup holders, making it easy to take in the car, on a bike ride, or in your backpack.",
+    "SAFE MATERIALS & EASY CARE: Made without BPA, lead, or phthalates. The wide opening makes it easy to add ice and handwash the cup; the lid is dishwasher safe."
+  ],
+  "description": "From the manufacturer Owala FreeSip Sway Stainless Steel Water Bottle 30 oz Punch Line FreeSip Tumbler Owala FreeSip Stainless Steel Water Bottle 24 oz Punch Line | Triple-Layer In... FreeSip Twist Owala SmoothSip Slider Insulated Travel Coffee Cup 12 oz Punch Line SmoothSip Slider with handle Buying Options Buying Options Buying Options Buying Options Buying Options Buying Options Lid Type Push-button + lock Push-button + lock Original FreeSip Twist Slider Slider Leak-Proof ✓ ✓ ✓ ✓ ✓ ✓ Triple-Layer Insulated Stainless Steel ✓ ✓ ✓ ✓ ✓ ✓ Cupholder Friendly ✓ ✓ 24oz only ✓ ✓ ✓ FreeSip Spout Technology ✓ ✓ ✓ ✓ no data no data Handle Type Bucket Handle Stainless Steel Side Handle Carry Loop (doubles as lock) Carry Loop no data Stainless Steel Side Handle BPA, Lead, & Phthalate Free ✓ ✓ ✓ ✓ ✓ ✓ Sizes Available 30oz, 40oz 40oz 24oz, 32oz 24oz 12oz, 20oz 12oz, 24oz",
+  "technicalSpecs": {},
+  "searchTerms": null,
+  "images": [
+    {
+      "slot": 1,
+      "role": "main",
+      "url": "https://m.media-amazon.com/images/I/718RbhzhVbL._AC_SL1500_.jpg",
+      "alt": "Owala FreeSip Stainless Steel Water Bottle 24 oz Very, Very Dark | 2-in-1 Sip or Swig Spout | Leakproof when Locked | Cup Holder Friendly | Push-Button Lid | Carry Loop | Triple-Wall Insulated",
+      "width": null,
+      "height": null
+    },
+    {
+      "slot": 2,
+      "role": "secondary",
+      "url": "https://m.media-amazon.com/images/I/718RbhzhVbL._AC_SX679_.jpg",
+      "alt": "Owala FreeSip Stainless Steel Water Bottle 24 oz Very, Very Dark | 2-in-1 Sip or Swig Spout | Leakproof when Locked | Cup Holder Friendly | Push-Button Lid | Carry Loop | Triple-Wall Insulated",
+      "width": 679,
+      "height": 679
+    },
+    {
+      "slot": 3,
+      "role": "secondary",
+      "url": "https://m.media-amazon.com/images/I/718RbhzhVbL._AC_SY300_SX300_QL70_ML2_.jpg",
+      "alt": "Owala FreeSip Stainless Steel Water Bottle 24 oz Very, Very Dark | 2-in-1 Sip or Swig Spout | Leakproof when Locked | Cup Holder Friendly | Push-Button Lid | Carry Loop | Triple-Wall Insulated",
+      "width": null,
+      "height": null
+    },
+    {
+      "slot": 4,
+      "role": "secondary",
+      "url": "https://m.media-amazon.com/images/I/31iIKOIm46L._AC_.jpg",
+      "alt": null,
+      "width": null,
+      "height": null
+    },
+    {
+      "slot": 5,
+      "role": "secondary",
+      "url": "https://m.media-amazon.com/images/I/51NEAowN4KL._AC_SL1080_.jpg",
+      "alt": null,
+      "width": null,
+      "height": null
+    },
+    {
+      "slot": 6,
+      "role": "secondary",
+      "url": "https://m.media-amazon.com/images/I/41K5bRW52bL._AC_.jpg",
+      "alt": null,
+      "width": null,
+      "height": null
+    },
+    {
+      "slot": 7,
+      "role": "secondary",
+      "url": "https://m.media-amazon.com/images/I/512t1wfCMZL._AC_SL1080_.jpg",
+      "alt": null,
+      "width": null,
+      "height": null
+    },
+    {
+      "slot": 8,
+      "role": "secondary",
+      "url": "https://m.media-amazon.com/images/I/31aWNnIyJTL._AC_.jpg",
+      "alt": null,
+      "width": null,
+      "height": null
+    },
+    {
+      "slot": 9,
+      "role": "secondary",
+      "url": "https://m.media-amazon.com/images/I/51anzLGSWOL._AC_SL1080_.jpg",
+      "alt": null,
+      "width": null,
+      "height": null
+    }
+  ],
+  "rawProductFacts": {
+    "sourceAsinOmittedForBlankGeneration": true,
+    "categoryBreadcrumb": "Home & Kitchen > Kitchen & Dining > Storage & Organization > Thermoses > Insulated Beverage Containers > Thermoses",
+    "productType": null,
+    "capacity": null,
+    "material": null,
+    "dimensionsExpanded": null,
+    "dimensionsCollapsed": null,
+    "weight": null,
+    "temperatureRange": null,
+    "colorOptions": [],
+    "coreFeatures": [
+      "TWO WAYS TO SIP: The Owala FreeSip 24 oz waterbottle spout lets you sip upright through the built-in straw or tilt to swig, with a push-button lid for easy opening that keeps the spout clean.",
+      "100% LEAKPROOF WHEN LOCKED: The convenient carry loop doubles as a lock to help prevent accidental opening, making it easy to take on the go.",
+      "COLD FOR UP TO 24 HOURS: Triple-wall insulated stainless steel keeps drinks cold throughout the day. Not intended for hot liquids.",
+      "CUP-HOLDER FRIENDLY: The slim design fits most cup holders, making it easy to take in the car, on a bike ride, or in your backpack.",
+      "SAFE MATERIALS & EASY CARE: Made without BPA, lead, or phthalates. The wide opening makes it easy to add ice and handwash the cup; the lid is dishwasher safe."
+    ],
+    "targetAudience": [],
+    "packageContents": [],
+    "technicalSpecs": {}
+  }
+}

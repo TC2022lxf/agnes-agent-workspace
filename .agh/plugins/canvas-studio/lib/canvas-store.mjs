@@ -285,6 +285,9 @@ export function normalizeItem(raw, idx = 0) {
     ].slice(0, 12)
     if (clean.length > 0) item.sourceIds = clean
   }
+  if (raw?.hidden === true) {
+    item.hidden = true
+  }
   return item
 }
 
@@ -332,12 +335,20 @@ export function syncEdgesFromItems(items, explicitEdges = []) {
   return [...edgeMap.values()].slice(0, MAX_EDGES)
 }
 
-export function createEmptyCanvas(canvasId, title) {
+function normalizeSessionId(raw) {
+  if (typeof raw !== 'string') return undefined
+  const trimmed = raw.trim().slice(0, 128)
+  return trimmed || undefined
+}
+
+export function createEmptyCanvas(canvasId, title, sessionId) {
   assertSafeCanvasId(canvasId)
+  const cleanSessionId = normalizeSessionId(sessionId)
   return {
     schemaVersion: 1,
     canvasId,
     title: typeof title === 'string' && title.trim() ? title.trim().slice(0, 120) : canvasId,
+    ...(cleanSessionId ? { sessionId: cleanSessionId } : {}),
     revision: 1,
     updatedAt: new Date().toISOString(),
     viewport: { x: 40, y: 40, zoom: 0.85 },
@@ -350,6 +361,7 @@ export async function readCanvas(fs, canvasId) {
   const filePath = canvasFilePath(canvasId)
   const raw = await readTextFromFs(fs, filePath)
   const parsed = JSON.parse(raw)
+  const cleanSessionId = normalizeSessionId(parsed.sessionId)
   const items = Array.isArray(parsed.items)
     ? parsed.items.slice(0, MAX_ITEMS).map((it, idx) => normalizeItem(it, idx))
     : []
@@ -359,6 +371,7 @@ export async function readCanvas(fs, canvasId) {
     canvasId,
     title:
       typeof parsed.title === 'string' && parsed.title.trim() ? parsed.title.trim() : canvasId,
+    ...(cleanSessionId ? { sessionId: cleanSessionId } : {}),
     revision: Number.isInteger(parsed.revision) && parsed.revision >= 1 ? parsed.revision : 1,
     updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : new Date().toISOString(),
     viewport: {
@@ -373,6 +386,7 @@ export async function readCanvas(fs, canvasId) {
 
 export async function writeCanvas(fs, canvas) {
   assertSafeCanvasId(canvas.canvasId)
+  const cleanSessionId = normalizeSessionId(canvas.sessionId)
   const items = (Array.isArray(canvas.items) ? canvas.items : [])
     .slice(0, MAX_ITEMS)
     .map((it, idx) => normalizeItem(it, idx))
@@ -384,6 +398,7 @@ export async function writeCanvas(fs, canvas) {
       typeof canvas.title === 'string' && canvas.title.trim()
         ? canvas.title.trim().slice(0, 120)
         : canvas.canvasId,
+    ...(cleanSessionId ? { sessionId: cleanSessionId } : {}),
     revision: Number.isInteger(canvas.revision) && canvas.revision >= 1 ? canvas.revision : 1,
     updatedAt: new Date().toISOString(),
     viewport: {
@@ -410,6 +425,7 @@ export async function listCanvases(workspaceFs) {
       summaries.push({
         canvasId: canvas.canvasId,
         title: canvas.title,
+        ...(canvas.sessionId ? { sessionId: canvas.sessionId } : {}),
         revision: canvas.revision,
         updatedAt: canvas.updatedAt,
         itemCount: canvas.items.length,

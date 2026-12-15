@@ -2261,7 +2261,7 @@ const stopSessionConfiguration = onBroadcast(
 // A started agent or quick action hands its session over here instead of reloading the page.
 const stopOpenSession = onBroadcast('agnes:open-session', (event) => {
   const detail = (event instanceof CustomEvent ? event.detail : {}) as Partial<StartedSession>
-  const { sessionId, prompt, send, yolo } = detail
+  const { sessionId, prompt, send, yolo, preserveHome } = detail
   if (typeof sessionId !== 'string') return
   run(async () => {
     // The page behind stays up until the conversation is ready, so no empty frame shows between.
@@ -2272,7 +2272,7 @@ const stopOpenSession = onBroadcast('agnes:open-session', (event) => {
       if (prompt) composerRuntime.setDraft(prompt)
       if (prompt && send && !unsafe) submitComposer()
     } finally {
-      homeNavigation.close()
+      if (!preserveHome) homeNavigation.close()
     }
   })
 })

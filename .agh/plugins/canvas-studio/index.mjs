@@ -265,7 +265,8 @@ function registerCanvasServices(ctx) {
         const wfs = resolveWorkspaceFs(sctx)
         const rawId = input.canvasId || sanitizeSlug(input.title || input.importDraftId || 'canvas')
         const canvasId = assertSafeCanvasId(rawId)
-        let canvas = createEmptyCanvas(canvasId, input.title || canvasId)
+        const boundSessionId = input.sessionId || sctx?.session?.id || sctx?.session?.sessionId
+        let canvas = createEmptyCanvas(canvasId, input.title || canvasId, boundSessionId)
         if (input.importDraftId) {
           canvas = await importDraftIntoCanvas(wfs, canvas, input.importDraftId)
         }
@@ -308,6 +309,7 @@ function registerCanvasServices(ctx) {
         const saved = await writeCanvas(wfs, {
           ...existing,
           title: input.title ?? existing.title,
+          sessionId: input.sessionId ?? existing.sessionId,
           viewport: input.viewport ?? existing.viewport,
           revision: existing.revision + 1,
           items: nextItems,

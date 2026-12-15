@@ -134,6 +134,8 @@ async function verifyInspectStaged() {
     assert.deepEqual(inspected.preview.blockers, [], `Inspect blockers: ${JSON.stringify(inspected.preview.blockers)}`)
     const clientContrib = inspected.preview.contributions.find((c) => c.kind === 'client')
     assert.ok(clientContrib, 'Missing client contribution in inspected preview')
+    assert.equal(clientContrib.client.slotCatalogVersion, 'dsh-client-slots/v1')
+    assert.deepEqual(clientContrib.client.slots, ['conversation.session.header.actions'])
     assert.deepEqual(clientContrib.client.services, [
       'canvas.asset',
       'canvas.create',
@@ -143,7 +145,7 @@ async function verifyInspectStaged() {
       'canvas.read',
       'canvas.save',
     ])
-    console.log('[1/3] inspectStaged PASSED (0 blockers, 7 services)')
+    console.log('[1/3] inspectStaged PASSED (0 blockers, 7 services, 1 slot)')
   } finally {
     await rm(isolatedHome, { recursive: true, force: true }).catch(() => {})
     await rm(isolatedStage, { recursive: true, force: true }).catch(() => {})
@@ -245,20 +247,36 @@ async function main() {
     const reactDomClientEsm = `import { ReactDOMClient } from '/vendor/bundle.js'; const c = ReactDOMClient.createRoot ? ReactDOMClient : ReactDOMClient.default; export default c; export const { createRoot, hydrateRoot } = c;`
     const webClientShim = `
       export const homeNavigation = {
-        close() { window.__canvasNavClosed = true; }
+        open(id, selection) {
+          window.__canvasNavOpened = { id, selection };
+          window.__setMockView?.('canvas', undefined, selection);
+        },
+        close() {
+          window.__canvasNavClosed = true;
+          window.__setMockView?.('conversation');
+        }
+      };
+      export const workbenchNavigation = {
+        open() { return true; }
       };
     `
     const tokensCss = await readFile(join(REPO_ROOT, 'packages', 'web', 'public', 'styles', '01-tokens.css'), 'utf8')
     const clientJs = await readFile(join(PLUGIN_DIR, 'client', 'client.js'), 'utf8')
     const clientCss = await readFile(join(PLUGIN_DIR, 'client', 'styles.css'), 'utf8')
 
-    let timelineState = {
-      sessionId: 'verify-session',
-      upto: 0,
-      generation: 1,
-      opState: { running: false },
-      nodes: [],
-      turns: [],
+    const timelinesBySession = new Map()
+    const ensureTimeline = (sid) => {
+      if (!timelinesBySession.has(sid)) {
+        timelinesBySession.set(sid, {
+          sessionId: sid,
+          upto: 0,
+          generation: 1,
+          opState: { running: false },
+          nodes: [],
+          turns: [],
+        })
+      }
+      return timelinesBySession.get(sid)
     }
     const dispatchedPrompts = []
 
@@ -301,7 +319,33 @@ async function main() {
 
     const localeMap = {};
     const homeMap = new Map();
+    const slotMap = new Map();
     const projListeners = new Set();
+    const readinessListeners = new Set();
+    const sessionListeners = new Set();
+    let sessionSeq = 0;
+    let readinessState = { status: 'no-session', epoch: 0 };
+    window.__openSessionEvents = [];
+    window.__currentSessionId = '';
+
+    function emitReadiness(next) {
+      readinessState = { ...next, epoch: readinessState.epoch + 1 };
+      window.__currentSessionId = readinessState.sessionId || '';
+      for (const fn of [...readinessListeners]) fn();
+      for (const fn of [...sessionListeners]) fn();
+    }
+
+    window.addEventListener('agnes:open-session', (e) => {
+      const detail = e.detail || {};
+      window.__openSessionEvents.push(detail);
+      const targetId = detail.sessionId;
+      if (!targetId) return;
+      // Simulate real host transition: connecting -> ready (catches any premature effect bug)
+      emitReadiness({ status: 'connecting', sessionId: targetId });
+      setTimeout(() => {
+        emitReadiness({ status: 'ready', sessionId: targetId });
+      }, 60);
+    });
 
     const ctx = {
       locale: {
@@ -312,11 +356,25 @@ async function main() {
         t(key) { return localeMap[key] ?? key; }
       },
       agnes: {
+        workspace: {
+          async list() {
+            return { items: [{ path: '/verify/workspace', available: true, kind: 'local' }] };
+          }
+        },
+        session: {
+          async new() {
+            sessionSeq += 1;
+            return { id: 'verify-session-' + sessionSeq };
+          }
+        },
         services: {
           async call(name, payload) {
+            if (!readinessState.sessionId) {
+              throw new Error('client service requires an active session');
+            }
             const res = await fetch('/api/service/' + encodeURIComponent(name), {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              headers: { 'Content-Type': 'application/json', 'X-Session-Id': readinessState.sessionId },
               body: JSON.stringify(payload ?? {})
             });
             const json = await res.json();
@@ -324,15 +382,30 @@ async function main() {
             return json.output;
           },
           async effect(name, payload) {
+            if (!readinessState.sessionId || readinessState.status !== 'ready') {
+              throw new Error('client effect requires a ready session');
+            }
             return this.call(name, payload);
           }
         }
       },
       session: {
-        readiness: { getSnapshot: () => ({ status: 'ready', epoch: 1, sessionId: 'verify-session' }), subscribe: () => () => {} },
+        get sessionId() { return readinessState.sessionId; },
+        subscribe(fn) {
+          sessionListeners.add(fn);
+          return () => sessionListeners.delete(fn);
+        },
+        readiness: {
+          getSnapshot: () => readinessState,
+          subscribe(fn) {
+            readinessListeners.add(fn);
+            return () => readinessListeners.delete(fn);
+          }
+        },
         projection: {
           async read(name = 'session.ui') {
-            const res = await fetch('/api/timeline');
+            const sid = readinessState.sessionId || 'verify-session-1';
+            const res = await fetch('/api/timeline?sessionId=' + encodeURIComponent(sid));
             const value = await res.json();
             return { status: 'available', name, asOfSeq: value.upto || 0, stateVersion: 1, value };
           },
@@ -343,10 +416,11 @@ async function main() {
         },
         commands: {
           async prompt(blocks) {
+            const sid = readinessState.sessionId || 'verify-session-1';
             const res = await fetch('/api/prompt', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ blocks })
+              body: JSON.stringify({ sessionId: sid, blocks })
             });
             if (!res.ok) throw new Error('Prompt failed');
             for (const fn of projListeners) fn();
@@ -359,6 +433,12 @@ async function main() {
           return () => homeMap.delete(entry.id);
         }
       },
+      slots: {
+        register(reg, comp) {
+          slotMap.set(reg.name, comp);
+          return () => slotMap.delete(reg.name);
+        }
+      },
       effect() {}
     };
 
@@ -366,7 +446,17 @@ async function main() {
     const canvasEntry = homeMap.get('canvas-studio');
 
     function Shell() {
+      const [viewState, setViewState] = React.useState({ view: 'canvas', overrideSessionId: undefined, selection: undefined });
+      React.useEffect(() => {
+        window.__setMockView = (view, overrideSessionId, selection) => {
+          setViewState({ view: view || 'canvas', overrideSessionId, selection });
+        };
+      }, []);
+
       const PageComp = canvasEntry?.component;
+      const HeaderActionComp = slotMap.get('conversation.session.header.actions');
+      const convSessionId = viewState.overrideSessionId ?? readinessState.sessionId ?? '';
+
       return React.createElement('div', { className: 'shell' },
         React.createElement('aside', { className: 'sidebar', 'data-testid': 'host-sidebar' },
           React.createElement('div', { className: 'brand' }, 'Agnes 创意工作台'),
@@ -375,12 +465,20 @@ async function main() {
           React.createElement('button', { type: 'button', className: 'nav-item' }, '✦ Superagent'),
           React.createElement('button', {
             type: 'button',
-            className: 'nav-item is-active',
-            'data-testid': 'home-entry-canvas-studio'
+            className: 'nav-item' + (viewState.view === 'canvas' ? ' is-active' : ''),
+            'data-testid': 'home-entry-canvas-studio',
+            onClick: () => setViewState({ view: 'canvas', overrideSessionId: undefined, selection: undefined })
           }, '❖ ' + ctx.locale.t(canvasEntry.titleKey))
         ),
-        React.createElement('main', { className: 'main' },
-          PageComp ? React.createElement(PageComp) : null
+        React.createElement('main', { className: 'main', style: { position: 'relative' } },
+          viewState.view === 'canvas'
+            ? (PageComp ? React.createElement(PageComp, { context: { selection: viewState.selection } }) : null)
+            : React.createElement('div', { 'data-testid': 'mock-conversation-view', style: { position: 'relative', width: '100%', height: '100%', padding: 24 } },
+                HeaderActionComp
+                  ? React.createElement(HeaderActionComp, { owner: { sessionId: convSessionId } })
+                  : null,
+                React.createElement('div', { style: { marginTop: 48 } }, 'Conversation Session: ' + convSessionId)
+              )
         )
       );
     }
@@ -452,8 +550,9 @@ async function main() {
           return
         }
         if (url.pathname === '/api/timeline') {
+          const sid = url.searchParams.get('sessionId') || 'verify-session-1'
           res.writeHead(200, { 'Content-Type': 'application/json' })
-          res.end(JSON.stringify(timelineState))
+          res.end(JSON.stringify(ensureTimeline(sid)))
           return
         }
         if (url.pathname.startsWith('/api/service/') && req.method === 'POST') {
@@ -461,6 +560,7 @@ async function main() {
           const chunks = []
           for await (const c of req) chunks.push(c)
           const input = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}')
+          const reqSessionId = req.headers['x-session-id'] ? String(req.headers['x-session-id']) : 'verify-session-1'
           const binding = bridge.serviceRegistry.binding([svcName])
           if (!binding) {
             res.writeHead(404, { 'Content-Type': 'application/json' })
@@ -471,7 +571,7 @@ async function main() {
           const output = await entry.handler(input, {
             signal: new AbortController().signal,
             cwd: wsDir,
-            session: { workspaceRoot: wsDir },
+            session: { id: reqSessionId, sessionId: reqSessionId, workspaceRoot: wsDir },
             fs: wsFs,
           })
           res.writeHead(200, { 'Content-Type': 'application/json' })
@@ -482,24 +582,27 @@ async function main() {
           const chunks = []
           for await (const c of req) chunks.push(c)
           const body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}')
+          const sid = body.sessionId || 'verify-session-1'
           dispatchedPrompts.push(body.blocks)
           const userText = body.blocks?.[0]?.text || ''
           const shortInstruction = userText.split('User instruction: ')[1]?.split('\n\n')[0] || userText
-          timelineState = {
-            ...timelineState,
-            upto: timelineState.upto + 3,
+          const curTl = ensureTimeline(sid)
+          const nextTl = {
+            ...curTl,
+            upto: curTl.upto + 3,
             nodes: [
-              ...timelineState.nodes,
-              { kind: 'user', id: `u-${Date.now()}`, seq: timelineState.upto + 1, content: [{ type: 'text', text: shortInstruction }] },
-              { kind: 'tool', id: `t-${Date.now()}`, seq: timelineState.upto + 2, toolUseId: 'tu-1', name: 'image_generate', presentation: { title: 'image_generate · 生成主图变体' } },
+              ...curTl.nodes,
+              { kind: 'user', id: `u-${Date.now()}`, seq: curTl.upto + 1, content: [{ type: 'text', text: shortInstruction }] },
+              { kind: 'tool', id: `t-${Date.now()}`, seq: curTl.upto + 2, toolUseId: 'tu-1', name: 'image_generate', presentation: { title: 'image_generate · 生成主图变体' } },
               {
                 kind: 'assistant',
                 id: `a-${Date.now()}`,
-                seq: timelineState.upto + 3,
+                seq: curTl.upto + 3,
                 text: '已收到画布选中上下文，正在基于参考图生成高清变体并自动同步回画布。',
               },
             ],
           }
+          timelinesBySession.set(sid, nextTl)
           res.writeHead(200, { 'Content-Type': 'application/json' })
           res.end(JSON.stringify({ ok: true }))
           return
@@ -563,10 +666,44 @@ async function main() {
     }))
     assert.ok(thumb.src.startsWith('blob:'), 'Thumbnail must use a host-compatible blob URL')
     assert.equal(thumb.longestEdge, 720)
-    await page.locator('[data-testid="canvas-more-btn"]').click()
-    await page.locator('[data-testid="canvas-fit-btn"]').click()
-    await page.waitForTimeout(500)
+    // Verify old bottom-left Controls is gone and new top floating Zoom + Fit All + Layers pill is mounted
+    assert.equal(await page.locator('.react-flow__controls').count(), 0, 'Bottom-left ReactFlow Controls must be removed')
+    await page.getByTestId('canvas-viewport-pill').waitFor({ state: 'visible' })
+    await page.getByTestId('canvas-zoom-in').waitFor({ state: 'visible' })
+    await page.getByTestId('canvas-zoom-pct').waitFor({ state: 'visible' })
+    await page.getByTestId('canvas-zoom-out').waitFor({ state: 'visible' })
+    await page.getByTestId('canvas-fit-all-btn').waitFor({ state: 'visible' })
+    await page.getByTestId('canvas-layers-btn').waitFor({ state: 'visible' })
+    await page.getByTestId('canvas-fit-all-btn').click()
+    await page.waitForTimeout(450)
     await page.screenshot({ path: join(OUT_DIR, '02-stitch-floating-islands.png') })
+
+    // Verify Layers panel: list layers, toggle visibility, and click layer to select
+    await page.getByTestId('canvas-layers-btn').click()
+    await page.getByTestId('canvas-layers-panel').waitFor({ state: 'visible' })
+    const imageLayerItem = page.locator('[data-testid^="canvas-layer-item-"]').first()
+    await imageLayerItem.waitFor({ state: 'visible' })
+    const firstImgNodeId = await page.locator('.react-flow__node-image').first().getAttribute('data-id')
+    assert.ok(firstImgNodeId, 'Expected first image node ID')
+    await page.getByTestId(`canvas-layer-visibility-${firstImgNodeId}`).click()
+    await imgNode.waitFor({ state: 'hidden', timeout: 3000 })
+    await page.getByTestId(`canvas-layer-visibility-${firstImgNodeId}`).click()
+    await imgNode.waitFor({ state: 'visible', timeout: 3000 })
+    await page.getByTestId('canvas-layers-btn').click()
+    await page.getByTestId('canvas-layers-panel').waitFor({ state: 'hidden' })
+
+    // Verify LinkFox-style left chat collapse & expand
+    await page.getByTestId('canvas-chat-minimize').click()
+    const collapsedChat = page.getByTestId('canvas-chat-collapsed')
+    await collapsedChat.waitFor({ state: 'visible' })
+    await page.waitForFunction(() => {
+      const el = document.querySelector('[data-testid="canvas-chat-collapsed"]')
+      return el && el.getBoundingClientRect().height <= 56
+    }, undefined, { timeout: 3000 })
+    const collapsedBox = await collapsedChat.boundingBox()
+    assert.ok(collapsedBox && collapsedBox.height <= 56, `Collapsed chat should be a compact capsule, got height=${collapsedBox?.height}`)
+    await page.getByTestId('canvas-chat-expand').click()
+    await page.getByTestId('canvas-chat-drawer').waitFor({ state: 'visible' })
 
     // 3. Select the image artboard -> verify Right Frosted Inspector + Left Chat Drawer live prompt & timeline!
     await imgNode.click({ position: { x: 80, y: 16 } })
@@ -638,6 +775,50 @@ async function main() {
     await page.mouse.click(blankPoint.x, blankPoint.y)
     await page.getByTestId('canvas-inspector').waitFor({ state: 'hidden', timeout: 2000 })
     assert.equal(await selectedImage.count(), 0)
+
+    // Verify 1-to-1 Canvas <-> Session binding + Conversation "Return to Canvas" button
+    const canvasAId = await page.getByTestId('canvas-selector').inputValue()
+    const sessionAId = await page.evaluate(() => window.__currentSessionId)
+    assert.ok(canvasAId && sessionAId, 'Canvas A must have a bound ready session')
+
+    // Create Canvas B -> must create a brand-new session B while preserving Canvas Studio open
+    const createBRes = page.waitForResponse((r) => r.url().endsWith('/api/service/canvas.create'))
+    await page.getByTestId('canvas-new-btn').click()
+    const createBJson = await (await createBRes).json()
+    const canvasBId = createBJson.output.canvas.canvasId
+    const sessionBId = createBJson.output.canvas.sessionId
+    assert.ok(canvasBId !== canvasAId, 'Canvas B must have a distinct canvasId')
+    assert.ok(sessionBId && sessionBId !== sessionAId, 'Canvas B must create and bind a distinct session')
+    assert.equal(await page.evaluate(() => window.__currentSessionId), sessionBId)
+    assert.ok(
+      await page.evaluate(() => window.__openSessionEvents.every((ev) => ev.preserveHome === true)),
+      'Canvas session switches must keep preserveHome: true',
+    )
+
+    // Switch back to Canvas A -> active session must switch back to sessionAId
+    await page.getByTestId('canvas-selector').selectOption(canvasAId)
+    await page.waitForFunction((expectedSid) => window.__currentSessionId === expectedSid, sessionAId, { timeout: 5000 })
+
+    // Open Conversation view for sessionAId -> "Return to Canvas" button must render and navigate back to Canvas A
+    await page.evaluate(() => window.__setMockView('conversation'))
+    const returnBtn = page.getByTestId('conversation-open-canvas-btn')
+    await returnBtn.waitFor({ state: 'visible', timeout: 5000 })
+    assert.ok((await returnBtn.textContent())?.includes('返回画布'), 'Conversation header must show 返回画布 button')
+
+    // Unbound session must NOT render the Return to Canvas button
+    await page.evaluate(() => window.__setMockView('conversation', 'unbound-session-999'))
+    await returnBtn.waitFor({ state: 'hidden', timeout: 3000 })
+    assert.equal(await returnBtn.count(), 0, 'Unbound session must not show 返回画布 button')
+
+    // Clicking Return to Canvas on bound sessionAId must open canvas-studio on canvasAId
+    await page.evaluate(() => window.__setMockView('conversation'))
+    await returnBtn.waitFor({ state: 'visible', timeout: 5000 })
+    await returnBtn.click()
+    await page.getByTestId('canvas-top-islands').waitFor({ state: 'visible', timeout: 5000 })
+    assert.equal(await page.getByTestId('canvas-selector').inputValue(), canvasAId)
+
+    // Delete Canvas B so clean-up loop returns cleanly to welcome state
+    await page.request.post(`${baseUrl}/api/service/canvas.delete`, { data: { canvasId: canvasBId } })
 
     // Exercise the other two welcome actions with an empty canvas list in the isolated workspace.
     page.on('response', async (response) => {

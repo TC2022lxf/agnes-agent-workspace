@@ -1,0 +1,96 @@
+{
+  "description": "Short video generation on the configured relay.",
+  "name": "@local/video-generation",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.10"
+  },
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "lib",
+    "client",
+    "skills"
+  ],
+  "agnes": {
+    "plugins": [
+      {
+        "export": "videoGenerationPlugin",
+        "apiRange": "^5.0.0",
+        "id": "ext:local/video-generation/main",
+        "runtime": "in-process",
+        "inject": ["tools", "skills", "eventLog", "self"],
+        "optionalInject": ["skills", "eventLog", "self"],
+        "configReload": "live",
+        "capabilities": {
+          "tools": {
+            "prefix": "",
+            "names": ["generate_video"]
+          },
+          "tools.invoke": true,
+          "artifacts": true,
+          "resources": ["skill"],
+          "ui": true,
+          "filesystem": {
+            "read": ["generated-images/**", "generated-videos/**", "ecom/**"],
+            "write": ["generated-videos/**"]
+          }
+        },
+        "configSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "baseUrl": { "type": "string", "minLength": 1, "maxLength": 1024 },
+            "defaultModel": { "type": "string", "minLength": 1, "maxLength": 256 },
+            "accountLabel": { "type": "string", "minLength": 1, "maxLength": 256 },
+            "profile": { "type": "string", "minLength": 1, "maxLength": 128 },
+            "aghHome": { "type": "string", "minLength": 1, "maxLength": 1024 },
+            "outputDir": { "type": "string", "minLength": 1, "maxLength": 256 },
+            "timeoutMs": { "type": "integer", "minimum": 30000, "maximum": 900000 },
+            "pollIntervalMs": { "type": "integer", "minimum": 1000, "maximum": 30000 }
+          }
+        },
+        "config": {
+          "defaultModel": "agnes-video-2.5",
+          "outputDir": "generated-videos",
+          "timeoutMs": 600000,
+          "pollIntervalMs": 5000
+        },
+        "metadata": {
+          "displayName": "Video generation",
+          "summary": "Turns a prompt or an existing product image into a short video with agnes-video-2.5 on the configured relay.",
+          "description": "Registers generate_video. Uses the current AGH openai-compatible account, submits an async agnes-video-2.5 job, saves the mp4 into the workspace, and shows it in the conversation and deliverables.",
+          "locales": {
+            "zh-CN": {
+              "displayName": "视频生成",
+              "summary": "用当前中转站的 agnes-video-2.5，把提示词或已有商品图生成短视频。",
+              "description": "注册 generate_video。读取当前 AGH 账号，提交异步视频任务，把 mp4 保存到工作区，并在会话卡片和交付物里播放。"
+            }
+          }
+        }
+      }
+    ],
+    "clientDescriptors": [
+      {
+        "rowId": "ext:local/video-generation/main",
+        "path": "./client/agnes.client.json"
+      }
+    ],
+    "provides": ["tool", "skills", "ui"],
+    "metadata": {
+      "displayName": "Video generation",
+      "summary": "Turns a prompt or an existing product image into a short video with agnes-video-2.5 on the configured relay.",
+      "description": "Registers generate_video. Uses the current AGH openai-compatible account, submits an async agnes-video-2.5 job, saves the mp4 into the workspace, and shows it in the conversation and deliverables.",
+      "locales": {
+        "zh-CN": {
+          "displayName": "视频生成",
+          "summary": "用当前中转站的 agnes-video-2.5，把提示词或已有商品图生成短视频。",
+          "description": "注册 generate_video。读取当前 AGH 账号，提交异步视频任务，把 mp4 保存到工作区，并在会话卡片和交付物里播放。"
+        }
+      }
+    }
+  }
+}
