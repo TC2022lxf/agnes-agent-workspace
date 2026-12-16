@@ -32,6 +32,9 @@ import {
   writeLastCanvasId,
 } from './session-canvas-binding.jsx'
 
+const CONSUMED_REMIX_HANDOFFS = new Set()
+const INFLIGHT_REMIX_HANDOFFS = new Set()
+
 function makeOperationId(prefix = 'canvas') {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return `${prefix}-${crypto.randomUUID()}`
@@ -624,6 +627,7 @@ function CanvasStudioInner({
   const [lightboxOriginal, setLightboxOriginal] = React.useState(null)
   const [lightboxLoading, setLightboxLoading] = React.useState(false)
   const [promptText, setPromptText] = React.useState('')
+  const [remixBanner, setRemixBanner] = React.useState(null)
   const [dropActive, setDropActive] = React.useState(false)
   const [chatMessages, setChatMessages] = React.useState([])
   const [sessionBusy, setSessionBusy] = React.useState(false)
@@ -656,6 +660,7 @@ function CanvasStudioInner({
   const showLineageRef = React.useRef(showLineage)
   const hydratingPathsRef = React.useRef(new Set())
   const lastToolSeqRef = React.useRef(0)
+  const [pendingRemix, setPendingRemix] = React.useState(null)
 
   activeCanvasRef.current = activeCanvas
   canvasesRef.current = canvases
@@ -784,7 +789,7 @@ function CanvasStudioInner({
               }
             }
             const thumb =
-              typeof sourceBlobOrUrl === 'string'
+              typeof sourceBlobOrUrl === 'string' && !sourceBlobOrUrl.startsWith('data:')
                 ? {
                   thumbSrc: sourceBlobOrUrl,
                   width: fetchedMeta?.width,
@@ -1140,14 +1145,22 @@ function CanvasStudioInner({
         syncBindingsFromCanvases(list)
         setAssets(res?.assets ?? { drafts: [], generatedImages: [] })
 
+        let hasPendingRemix = Boolean(selection?.remix)
+        if (!hasPendingRemix) {
+          try {
+            hasPendingRemix = Boolean(sessionStorage.getItem('agnes:canvas-remix-handoff'))
+          } catch {
+            // ignore
+          }
+        }
         const targetId =
           preferredCanvasId ||
           selection?.canvasId ||
           activeCanvasRef.current?.canvasId ||
-          readLastCanvasId()
+          (hasPendingRemix ? '' : readLastCanvasId())
         if (targetId && list.some((c) => c.canvasId === targetId)) {
           await loadCanvasById(targetId, !activeCanvasRef.current)
-        } else if (!targetId) {
+        } else if (!targetId && !hasPendingRemix) {
           // The landing page lists recent canvases; opening one is the person's choice.
           setActiveCanvas(null)
           setNodes([])
@@ -1212,6 +1225,7 @@ function CanvasStudioInner({
   refreshDirectoryRef.current = refreshDirectory
   loadCanvasByIdRef.current = loadCanvasById
   syncProjectionRef.current = syncProjectionTimeline
+
 
   const bootstrapSession = React.useCallback(async () => {
     setBootstrapState(getReadySessionId(sessionRef.current) ? 'ready' : 'preparing')
@@ -1281,6 +1295,110 @@ function CanvasStudioInner({
     if (!getReadySessionId(sessionRef.current)) return
     void loadCanvasByIdForUi(selection.canvasId)
   }, [loadCanvasByIdForUi, selection?.canvasId])
+
+  React.useEffect(() => {
+    const consumeStorageOrSelection = (incoming) => {
+      if (incoming && incoming.handoffId && !CONSUMED_REMIX_HANDOFFS.has(incoming.handoffId)) {
+        setPendingRemix(incoming)
+        return
+      }
+      try {
+        const raw = sessionStorage.getItem('agnes:canvas-remix-handoff')
+        if (!raw) return
+        const parsed = JSON.parse(raw)
+        if (parsed?.handoffId && !CONSUMED_REMIX_HANDOFFS.has(parsed.handoffId)) {
+          setPendingRemix(parsed)
+        }
+      } catch {
+        // ignore storage errors
+      }
+    }
+    consumeStorageOrSelection(selection?.remix)
+    const onRemixEvent = (event) => consumeStorageOrSelection(event?.detail)
+    window.addEventListener('agnes:canvas-remix', onRemixEvent)
+    return () => window.removeEventListener('agnes:canvas-remix', onRemixEvent)
+  }, [selection])
+
+  React.useEffect(() => {
+    if (!pendingRemix || !pendingRemix.handoffId) return
+    if (CONSUMED_REMIX_HANDOFFS.has(pendingRemix.handoffId) || INFLIGHT_REMIX_HANDOFFS.has(pendingRemix.handoffId)) return
+    let cancelled = false
+    const run = async () => {
+      try {
+        if (!sessionRef.current?.sessionId) {
+          await ensureSession()
+        }
+        const readyDeadline = Date.now() + 15000
+        while (!cancelled && Date.now() < readyDeadline) {
+          const status = sessionRef.current?.readiness?.getSnapshot?.()?.status
+          if (sessionRef.current?.sessionId && (!status || status === 'ready')) break
+          await new Promise((resolvePromise) => setTimeout(resolvePromise, 120))
+        }
+        if (cancelled || !sessionRef.current?.sessionId) return
+        INFLIGHT_REMIX_HANDOFFS.add(pendingRemix.handoffId)
+        const importPaths = [
+          ...(Array.isArray(pendingRemix.referencePaths) ? pendingRemix.referencePaths : []),
+          ...(pendingRemix.coverPath ? [pendingRemix.coverPath] : []),
+        ].filter((p, idx, arr) => typeof p === 'string' && p.trim() && arr.indexOf(p) === idx).slice(0, 6)
+        const slugTitle = String(pendingRemix.title || pendingRemix.materialId || '素材').slice(0, 48)
+        const canvasId = `remix-${Date.now().toString(36)}`
+        const res = await callServiceWhenReady(
+          'canvas.create',
+          {
+            canvasId,
+            title: `同款 · ${slugTitle}`,
+            ...(importPaths.length > 0 ? { importPaths } : {}),
+            ...(pendingRemix.prompt ? { prompt: String(pendingRemix.prompt).slice(0, 7500) } : {}),
+          },
+          true,
+        )
+        if (cancelled) return
+        CONSUMED_REMIX_HANDOFFS.add(pendingRemix.handoffId)
+        try {
+          sessionStorage.removeItem('agnes:canvas-remix-handoff')
+        } catch {
+          // ignore
+        }
+        applyHydratedCanvas(res, true)
+        setTimeout(() => {
+          setNodes((prev) =>
+            prev.map((n, idx) => (n.type === 'image' && idx === 0 ? { ...n, selected: true } : n)),
+          )
+        }, 30)
+        setChatOpen(true)
+        const composedPrompt = [
+          pendingRemix.prompt || `参考素材「${slugTitle}」生成同款电商视觉`,
+          pendingRemix.ratioLabel ? `建议画面比例：${pendingRemix.ratioLabel}` : '',
+        ]
+          .filter(Boolean)
+          .join('\n')
+        setPromptText(composedPrompt)
+        setRemixBanner({
+          title: slugTitle,
+          sourceLabel: pendingRemix.sourceLabel || '素材库',
+          ratioLabel: pendingRemix.ratioLabel || '',
+          refCount: importPaths.length,
+        })
+        const listRes = await callServiceWhenReady('canvas.list', {}, false).catch(() => null)
+        if (!cancelled && listRes?.canvases) {
+          setCanvases(listRes.canvases)
+          setAssets(listRes.assets ?? { drafts: [], generatedImages: [] })
+        }
+      } catch (err) {
+        console.warn('[CS-REMIX] pendingRemix failed:', err?.message || err)
+        if (!cancelled) {
+          setErrorMsg(describeServiceError(err, t))
+        }
+      } finally {
+        INFLIGHT_REMIX_HANDOFFS.delete(pendingRemix.handoffId)
+        if (!cancelled) setPendingRemix(null)
+      }
+    }
+    void run()
+    return () => {
+      cancelled = true
+    }
+  }, [applyHydratedCanvas, callServiceWhenReady, ensureSession, pendingRemix, setNodes, t])
 
   React.useEffect(() => {
     if (chatScrollRef.current) {
@@ -1766,9 +1884,9 @@ function CanvasStudioInner({
       </div>
 
       <div className="cs-prompt-row">
-        <input
-          type="text"
-          className="cs-prompt-input"
+        <textarea
+          rows={3}
+          className="cs-prompt-input cs-prompt-input--multiline"
           data-testid="canvas-prompt-input"
           placeholder={t('canvas.studio.promptPlaceholder')}
           value={promptText}
@@ -1790,6 +1908,22 @@ function CanvasStudioInner({
           {t('canvas.studio.promptSend')}
         </button>
       </div>
+
+      {remixBanner ? (
+        <div className="cs-toast" data-testid="canvas-remix-banner">
+          <span>
+            已载入同款素材「{remixBanner.title}」
+            {remixBanner.refCount ? ` · ${remixBanner.refCount} 张参考图` : ''}
+          </span>
+          <button
+            type="button"
+            className="cs-mini-btn"
+            onClick={() => setRemixBanner(null)}
+          >
+            ×
+          </button>
+        </div>
+      ) : null}
 
       {toastMsg ? (
         <div className="cs-toast" data-testid="canvas-toast">

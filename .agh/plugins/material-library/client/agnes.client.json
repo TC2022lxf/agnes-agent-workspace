@@ -1,0 +1,32 @@
+{
+  "client": {
+    "id": "material-library",
+    "entry": "./client.js",
+    "styles": ["./styles.css"],
+    "assets": [],
+    "slots": [],
+    "services": [
+      "materials.list",
+      "materials.get",
+      "materials.media",
+      "materials.upload",
+      "materials.create",
+      "materials.rescan",
+      "materials.delete"
+    ],
+    "projections": [],
+    "lifetime": "profile",
+    "homeEntries": [
+      {
+        "id": "material-library",
+        "placement": "primary",
+        "navigation": {
+          "title": "Material Library",
+          "titles": { "zh-CN": "素材库" },
+          "icon": "sparkles",
+          "order": 35
+        }
+      }
+    ]
+  }
+}

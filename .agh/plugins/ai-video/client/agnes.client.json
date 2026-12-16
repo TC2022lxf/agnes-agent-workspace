@@ -1,0 +1,32 @@
+{
+  "client": {
+    "id": "ai-video",
+    "entry": "./client.js",
+    "styles": ["./styles.css"],
+    "assets": [],
+    "slots": [],
+    "services": [
+      "aivideo.library",
+      "aivideo.media",
+      "aivideo.upload",
+      "aivideo.submit",
+      "aivideo.poll",
+      "aivideo.frames",
+      "aivideo.update"
+    ],
+    "projections": [],
+    "lifetime": "profile",
+    "homeEntries": [
+      {
+        "id": "ai-video",
+        "placement": "primary",
+        "navigation": {
+          "title": "AI Video",
+          "titles": { "zh-CN": "AI视频" },
+          "icon": "video",
+          "order": 45
+        }
+      }
+    ]
+  }
+}

@@ -26,6 +26,7 @@ const IMAGE_MIME_BY_EXT = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.avif': 'image/avif',
   '.gif': 'image/gif',
   '.svg': 'image/svg+xml',
 }
@@ -630,6 +631,21 @@ export async function readPreviewAsset(workspaceFs, sourcePath, bytes, mimeType)
 
   const sharp = loadSharp()
   if (!sharp) {
+    if (bytes.byteLength <= PREVIEW_TARGET_BYTES) {
+      const dims = parseImageDimensions(bytes, mimeType)
+      return {
+        path: sourcePath,
+        mimeType,
+        preview: true,
+        totalBytes: bytes.byteLength,
+        originalBytes: bytes.byteLength,
+        offset: 0,
+        length: bytes.byteLength,
+        done: true,
+        base64: Buffer.from(bytes).toString('base64'),
+        ...(dims ? { width: dims.width, height: dims.height } : {}),
+      }
+    }
     throw new Error('PREVIEW_ENCODER_MISSING: install sharp next to the Agnes home to build canvas previews')
   }
   let quality = 78

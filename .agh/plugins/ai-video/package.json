@@ -1,0 +1,226 @@
+{
+  "name": "@local/ai-video",
+  "version": "0.1.0",
+  "description": "AI video workbench that calls the Seedance video plugin.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": { "node": ">=24.10" },
+  "exports": "./index.mjs",
+  "files": ["index.mjs", "lib", "client", "NOTICE"],
+  "scripts": { "build:client": "node ./scripts/build-client.mjs" },
+  "agnes": {
+    "provides": ["service", "ui"],
+    "plugins": [
+      {
+        "export": "aiVideoPlugin",
+        "apiRange": "^5.0.0",
+        "id": "ext:local/ai-video/main",
+        "runtime": "in-process",
+        "inject": ["services", "self"],
+        "optionalInject": ["self"],
+        "capabilities": {
+          "ui": true,
+          "network": ["www.dmxapi.cn", "*.volces.com", "*.byteimg.com"],
+          "filesystem": {
+            "read": [".agh/ai-video/**", "generated-videos/**", "generated-images/**", "materials/**"],
+            "write": [".agh/ai-video/**", "generated-videos/**"]
+          },
+          "services": [
+            {
+              "name": "aivideo.library",
+              "kind": "query",
+              "scope": "profile",
+              "inputSchema": { "type": "object", "additionalProperties": false, "properties": {} },
+              "outputSchema": {},
+              "timeoutMs": 10000,
+              "maxResultBytes": 1048576
+            },
+            {
+              "name": "aivideo.media",
+              "kind": "query",
+              "scope": "profile",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["path"],
+                "properties": {
+                  "path": { "type": "string" },
+                  "offset": { "type": "integer" }
+                }
+              },
+              "outputSchema": {},
+              "timeoutMs": 15000,
+              "maxResultBytes": 65536
+            },
+            {
+              "name": "aivideo.upload",
+              "kind": "effect",
+              "scope": "profile",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["uploadId", "index", "count", "data"],
+                "properties": {
+                  "uploadId": { "type": "string" },
+                  "index": { "type": "integer" },
+                  "count": { "type": "integer" },
+                  "name": { "type": "string" },
+                  "mime": { "type": "string" },
+                  "data": { "type": "string" }
+                }
+              },
+              "outputSchema": {},
+              "timeoutMs": 20000,
+              "maxResultBytes": 65536,
+              "effectPolicy": {
+                "isDestructive": false,
+                "isOpenWorld": false,
+                "replay": "never",
+                "requiresApproval": "never",
+                "approvalScopes": []
+              }
+            },
+            {
+              "name": "aivideo.submit",
+              "kind": "effect",
+              "scope": "profile",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "prompt": { "type": "string" },
+                  "model": { "type": "string" },
+                  "mode": { "type": "string" },
+                  "duration": { "type": "integer" },
+                  "resolution": { "type": "string" },
+                  "ratio": { "type": "string" },
+                  "generateAudio": { "type": "boolean" },
+                  "outputFormat": { "type": "string" },
+                  "watermark": { "type": "boolean" },
+                  "returnLastFrame": { "type": "boolean" },
+                  "seed": { "type": "string" },
+                  "count": { "type": "integer" },
+                  "assetId": { "type": "string" },
+                  "references": { "type": "array" },
+                  "draft": { "type": "object" }
+                }
+              },
+              "outputSchema": {},
+              "timeoutMs": 30000,
+              "maxResultBytes": 1048576,
+              "effectPolicy": {
+                "isDestructive": false,
+                "isOpenWorld": true,
+                "replay": "never",
+                "requiresApproval": "never",
+                "approvalScopes": []
+              }
+            },
+            {
+              "name": "aivideo.poll",
+              "kind": "effect",
+              "scope": "profile",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["taskId"],
+                "properties": { "taskId": { "type": "string" } }
+              },
+              "outputSchema": {},
+              "timeoutMs": 30000,
+              "maxResultBytes": 1048576,
+              "effectPolicy": {
+                "isDestructive": false,
+                "isOpenWorld": true,
+                "replay": "never",
+                "requiresApproval": "never",
+                "approvalScopes": []
+              }
+            },
+            {
+              "name": "aivideo.frames",
+              "kind": "effect",
+              "scope": "profile",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["versionId"],
+                "properties": {
+                  "versionId": { "type": "string" },
+                  "posterPath": { "type": "string" },
+                  "lastFramePath": { "type": "string" }
+                }
+              },
+              "outputSchema": {},
+              "timeoutMs": 15000,
+              "maxResultBytes": 1048576,
+              "effectPolicy": {
+                "isDestructive": false,
+                "isOpenWorld": false,
+                "replay": "never",
+                "requiresApproval": "never",
+                "approvalScopes": []
+              }
+            },
+            {
+              "name": "aivideo.update",
+              "kind": "effect",
+              "scope": "profile",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "projectName": { "type": "string" },
+                  "draft": { "type": "object" },
+                  "assetId": { "type": "string" },
+                  "name": { "type": "string" },
+                  "favorite": { "type": "boolean" },
+                  "trashed": { "type": "boolean" },
+                  "currentVersionId": { "type": "string" }
+                }
+              },
+              "outputSchema": {},
+              "timeoutMs": 15000,
+              "maxResultBytes": 1048576,
+              "effectPolicy": {
+                "isDestructive": false,
+                "isOpenWorld": false,
+                "replay": "never",
+                "requiresApproval": "never",
+                "approvalScopes": []
+              }
+            }
+          ]
+        },
+        "metadata": {
+          "displayName": "AI Video",
+          "summary": "A sidebar workbench for Seedance video. It calls the video plugin and does not open an agent conversation.",
+          "description": "Reference images, first and last frames, duration, ratio, resolution, audio, count, and asset details including version history.",
+          "locales": {
+            "zh-CN": {
+              "displayName": "AI视频",
+              "summary": "侧边栏里的 Seedance 视频工作台，直接调用视频插件，不进入 Agent 会话。",
+              "description": "支持参考图、首尾帧、时长、宽高比、分辨率、声音、数量，以及生成后的资产详情和版本历史。"
+            }
+          }
+        }
+      }
+    ],
+    "clientDescriptors": [
+      { "rowId": "ext:local/ai-video/main", "path": "./client/agnes.client.json" }
+    ],
+    "metadata": {
+      "displayName": "AI Video",
+      "summary": "Sidebar workbench for Seedance video.",
+      "description": "Calls the video generation plugin without an agent conversation.",
+      "locales": {
+        "zh-CN": {
+          "displayName": "AI视频",
+          "summary": "侧边栏里的 Seedance 视频工作台。",
+          "description": "直接调用视频插件，不进入 Agent 会话。"
+        }
+      }
+    }
+  }
+}
