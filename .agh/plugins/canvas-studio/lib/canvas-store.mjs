@@ -361,7 +361,7 @@ export async function readCanvas(fs, canvasId) {
   const filePath = canvasFilePath(canvasId)
   const raw = await readTextFromFs(fs, filePath)
   const parsed = JSON.parse(raw)
-  const cleanSessionId = normalizeSessionId(parsed.sessionId)
+  const cleanSessionId = normalizeSessionId(parsed.sessionId ?? parsed.boundChatId)
   const items = Array.isArray(parsed.items)
     ? parsed.items.slice(0, MAX_ITEMS).map((it, idx) => normalizeItem(it, idx))
     : []
@@ -386,7 +386,7 @@ export async function readCanvas(fs, canvasId) {
 
 export async function writeCanvas(fs, canvas) {
   assertSafeCanvasId(canvas.canvasId)
-  const cleanSessionId = normalizeSessionId(canvas.sessionId)
+  const cleanSessionId = normalizeSessionId(canvas.sessionId ?? canvas.boundChatId)
   const items = (Array.isArray(canvas.items) ? canvas.items : [])
     .slice(0, MAX_ITEMS)
     .map((it, idx) => normalizeItem(it, idx))

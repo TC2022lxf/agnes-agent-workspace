@@ -105,7 +105,13 @@ export function syncBindingsFromCanvases(canvases) {
   for (const c of canvases) {
     if (!c || typeof c !== 'object') continue
     const canvasId = typeof c.canvasId === 'string' ? c.canvasId.trim() : ''
-    const sessionId = typeof c.sessionId === 'string' ? c.sessionId.trim() : ''
+    const rawSid =
+      typeof c.sessionId === 'string' && c.sessionId.trim()
+        ? c.sessionId
+        : typeof c.boundChatId === 'string'
+          ? c.boundChatId
+          : ''
+    const sessionId = rawSid.trim()
     if (!canvasId || !sessionId) continue
     next[sessionId] = {
       canvasId,
@@ -119,7 +125,13 @@ export function syncBindingsFromCanvases(canvases) {
 export function upsertCanvasBinding(canvas) {
   if (!canvas || typeof canvas !== 'object') return
   const canvasId = typeof canvas.canvasId === 'string' ? canvas.canvasId.trim() : ''
-  const sessionId = typeof canvas.sessionId === 'string' ? canvas.sessionId.trim() : ''
+  const rawSid =
+    typeof canvas.sessionId === 'string' && canvas.sessionId.trim()
+      ? canvas.sessionId
+      : typeof canvas.boundChatId === 'string'
+        ? canvas.boundChatId
+        : ''
+  const sessionId = rawSid.trim()
   if (!canvasId || !sessionId) return
   const next = {}
   for (const [sid, info] of Object.entries(currentBindings)) {

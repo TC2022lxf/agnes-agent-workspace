@@ -687,7 +687,7 @@ function CanvasStudioInner({
           {
             canvasId: current.canvasId,
             title: current.title,
-            ...(current.sessionId ? { sessionId: current.sessionId } : {}),
+            ...(current.sessionId ? { boundChatId: current.sessionId } : {}),
             viewport,
             items: itemsPayload,
             edges: edgesPayload,
@@ -1085,7 +1085,7 @@ function CanvasStudioInner({
         if (needsSaveBinding && targetSessionId) {
           const savedRes = await callServiceWhenReady(
             'canvas.save',
-            { canvasId: canvasObj.canvasId, sessionId: targetSessionId },
+            { canvasId: canvasObj.canvasId, boundChatId: targetSessionId },
             true,
           )
           if (savedRes?.canvas) {
@@ -1385,7 +1385,7 @@ function CanvasStudioInner({
         {
           canvasId: id,
           title,
-          ...(boundSessionId ? { sessionId: boundSessionId } : {}),
+          ...(boundSessionId ? { boundChatId: boundSessionId } : {}),
           ...(opts.importDraftId ? { importDraftId: opts.importDraftId } : {}),
           ...(opts.importGeneratedImages ? { importGeneratedImages: true } : {}),
         },
