@@ -22,7 +22,9 @@
     "@xyflow/react": "^12.6.0"
   },
   "dependencies": {
-    "@local-ecom/amazon-listing": "0.2.0"
+    "@local-ecom/amazon-listing": "0.2.0",
+    "@local/ai-video": "0.1.0",
+    "@local/material-library": "0.1.0"
   },
   "agnes": {
     "provides": [
@@ -76,7 +78,8 @@
             "read": [
               ".agh/canvases/**",
               "ecom/**",
-              "generated-images/**"
+              "generated-images/**",
+              "materials/**"
             ],
             "write": [
               ".agh/canvases/**"
@@ -139,6 +142,19 @@
                   },
                   "importGeneratedImages": {
                     "type": "boolean"
+                  },
+                  "importPaths": {
+                    "type": "array",
+                    "maxItems": 8,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512
+                    }
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "maxLength": 8000
                   }
                 },
                 "additionalProperties": false
@@ -386,7 +402,9 @@
       "presentation": {
         "navigation": {
           "entries": [
-            "@local/canvas-studio#canvas-studio"
+            "@local/material-library#material-library",
+            "@local/canvas-studio#canvas-studio",
+            "@local/ai-video#ai-video"
           ]
         }
       },

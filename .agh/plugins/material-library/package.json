@@ -1,0 +1,237 @@
+{
+  "name": "@local/material-library",
+  "version": "0.1.0",
+  "description": "Local standardized material library (images, videos, deferred listings) with drop-in bundle spec and one-click remix into Creative Canvas and AI Video.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.10"
+  },
+  "exports": "./index.mjs",
+  "files": ["index.mjs", "lib", "client", "SPEC.md", "NOTICE"],
+  "scripts": {
+    "build:client": "node ./scripts/build-client.mjs",
+    "harvest": "node ./scripts/harvest-materials.mjs"
+  },
+  "agnes": {
+    "provides": ["service", "ui"],
+    "plugins": [
+      {
+        "export": "materialLibraryPlugin",
+        "apiRange": "^5.0.0",
+        "id": "ext:local/material-library/main",
+        "runtime": "in-process",
+        "inject": ["services", "self"],
+        "optionalInject": ["self"],
+        "capabilities": {
+          "ui": true,
+          "filesystem": {
+            "read": ["materials/**"],
+            "write": ["materials/**"]
+          },
+          "services": [
+            {
+              "name": "materials.list",
+              "kind": "query",
+              "scope": "profile",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": { "type": "string" },
+                  "source": { "type": "string" },
+                  "category": { "type": "string" },
+                  "query": { "type": "string" },
+                  "offset": { "type": "integer", "minimum": 0 },
+                  "limit": { "type": "integer", "minimum": 1, "maximum": 500 }
+                }
+              },
+              "outputSchema": {},
+              "timeoutMs": 15000,
+              "maxResultBytes": 1048576
+            },
+            {
+              "name": "materials.get",
+              "kind": "query",
+              "scope": "profile",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id"],
+                "properties": {
+                  "id": { "type": "string", "minLength": 1, "maxLength": 120 }
+                }
+              },
+              "outputSchema": {},
+              "timeoutMs": 10000,
+              "maxResultBytes": 524288
+            },
+            {
+              "name": "materials.media",
+              "kind": "query",
+              "scope": "profile",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["path"],
+                "properties": {
+                  "path": { "type": "string", "minLength": 1, "maxLength": 512 },
+                  "offset": { "type": "integer", "minimum": 0 },
+                  "chunkBytes": { "type": "integer", "minimum": 16384, "maximum": 696320 },
+                  "preview": { "type": "boolean" }
+                }
+              },
+              "outputSchema": {},
+              "timeoutMs": 20000,
+              "maxResultBytes": 1048576
+            },
+            {
+              "name": "materials.upload",
+              "kind": "effect",
+              "scope": "profile",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["uploadId", "index", "count", "data"],
+                "properties": {
+                  "uploadId": { "type": "string" },
+                  "index": { "type": "integer", "minimum": 0 },
+                  "count": { "type": "integer", "minimum": 1 },
+                  "name": { "type": "string" },
+                  "mime": { "type": "string" },
+                  "data": { "type": "string" }
+                }
+              },
+              "outputSchema": {},
+              "timeoutMs": 20000,
+              "maxResultBytes": 65536,
+              "effectPolicy": {
+                "isDestructive": false,
+                "isOpenWorld": false,
+                "replay": "never",
+                "requiresApproval": "never",
+                "approvalScopes": []
+              }
+            },
+            {
+              "name": "materials.create",
+              "kind": "effect",
+              "scope": "profile",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "title"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "kind": { "type": "string" },
+                  "title": { "type": "string" },
+                  "titleZh": { "type": "string" },
+                  "subtitle": { "type": "string" },
+                  "category": { "type": "string" },
+                  "categoryLabel": { "type": "string" },
+                  "tags": { "type": "array", "items": { "type": "string" } },
+                  "aspectRatio": { "type": "number" },
+                  "ratioLabel": { "type": "string" },
+                  "durationSec": { "type": "number" },
+                  "resolution": { "type": "string" },
+                  "prompt": { "type": "string" },
+                  "promptZh": { "type": "string" },
+                  "mode": { "type": "string" },
+                  "model": { "type": "string" },
+                  "generateAudio": { "type": "boolean" },
+                  "coverUploadPath": { "type": "string" },
+                  "videoUploadPath": { "type": "string" },
+                  "referenceUploadPaths": { "type": "array", "items": { "type": "string" } }
+                }
+              },
+              "outputSchema": {},
+              "timeoutMs": 30000,
+              "maxResultBytes": 524288,
+              "effectPolicy": {
+                "isDestructive": false,
+                "isOpenWorld": false,
+                "replay": "never",
+                "requiresApproval": "never",
+                "approvalScopes": []
+              }
+            },
+            {
+              "name": "materials.rescan",
+              "kind": "effect",
+              "scope": "profile",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {}
+              },
+              "outputSchema": {},
+              "timeoutMs": 30000,
+              "maxResultBytes": 1048576,
+              "effectPolicy": {
+                "isDestructive": false,
+                "isOpenWorld": false,
+                "replay": "idempotent",
+                "requiresApproval": "never",
+                "approvalScopes": []
+              }
+            },
+            {
+              "name": "materials.delete",
+              "kind": "effect",
+              "scope": "profile",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id"],
+                "properties": {
+                  "id": { "type": "string", "minLength": 1, "maxLength": 120 }
+                }
+              },
+              "outputSchema": {},
+              "timeoutMs": 30000,
+              "maxResultBytes": 524288,
+              "effectPolicy": {
+                "isDestructive": false,
+                "isOpenWorld": false,
+                "replay": "idempotent",
+                "requiresApproval": "never",
+                "approvalScopes": []
+              }
+            }
+          ]
+        },
+        "metadata": {
+          "displayName": "Material Library",
+          "summary": "Standardized local material & inspiration library for images and videos with 1-click remix into Creative Canvas and AI Video.",
+          "description": "Drop-in bundle format (material.json + media + inputs) supporting local directory scanning, frontend upload, lightbox inspection, and seamless remix handoff.",
+          "locales": {
+            "zh-CN": {
+              "displayName": "素材库",
+              "summary": "标准化本地图片与视频素材案例库，支持规范化结构扫描、前端新增，以及一键做同款跳转至创意画布和 AI 视频工作台。",
+              "description": "支持基于规范目录结构的零配置拷贝导入、前端新增上传、瀑布流检索与灯箱预览，并自动填充参考图与提示词到对应工作台。"
+            }
+          }
+        }
+      }
+    ],
+    "clientDescriptors": [
+      {
+        "rowId": "ext:local/material-library/main",
+        "path": "./client/agnes.client.json"
+      }
+    ],
+    "metadata": {
+      "displayName": "Material Library",
+      "summary": "Standardized local material & inspiration library.",
+      "description": "Browse, upload, and remix image and video materials into Creative Canvas and AI Video.",
+      "locales": {
+        "zh-CN": {
+          "displayName": "素材库",
+          "summary": "标准化本地图片与视频素材案例库。",
+          "description": "支持浏览、新增本地素材，并一键做同款到创意画布与 AI 视频工作台。"
+        }
+      }
+    }
+  }
+}

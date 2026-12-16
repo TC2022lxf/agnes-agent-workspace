@@ -69,7 +69,24 @@ export async function fetchPreviewAsset(callService, path) {
   const inflight = previewInflight.get(path)
   if (inflight) return inflight
   const task = (async () => {
-    const res = await callService('canvas.asset', { path, preview: true })
+    let res
+    try {
+      res = await callService('canvas.asset', { path, preview: true })
+    } catch {
+      const orig = await fetchOriginalAsset(callService, path)
+      const entry = {
+        path,
+        blob: orig.blob,
+        blobUrl: orig.blobUrl,
+        mimeType: orig.mimeType,
+        totalBytes: orig.totalBytes,
+        previewBytes: orig.totalBytes,
+        width: orig.width,
+        height: orig.height,
+      }
+      previewCache.set(path, entry)
+      return entry
+    }
     if (!res || typeof res.base64 !== 'string') {
       throw new Error(`INVALID_PREVIEW: ${path}`)
     }

@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-16T07:01:26.172Z",
+  "node": "v24.20.0",
+  "url": "http://127.0.0.1:21470",
+  "canvasAId": "canvas-mxps6tam",
+  "sessionAId": "canvas-session-3841a0d7-1848-451f-bff8-9a48be431d6e",
+  "canvasASavedSessionIdBeforeSwitch": "canvas-session-3841a0d7-1848-451f-bff8-9a48be431d6e",
+  "canvasBId": "canvas-mxps78b1",
+  "sessionBId": "canvas-session-a68279d0-0016-4a02-bb1b-3c5e7e4973c1",
+  "sessionAfterSwitchBack": "canvas-session-3841a0d7-1848-451f-bff8-9a48be431d6e",
+  "canvasASavedSessionIdAfterSwitch": "canvas-session-3841a0d7-1848-451f-bff8-9a48be431d6e",
+  "switchBackRestoredOriginal": true,
+  "storedBindings": {
+    "canvas-session-a68279d0-0016-4a02-bb1b-3c5e7e4973c1": {
+      "canvasId": "canvas-mxps78b1",
+      "title": "Canvas 2",
+      "updatedAt": "2026-12-16T07:01:04.396Z"
+    },
+    "canvas-session-3841a0d7-1848-451f-bff8-9a48be431d6e": {
+      "canvasId": "canvas-mxps6tam",
+      "title": "Listing · real-s1-peakstride",
+      "updatedAt": "2026-12-16T07:00:52.292Z"
+    }
+  },
+  "shots": [
+    "D:\\agnes-agent-workspace\\.agh\\plugins\\canvas-studio\\verification\\real-web\\01-real-ui-canvas-light.png",
+    "D:\\agnes-agent-workspace\\.agh\\plugins\\canvas-studio\\verification\\real-web\\02-real-ui-layers-panel.png",
+    "D:\\agnes-agent-workspace\\.agh\\plugins\\canvas-studio\\verification\\real-web\\03-real-ui-chat-collapsed.png",
+    "D:\\agnes-agent-workspace\\.agh\\plugins\\canvas-studio\\verification\\real-web\\04-real-ui-inspector-light.png",
+    "D:\\agnes-agent-workspace\\.agh\\plugins\\canvas-studio\\verification\\real-web\\05-real-ui-conversation-return-btn.png",
+    "D:\\agnes-agent-workspace\\.agh\\plugins\\canvas-studio\\verification\\real-web\\06-real-ui-canvas-dark.png"
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' 'nonce-JQcaD5jHVJG4cb6AqyRqyg==''. Either the 'unsafe-inline' keyword, a hash ('sha256-kf5oHZHST9xOAzLecDJQeKo5pIWP7kK3HWdFzjFTWak='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' 'nonce-JQcaD5jHVJG4cb6AqyRqyg==''. Either the 'unsafe-inline' keyword, a hash ('sha256-8x5Vl4nQ2gkI6YSD2Bjz/IhI/e9XmdcEb0vE2curyiU='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' 'nonce-JQcaD5jHVJG4cb6AqyRqyg==''. Either the 'unsafe-inline' keyword, a hash ('sha256-ul5THE23S+fzGkSWAxqO+gbAPV/VK74U4jhjbeJHABo='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' 'nonce-JQcaD5jHVJG4cb6AqyRqyg==''. Either the 'unsafe-inline' keyword, a hash ('sha256-dpd8yfJCMWPr8AcEBnAp5lQvVCkf37RcSr5lAnbF4NQ='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' 'nonce-JQcaD5jHVJG4cb6AqyRqyg==''. Either the 'unsafe-inline' keyword, a hash ('sha256-kf5oHZHST9xOAzLecDJQeKo5pIWP7kK3HWdFzjFTWak='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' 'nonce-JQcaD5jHVJG4cb6AqyRqyg==''. Either the 'unsafe-inline' keyword, a hash ('sha256-8x5Vl4nQ2gkI6YSD2Bjz/IhI/e9XmdcEb0vE2curyiU='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' 'nonce-JQcaD5jHVJG4cb6AqyRqyg==''. Either the 'unsafe-inline' keyword, a hash ('sha256-ul5THE23S+fzGkSWAxqO+gbAPV/VK74U4jhjbeJHABo='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' 'nonce-JQcaD5jHVJG4cb6AqyRqyg==''. Either the 'unsafe-inline' keyword, a hash ('sha256-dpd8yfJCMWPr8AcEBnAp5lQvVCkf37RcSr5lAnbF4NQ='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' 'nonce-JQcaD5jHVJG4cb6AqyRqyg==''. Either the 'unsafe-inline' keyword, a hash ('sha256-kf5oHZHST9xOAzLecDJQeKo5pIWP7kK3HWdFzjFTWak='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' 'nonce-JQcaD5jHVJG4cb6AqyRqyg==''. Either the 'unsafe-inline' keyword, a hash ('sha256-8x5Vl4nQ2gkI6YSD2Bjz/IhI/e9XmdcEb0vE2curyiU='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' 'nonce-JQcaD5jHVJG4cb6AqyRqyg==''. Either the 'unsafe-inline' keyword, a hash ('sha256-ul5THE23S+fzGkSWAxqO+gbAPV/VK74U4jhjbeJHABo='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "Applying inline style violates the following Content Security Policy directive 'style-src 'self' 'nonce-JQcaD5jHVJG4cb6AqyRqyg==''. Either the 'unsafe-inline' keyword, a hash ('sha256-dpd8yfJCMWPr8AcEBnAp5lQvVCkf37RcSr5lAnbF4NQ='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked."
+  ]
+}

@@ -276,6 +276,22 @@ function registerCanvasServices(ctx) {
             canvas = await importPathsIntoCanvas(wfs, canvas, paths)
           }
         }
+        if (Array.isArray(input.importPaths) && input.importPaths.length > 0) {
+          canvas = await importPathsIntoCanvas(wfs, canvas, input.importPaths.slice(0, 8))
+          const promptNote = typeof input.prompt === 'string' ? input.prompt.trim() : ''
+          canvas = {
+            ...canvas,
+            items: canvas.items.map((item) =>
+              item.kind === 'image'
+                ? {
+                    ...item,
+                    badge: '素材参考',
+                    ...(promptNote && !item.prompt ? { prompt: promptNote } : {}),
+                  }
+                : item,
+            ),
+          }
+        }
         const saved = await writeCanvas(wfs, canvas)
         return withHydrated(wfs, saved)
       },
